@@ -62,32 +62,53 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const homeDeliveryFee = homeDeliverySelected ? 490 : 0;
   const totalDueToday = (paymentType === 'deposit' ? depositFee : downPaymentAmount) + homeDeliveryFee;
 
-  const handleProcessPayment = (e: React.FormEvent) => {
+  const handleProcessPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
 
-    setTimeout(() => {
-      const newReservation = addReservation({
-        carId: car.id,
-        carName: car.name,
-        carPrice: car.priceEur,
-        depositAmount: paymentType === 'deposit' ? depositFee : downPaymentAmount,
-        paymentType: paymentType === 'deposit' ? 'Holding Deposit (€500)' : 'Direct Purchase / Down Payment',
-        paymentMethod,
-        customerName: customerName || 'Verified Buyer',
-        email: email || 'buyer@globalautodrive.eu',
-        city,
-        country,
-        postalCode,
-        tuvPackageIncluded: true,
-        homeDeliverySelected,
-        totalPaid: totalDueToday,
-      });
+    const newReservation = addReservation({
+      carId: car.id,
+      carName: car.name,
+      carPrice: car.priceEur,
+      depositAmount: paymentType === 'deposit' ? depositFee : downPaymentAmount,
+      paymentType: paymentType === 'deposit' ? 'Holding Deposit (€500)' : 'Direct Purchase / Down Payment',
+      paymentMethod,
+      customerName: customerName || 'Verified Buyer',
+      email: email || 'buyer@globalautodrive.eu',
+      city,
+      country,
+      postalCode,
+      tuvPackageIncluded: true,
+      homeDeliverySelected,
+      totalPaid: totalDueToday,
+    });
 
-      setIsProcessing(false);
-      setCompletedReservation(newReservation);
-      onSuccess(newReservation);
-    }, 900);
+    try {
+      await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'reservation',
+          referenceId: newReservation.id,
+          carName: car.name,
+          carVin: car.vin,
+          customerName: customerName || 'Verified Buyer',
+          email: email || 'buyer@globalautodrive.eu',
+          paymentType: newReservation.paymentType,
+          paymentMethod,
+          totalPaidEur: totalDueToday,
+          city,
+          country,
+          homeDeliverySelected,
+        }),
+      });
+    } catch {
+      // Local preview fallback when Zoho SMTP serverless endpoint is not configured
+    }
+
+    setIsProcessing(false);
+    setCompletedReservation(newReservation);
+    onSuccess(newReservation);
   };
 
   return (

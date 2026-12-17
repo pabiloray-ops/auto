@@ -43,27 +43,50 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
   if (!car) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      const created = addInquiry({
-        carId: car.id,
-        carName: car.name,
-        customerName: customerName || 'Enthusiast Customer',
-        email: email || 'customer@globalautodrive.eu',
-        phone,
-        inquiryType,
-        preferredDate: preferredDate || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
-        preferredTime,
-        message: message || `Inquiring about ${car.name} (VIN ${car.vin}) at Amsterdam Central Hub.`,
-      });
+    const effectiveDate = preferredDate || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
+    const effectiveMessage = message || `Inquiring about ${car.name} (VIN ${car.vin}) at Amsterdam Central Hub.`;
 
-      setIsSubmitting(false);
-      setSubmittedId(created.id);
-      onSuccess(created.id);
-    }, 500);
+    const created = addInquiry({
+      carId: car.id,
+      carName: car.name,
+      customerName: customerName || 'Enthusiast Customer',
+      email: email || 'customer@globalautodrive.eu',
+      phone,
+      inquiryType,
+      preferredDate: effectiveDate,
+      preferredTime,
+      message: effectiveMessage,
+    });
+
+    try {
+      await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'inquiry',
+          referenceId: created.id,
+          carName: car.name,
+          carVin: car.vin,
+          customerName: customerName || 'Enthusiast Customer',
+          email: email || 'customer@globalautodrive.eu',
+          phone,
+          inquiryType,
+          preferredDate: effectiveDate,
+          preferredTime,
+          message: effectiveMessage,
+        }),
+      });
+    } catch {
+      // Local preview fallback when Zoho SMTP serverless endpoint is not configured
+    }
+
+    setIsSubmitting(false);
+    setSubmittedId(created.id);
+    onSuccess(created.id);
   };
 
   return (
