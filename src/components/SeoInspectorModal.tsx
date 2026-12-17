@@ -113,73 +113,78 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in">
       <div className="relative w-full max-w-3xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="bg-neutral-950 border-b border-neutral-800 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+        <div className="bg-neutral-950 border-b border-neutral-800 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
               <Code2 className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <span>SEO Architecture & Schema.org Inspector</span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono">
+            <div className="min-w-0">
+              <h3 className="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-1.5">
+                <span className="truncate">SEO Architecture & Schema.org Inspector</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono whitespace-nowrap">
                   Google Validated
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-[11px] text-neutral-400 truncate">
                 Live OpenGraph, Rich Snippets & Transatlantic Automotive Microdata
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300"
+            className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+            aria-label="Close SEO inspector"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex border-b border-neutral-800 bg-neutral-950/60 px-6 gap-2">
+        <div className="flex overflow-x-auto no-scrollbar border-b border-neutral-800 bg-neutral-950/60 px-4 sm:px-6 gap-2 shrink-0">
           <button
+            type="button"
             onClick={() => setActiveTab('serp')}
-            className={`py-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
+            className={`py-3 px-3 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'serp'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="w-3.5 h-3.5 shrink-0" />
             <span>Google SERP Preview</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('jsonld')}
-            className={`py-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
+            className={`py-3 px-3 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'jsonld'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <FileCode className="w-3.5 h-3.5" />
+            <FileCode className="w-3.5 h-3.5 shrink-0" />
             <span>JSON-LD AutoDealer Schema</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('meta')}
-            className={`py-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
+            className={`py-3 px-3 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'meta'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <Globe2 className="w-3.5 h-3.5" />
+            <Globe2 className="w-3.5 h-3.5 shrink-0" />
             <span>OpenGraph & Hreflang Meta</span>
           </button>
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto p-6 space-y-5 flex-1">
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-5 flex-1">
           {activeTab === 'serp' && (
             <div className="space-y-4">
               <div className="p-3 rounded-lg bg-blue-950/30 border border-blue-800/40 text-xs text-neutral-300">
@@ -204,7 +209,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                 </p>
 
                 {/* Sitelinks Rich snippet */}
-                <div className="mt-3 pt-3 border-t border-neutral-200 grid grid-cols-2 gap-2 text-xs">
+                <div className="mt-3 pt-3 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-blue-800 font-medium">Japanese Hybrid SUVs (RAV4, Lexus RX)</span>
                     <p className="text-[11px] text-neutral-500">0.5% German company car tax eligible.</p>

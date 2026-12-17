@@ -75,52 +75,57 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
       <div className="relative w-full max-w-5xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Sticky Header */}
-        <div className="sticky top-0 z-30 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800 px-5 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs font-bold">
+        <div className="sticky top-0 z-30 bg-neutral-950/92 backdrop-blur-md border-b border-neutral-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="px-2 sm:px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0">
               {car.make} • {car.year}
             </span>
-            <div className="hidden sm:block">
-              <h2 className="text-base font-bold text-white truncate max-w-md">
+            <div className="min-w-0">
+              <h2 className="text-xs sm:text-base font-bold text-white truncate max-w-[150px] sm:max-w-md">
                 {car.name}
               </h2>
-              <p className="text-[11px] text-neutral-400 font-mono">
+              <p className="hidden sm:block text-[11px] text-neutral-400 font-mono truncate">
                 VIN: {car.vin} • Location: Frankfurt Central Hub
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {onToggleCompare && (
               <button
+                type="button"
                 onClick={() => onToggleCompare(car)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
-                  isComparing 
-                    ? 'bg-amber-500 border-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20' 
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg border text-xs font-semibold transition-all whitespace-nowrap ${
+                  isComparing
+                    ? 'bg-amber-500 border-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                     : 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-600'
                 }`}
                 title={isComparing ? 'Remove from Comparison' : 'Add to Side-by-Side Comparison (Max 3)'}
               >
                 <ArrowLeftRight className="w-3.5 h-3.5" />
-                <span>{isComparing ? 'In Compare' : 'Compare'}</span>
+                <span className="hidden sm:inline">{isComparing ? 'In Compare' : 'Compare'}</span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => toggleFavoriteCar(car.id)}
-              className={`p-2 rounded-lg border transition-all ${
-                saved 
-                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-500' 
+              className={`p-2 min-w-[38px] min-h-[38px] rounded-lg border transition-all flex items-center justify-center ${
+                saved
+                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-500'
                   : 'bg-neutral-800 border-neutral-700 text-neutral-400 hover:text-white'
               }`}
               title="Save to Preferences"
+              aria-label="Save to Preferences"
             >
               <Heart className={`w-4 h-4 ${saved ? 'fill-rose-500' : ''}`} />
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors"
+              className="p-2 min-w-[38px] min-h-[38px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors flex items-center justify-center"
+              aria-label="Close vehicle details"
             >
               <X className="w-5 h-5" />
             </button>
@@ -128,7 +133,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
         </div>
 
         {/* Modal Scrollable Content */}
-        <div className="overflow-y-auto p-5 sm:p-7 space-y-8">
+        <div className="overflow-y-auto p-4 sm:p-7 space-y-6 sm:space-y-8">
           {/* Main Gallery & Top Specs */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Gallery Column (7 cols) */}
@@ -161,12 +166,13 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
               </div>
 
               {/* Thumbnails */}
-              <div className="grid grid-cols-5 gap-2">
+              <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                 {imageList.map((img, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all ${
+                    className={`relative aspect-[16/10] min-w-[74px] sm:min-w-0 rounded-lg overflow-hidden border transition-all shrink-0 ${
                       activeImageIndex === idx
                         ? 'border-amber-500 ring-2 ring-amber-500/20'
                         : 'border-neutral-800 opacity-60 hover:opacity-100'
@@ -354,13 +360,13 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
           </div>
 
           {/* Interactive Financing / Leasing Calculator */}
-          <div className="p-5 rounded-2xl bg-neutral-950 border border-neutral-800">
-            <div className="flex items-center justify-between mb-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950 border border-neutral-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2 text-white font-bold text-sm">
-                <Calculator className="w-4 h-4 text-amber-400" />
+                <Calculator className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>German Corporate & Private Leasing Calculator</span>
               </div>
-              <span className="text-xs font-mono text-amber-400">
+              <span className="text-xs font-mono text-amber-400 whitespace-nowrap">
                 Est. €{calculatedMonthlyPayment} / Month
               </span>
             </div>
@@ -404,6 +410,34 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Sticky Mobile Bottom CTA Bar */}
+        <div className="sm:hidden sticky bottom-0 z-30 bg-neutral-950/95 backdrop-blur-md border-t border-neutral-800 px-4 py-3 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-base font-extrabold text-white font-mono leading-tight truncate">
+              {displayPrice}
+            </p>
+            <p className="text-[10px] text-neutral-400 font-mono">
+              from €{car.monthlyFinancingEur}/mo
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenInquiry(car)}
+              className="px-3 py-2.5 min-h-[42px] rounded-xl bg-neutral-800 text-neutral-200 text-xs font-semibold border border-neutral-700 whitespace-nowrap"
+            >
+              Test Drive
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenCheckout(car)}
+              className="px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold whitespace-nowrap shadow-md shadow-amber-500/20"
+            >
+              Reserve €500
+            </button>
           </div>
         </div>
       </div>

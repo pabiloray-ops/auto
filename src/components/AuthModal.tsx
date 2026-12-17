@@ -69,7 +69,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* 1-Click Quick Demo Sign In Options */}
-        <div className="p-5 bg-neutral-950/60 border-b border-neutral-800">
+        <div className="p-4 sm:p-5 bg-neutral-950/60 border-b border-neutral-800">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
               <Sparkles className="w-3 h-3" />
@@ -78,7 +78,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <span className="text-[10px] text-neutral-400">Instant Preview</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               onClick={() => handleQuickDemo('frankfurt')}
               className="p-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700/80 hover:border-amber-500 text-left transition-all group"
@@ -112,12 +112,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Custom Login / Register Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
           <div className="flex rounded-lg bg-neutral-950 p-1 border border-neutral-800">
             <button
               type="button"
               onClick={() => setMode('login')}
-              className={`flex-1 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              className={`flex-1 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-md text-xs font-semibold transition-all ${
                 mode === 'login' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-400 hover:text-white'
               }`}
             >
@@ -126,7 +126,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => setMode('register')}
-              className={`flex-1 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              className={`flex-1 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-md text-xs font-semibold transition-all ${
                 mode === 'register' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-400 hover:text-white'
               }`}
             >
@@ -142,7 +142,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Christian Bauer"
-                className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 required
               />
             </div>
@@ -155,13 +155,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@business.de"
-              className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+              className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
               required
             />
           </div>
 
           {mode === 'register' && (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-xs font-semibold text-neutral-300 mb-1">City</label>
                 <input
@@ -169,7 +169,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Frankfurt"
-                  className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                  className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -179,7 +179,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   placeholder="Germany"
-                  className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                  className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -192,7 +192,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
           <button
             type="submit"
-            className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/10"
+            className="w-full py-3 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/10"
           >
             <span>{mode === 'login' ? 'Sign In to Dashboard' : 'Create Free Account'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

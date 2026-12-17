@@ -68,24 +68,26 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in">
-      <div className="relative w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
+      <div className="relative w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col">
         {/* Header */}
-        <div className="bg-neutral-950 border-b border-neutral-800 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+        <div className="bg-neutral-950 border-b border-neutral-800 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
               <CarIcon className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-white">Dealer Inquiry & Frankfurt Hub Booking</h3>
-              <p className="text-[11px] text-neutral-400 font-mono">
+            <div className="min-w-0">
+              <h3 className="text-xs sm:text-sm font-bold text-white truncate">Dealer Inquiry & Frankfurt Hub Booking</h3>
+              <p className="text-[11px] text-neutral-400 font-mono truncate">
                 {car.make} {car.model} • Hanauer Landstr. 410, Frankfurt
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300"
+            className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+            aria-label="Close inquiry modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -129,13 +131,13 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
             {/* Vehicle Summary Strip */}
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-neutral-950 border border-neutral-800">
+            <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-neutral-950 border border-neutral-800">
               <img
                 src={car.images.exteriorFront}
                 alt={car.name}
-                className="w-16 h-12 rounded-lg object-cover"
+                className="w-16 h-12 rounded-lg object-cover shrink-0"
                 referrerPolicy="no-referrer"
               />
               <div className="flex-1 min-w-0">
@@ -144,7 +146,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   €{car.priceEur.toLocaleString('de-DE')} • {car.engineType} ({car.powerHp} PS)
                 </p>
               </div>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 font-medium">
+              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 font-medium whitespace-nowrap">
                 TÜV Certified
               </span>
             </div>
@@ -154,7 +156,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               <label className="block text-xs font-semibold text-neutral-300 mb-2">
                 What would you like to arrange?
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {[
                   'Autobahn Test Drive',
                   'TÜV & CarFax Documentation',
@@ -165,7 +167,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                     key={type}
                     type="button"
                     onClick={() => setInquiryType(type as any)}
-                    className={`p-2 rounded-lg text-xs font-medium text-left border transition-all ${
+                    className={`p-2.5 min-h-[42px] rounded-lg text-xs font-medium text-left border transition-all ${
                       inquiryType === type
                         ? 'bg-amber-500/10 border-amber-500 text-amber-400'
                         : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white'
@@ -179,14 +181,14 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
             {/* If test drive, show date/time pickers */}
             {inquiryType === 'Autobahn Test Drive' && (
-              <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 text-xs">
                 <div>
                   <label className="text-neutral-400 block mb-1">Preferred Date</label>
                   <input
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-white text-xs"
+                    className="w-full min-h-[42px] bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-white text-xs"
                     required
                   />
                 </div>
@@ -195,7 +197,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   <select
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
-                    className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-white text-xs"
+                    className="w-full min-h-[42px] bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-white text-xs"
                   >
                     <option value="10:00">10:00 AM (Morning Slot)</option>
                     <option value="12:00">12:00 PM (Midday Slot)</option>

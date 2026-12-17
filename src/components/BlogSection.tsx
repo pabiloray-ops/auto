@@ -50,12 +50,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-xl sm:rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                   activeCategory === cat
                     ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/10'
                     : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
@@ -128,21 +129,21 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-neutral-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
+                <div className="mt-5 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={post.author.avatar}
                       alt={post.author.name}
-                      className="w-7 h-7 rounded-full object-cover border border-neutral-700"
+                      className="w-7 h-7 rounded-full object-cover border border-neutral-700 shrink-0"
                       referrerPolicy="no-referrer"
                     />
-                    <div>
-                      <p className="text-xs font-semibold text-white">{post.author.name}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-white truncate">{post.author.name}</p>
                       <p className="text-[10px] text-neutral-400 truncate max-w-[140px]">{post.author.role}</p>
                     </div>
                   </div>
 
-                  <span className="text-xs font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="text-xs font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform whitespace-nowrap shrink-0">
                     <span>Read Full Review</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -158,32 +159,34 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in">
           <div className="relative w-full max-w-4xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
             {/* Header */}
-            <div className="sticky top-0 z-20 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800 px-6 py-4 flex items-center justify-between">
-              <span className="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold">
+            <div className="sticky top-0 z-20 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+              <span className="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold truncate">
                 {selectedPost.category}
               </span>
 
               <button
+                type="button"
                 onClick={() => setSelectedPost(null)}
-                className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300"
+                className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+                aria-label="Close article"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Scrollable Article Body */}
-            <div className="overflow-y-auto p-6 sm:p-8 space-y-6">
+            <div className="overflow-y-auto p-4 sm:p-8 space-y-6">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-mono leading-tight">
+                <h1 className="text-xl sm:text-3xl font-extrabold text-white font-mono leading-tight">
                   {selectedPost.title}
                 </h1>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-neutral-800 text-xs text-neutral-400">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pb-5 sm:pb-6 border-b border-neutral-800 text-xs text-neutral-400">
                   <div className="flex items-center gap-3">
                     <img
                       src={selectedPost.author.avatar}
                       alt={selectedPost.author.name}
-                      className="w-10 h-10 rounded-full object-cover border border-amber-500/40"
+                      className="w-10 h-10 rounded-full object-cover border border-amber-500/40 shrink-0"
                       referrerPolicy="no-referrer"
                     />
                     <div>
@@ -192,7 +195,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                     <span>{selectedPost.date}</span>
                     <span>•</span>
                     <span>{selectedPost.readTime}</span>
@@ -205,7 +208,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
               </div>
 
               {/* Cover Image */}
-              <div className="aspect-[21/9] rounded-xl overflow-hidden border border-neutral-800">
+              <div className="aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden border border-neutral-800">
                 <img
                   src={selectedPost.coverImage}
                   alt={selectedPost.title}

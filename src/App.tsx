@@ -18,6 +18,7 @@ import { UserDashboardModal } from './components/UserDashboardModal';
 import { Footer } from './components/Footer';
 import { VehicleComparisonModal } from './components/VehicleComparisonModal';
 import { ComparisonDock } from './components/ComparisonDock';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { 
   ChevronRight, 
   MapPin, 
@@ -31,6 +32,7 @@ import {
 } from 'lucide-react';
 
 function MainAppContent() {
+  const { isAuthenticated } = useAuth();
   // Navigation & Modal states
   const [selectedCarForDetail, setSelectedCarForDetail] = useState<Car | null>(null);
   const [selectedCarForInquiry, setSelectedCarForInquiry] = useState<Car | null>(null);
@@ -223,9 +225,9 @@ function MainAppContent() {
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans">
       {/* Toast message banner */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 rounded-xl bg-neutral-900 border border-amber-500 shadow-2xl flex items-center gap-3 text-white text-xs animate-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 p-3.5 sm:p-4 rounded-xl bg-neutral-900 border border-amber-500 shadow-2xl flex items-center gap-3 text-white text-xs animate-in slide-in-from-bottom-3 duration-200 max-w-md sm:max-w-sm">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-          <span className="font-medium">{toastMessage}</span>
+          <span className="font-medium leading-snug">{toastMessage}</span>
         </div>
       )}
 
@@ -286,9 +288,9 @@ function MainAppContent() {
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight flex items-center gap-2">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-white font-mono tracking-tight flex flex-wrap items-center gap-2">
                 <span>Vehicle Marketplace & Available Inventory</span>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-normal">
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-normal whitespace-nowrap">
                   {filteredCars.length} in stock
                 </span>
               </h2>
@@ -384,6 +386,21 @@ function MainAppContent() {
       <Footer
         onScrollToSection={scrollToSection}
         onOpenSeoInspector={() => setSeoInspectorOpen(true)}
+      />
+
+      {/* Mobile Thumb-Zone Bottom Navigation */}
+      <MobileBottomNav
+        onScrollToSection={scrollToSection}
+        onOpenComparison={() => setComparisonModalOpen(true)}
+        onOpenAccountOrSaved={() => {
+          if (isAuthenticated) {
+            setDashboardInitialTab('saved');
+            setDashboardModalOpen(true);
+          } else {
+            setAuthModalOpen(true);
+          }
+        }}
+        comparisonCount={comparisonCarIds.length}
       />
 
       {/* Modals */}

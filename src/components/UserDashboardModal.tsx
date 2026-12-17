@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Heart, 
@@ -36,6 +36,10 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
 }) => {
   const { user, toggleFavoriteCar, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<'saved' | 'inquiries' | 'reservations'>(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   if (!isOpen || !user) return null;
 
@@ -83,46 +87,49 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-neutral-800 bg-neutral-950/60 px-6 gap-2">
+        <div className="flex overflow-x-auto no-scrollbar border-b border-neutral-800 bg-neutral-950/60 px-4 sm:px-6 gap-2 shrink-0">
           <button
+            type="button"
             onClick={() => setActiveTab('saved')}
-            className={`py-3 px-4 text-xs font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`py-3 px-3.5 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'saved'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <Heart className="w-3.5 h-3.5" />
+            <Heart className="w-3.5 h-3.5 shrink-0" />
             <span>Saved Wishlist ({user.savedCarIds.length})</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('inquiries')}
-            className={`py-3 px-4 text-xs font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`py-3 px-3.5 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'inquiries'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Dealer Inquiries & Test Drives ({user.inquiries?.length || 0})</span>
+            <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+            <span>Dealer Inquiries ({user.inquiries?.length || 0})</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('reservations')}
-            className={`py-3 px-4 text-xs font-bold border-b-2 transition-all flex items-center gap-2 ${
+            className={`py-3 px-3.5 min-h-[44px] text-xs font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'reservations'
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Reservations & Orders ({user.reservations?.length || 0})</span>
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>Reservations ({user.reservations?.length || 0})</span>
           </button>
         </div>
 
         {/* Tab Contents */}
-        <div className="overflow-y-auto p-6 flex-1">
+        <div className="overflow-y-auto p-4 sm:p-6 flex-1">
           {/* TAB 1: Saved Preferences / Wishlist */}
           {activeTab === 'saved' && (
             <div>

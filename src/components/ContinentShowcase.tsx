@@ -103,21 +103,21 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-black/40" />
 
-                  <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className="text-2xl">{item.flag}</span>
+                  <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-2">
+                    <span className="text-xl sm:text-2xl">{item.flag}</span>
                     <span className="text-xs font-bold font-mono text-white bg-black/70 px-2.5 py-1 rounded backdrop-blur-md border border-white/10">
                       {item.name}
                     </span>
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded border font-mono ${item.badgeColor}`}>
+                    <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded border font-mono ${item.badgeColor}`}>
                       {item.badge}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <h3 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
                     {item.title}
                   </h3>
@@ -130,12 +130,12 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-neutral-800/80 text-xs">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-neutral-800/80 text-xs">
                 <span className="text-neutral-400 font-mono text-[11px]">
                   {item.stats}
                 </span>
 
-                <span className="font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <span className="font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform whitespace-nowrap shrink-0">
                   <span>Explore {item.region} Inventory</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

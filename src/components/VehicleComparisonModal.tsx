@@ -128,28 +128,39 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
       <div className="relative w-full max-w-7xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col">
         
         {/* Sticky Header */}
-        <div className="sticky top-0 z-30 bg-neutral-950/95 backdrop-blur-md border-b border-neutral-800 px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
-              <ArrowLeftRight className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 id="comparison-title" className="text-base sm:text-lg font-bold text-white font-mono">
-                  Vehicle Specification Comparison
-                </h2>
-                <span className="px-2 py-0.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-300 text-xs font-mono">
-                  {comparisonCars.length} / 3 Selected
-                </span>
+        <div className="sticky top-0 z-30 bg-neutral-950/95 backdrop-blur-md border-b border-neutral-800 px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                <ArrowLeftRight className="w-5 h-5" />
               </div>
-              <p className="text-xs text-neutral-400">
-                Side-by-side German homologation, performance metrics, and transatlantic imports
-              </p>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 id="comparison-title" className="text-sm sm:text-lg font-bold text-white font-mono truncate">
+                    Vehicle Specification Comparison
+                  </h2>
+                  <span className="px-2 py-0.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-300 text-[11px] font-mono whitespace-nowrap">
+                    {comparisonCars.length} / 3
+                  </span>
+                </div>
+                <p className="hidden sm:block text-xs text-neutral-400 truncate">
+                  Side-by-side German homologation, performance metrics, and transatlantic imports
+                </p>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="lg:hidden p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+              aria-label="Close comparison modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
           {/* Controls */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {comparisonCars.length > 1 && (
               <>
                 <button
@@ -192,8 +203,9 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
             )}
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors ml-auto sm:ml-0"
+              className="hidden lg:flex p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors"
               aria-label="Close comparison modal"
             >
               <X className="w-5 h-5" />
@@ -879,9 +891,9 @@ const SpecRow: React.FC<SpecRowProps> = ({
         const best = isBest ? isBest(car) : false;
 
         return (
-          <div key={car.id} className="flex items-center justify-between md:justify-start gap-2">
-            <span className="md:hidden text-[11px] text-neutral-500 font-mono">
-              {car.name}:
+          <div key={car.id} className="flex items-center justify-between md:justify-start gap-2 min-w-0">
+            <span className="md:hidden text-[11px] text-neutral-500 font-mono truncate max-w-[135px]">
+              {car.make} {car.model}:
             </span>
             <div className="flex items-center gap-1.5 flex-wrap">
               {renderCustom ? (

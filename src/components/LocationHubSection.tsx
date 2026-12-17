@@ -82,14 +82,14 @@ export const LocationHubSection: React.FC = () => {
             <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-4 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-4 mb-4">
                 <div>
                   <span className="text-[10px] uppercase font-mono tracking-wider text-amber-500 font-bold">
                     Official European Dealership
                   </span>
-                  <h3 className="text-lg font-bold text-white">GlobalAutoDrive Central Europe</h3>
+                  <h3 className="text-base sm:text-lg font-bold text-white">GlobalAutoDrive Central Europe</h3>
                 </div>
-                <span className="text-xs px-2.5 py-1 rounded bg-emerald-950 border border-emerald-800 text-emerald-400 font-mono">
+                <span className="text-xs px-2.5 py-1 rounded bg-emerald-950 border border-emerald-800 text-emerald-400 font-mono whitespace-nowrap">
                   Open Today
                 </span>
               </div>
@@ -131,7 +131,7 @@ export const LocationHubSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400">
+              <div className="mt-5 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-400">
                 <span>Branch Centers:</span>
                 <span className="font-mono text-neutral-200">Munich • Hamburg • Stuttgart</span>
               </div>

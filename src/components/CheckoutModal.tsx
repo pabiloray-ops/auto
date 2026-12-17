@@ -94,27 +94,29 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto animate-in fade-in">
       <div className="relative w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[95vh] flex flex-col">
         {/* Header */}
-        <div className="bg-neutral-950 border-b border-neutral-800 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+        <div className="bg-neutral-950 border-b border-neutral-800 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
               <Lock className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <span>Secure German Escrow Payment Gateway</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono">
+            <div className="min-w-0">
+              <h3 className="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-1.5">
+                <span className="truncate">Secure German Escrow Payment Gateway</span>
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono whitespace-nowrap">
                   256-Bit SSL
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400 font-mono">
-                Deutsche Bank Frankfurt Escrow Protection • GlobalAutoDrive Central Europe
+              <p className="text-[11px] text-neutral-400 font-mono truncate">
+                Deutsche Bank Frankfurt Escrow • GlobalAutoDrive
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300"
+            className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+            aria-label="Close checkout"
           >
             <X className="w-5 h-5" />
           </button>
@@ -208,24 +210,24 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
         ) : (
           /* Payment Form */
-          <form onSubmit={handleProcessPayment} className="p-6 overflow-y-auto space-y-5">
+          <form onSubmit={handleProcessPayment} className="p-4 sm:p-6 overflow-y-auto space-y-5">
             {/* Selected Car Bar */}
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
+              <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={car.images.exteriorFront}
                   alt={car.name}
-                  className="w-16 h-12 rounded-lg object-cover"
+                  className="w-16 h-12 rounded-lg object-cover shrink-0"
                   referrerPolicy="no-referrer"
                 />
-                <div>
-                  <h4 className="text-xs font-bold text-white">{car.name}</h4>
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-white truncate">{car.name}</h4>
                   <p className="text-[11px] text-neutral-400 font-mono">
-                    Total Vehicle Price: €{car.priceEur.toLocaleString('de-DE')} (incl. 19% MwSt.)
+                    Price: €{car.priceEur.toLocaleString('de-DE')} (incl. 19% MwSt.)
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-1 rounded font-mono font-bold">
+              <span className="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-1 rounded font-mono font-bold whitespace-nowrap">
                 {car.region}
               </span>
             </div>
@@ -320,14 +322,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 text-xs">
-                <div className="col-span-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="sm:col-span-2">
                   <input
                     type="text"
                     value={streetAddress}
                     onChange={(e) => setStreetAddress(e.target.value)}
                     placeholder="Street and House Number"
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                    className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                     required
                   />
                 </div>
@@ -337,25 +339,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="PLZ / Zip"
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none font-mono"
+                    className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none font-mono"
                     required
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <input
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="City (e.g. Frankfurt, Munich, Berlin)"
-                  className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                  className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                   required
                 />
                 <select
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
+                  className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 >
                   <option value="Germany">Germany (Deutschland)</option>
                   <option value="Austria">Austria (Österreich)</option>
@@ -372,7 +374,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 Choose Secure Payment Method
               </label>
 
-              <div className="grid grid-cols-3 gap-2 text-xs mb-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs mb-3">
                 {[
                   'SEPA Instant Bank Transfer',
                   'Credit Card (Visa/Mastercard)',
@@ -382,7 +384,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     key={method}
                     type="button"
                     onClick={() => setPaymentMethod(method as any)}
-                    className={`p-2.5 rounded-lg font-medium border text-center transition-all ${
+                    className={`p-2.5 min-h-[42px] rounded-lg font-medium border text-center transition-all ${
                       paymentMethod === method
                         ? 'bg-neutral-800 border-amber-500 text-amber-400 font-bold'
                         : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white'
@@ -467,7 +469,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             {/* Total Due & Submit */}
-            <div className="pt-4 border-t border-neutral-800 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] text-neutral-400">Amount Due Today</p>
                 <p className="text-2xl font-extrabold text-amber-400 font-mono">
@@ -478,7 +480,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
+                className="px-6 py-3 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all whitespace-nowrap"
               >
                 {isProcessing ? (
                   <span>Securing Vehicle in Escrow...</span>

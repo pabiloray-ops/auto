@@ -26,15 +26,18 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
       {/* Container arrivals ticker */}
       <div className="bg-neutral-900/90 border-b border-neutral-800 py-3 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-neutral-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="font-semibold text-white">Bremerhaven Import Log:</span>
-            <span>Vessel "Tokyo Highway" docked with 42x Toyota RAV4 Prime & Lexus RX units. Homologation underway.</span>
+          <div className="flex items-start sm:items-center gap-2 text-neutral-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0" />
+            <div>
+              <span className="font-semibold text-white">Bremerhaven Import Log: </span>
+              <span>Vessel "Tokyo Highway" docked with 42x Toyota RAV4 Prime & Lexus RX units. Homologation underway.</span>
+            </div>
           </div>
 
           <button
+            type="button"
             onClick={onOpenSeoInspector}
-            className="flex items-center gap-1.5 text-amber-400 hover:text-amber-300 text-xs font-mono font-medium underline"
+            className="flex items-center gap-1.5 text-amber-400 hover:text-amber-300 text-xs font-mono font-medium underline whitespace-nowrap"
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>Inspect SEO Schema.org & Meta</span>
@@ -42,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-24 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
           {/* Brand & Frankfurt HQ */}
           <div className="lg:col-span-2 space-y-3">
