@@ -23,8 +23,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const [city, setCity] = useState('Frankfurt am Main');
-  const [country, setCountry] = useState('Germany');
+  const [city, setCity] = useState('Amsterdam');
+  const [country, setCountry] = useState('Netherlands');
 
   if (!isOpen) return null;
 
@@ -33,12 +33,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     if (mode === 'login') {
       login(email || 'enthusiast@globalautodrive.eu', name || 'Car Collector');
     } else {
-      register(name || 'Collector', email || 'collector@example.de', city, country);
+      register(name || 'Collector', email || 'collector@globalautodrive.eu', city, country);
     }
     onClose();
   };
 
-  const handleQuickDemo = (profile: 'frankfurt' | 'munich') => {
+  const handleQuickDemo = (profile: 'amsterdam' | 'europe') => {
     quickLoginDemo(profile);
     onClose();
   };
@@ -80,14 +80,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
-              onClick={() => handleQuickDemo('frankfurt')}
+              onClick={() => handleQuickDemo('amsterdam')}
               className="p-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700/80 hover:border-amber-500 text-left transition-all group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white group-hover:text-amber-400">
-                  Maximilian W.
+                  Hendrik v.d. Berg
                 </span>
-                <span className="text-[10px] text-neutral-400">🇩🇪 FRA</span>
+                <span className="text-[10px] text-neutral-400">🇳🇱 AMS</span>
               </div>
               <p className="text-[10px] text-neutral-400 mt-0.5 truncate">
                 3 Saved Cars • 1 Test Drive
@@ -95,14 +95,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             </button>
 
             <button
-              onClick={() => handleQuickDemo('munich')}
+              onClick={() => handleQuickDemo('europe')}
               className="p-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700/80 hover:border-amber-500 text-left transition-all group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white group-hover:text-amber-400">
-                  Sarah Lindqvist
+                  Sophie Laurent
                 </span>
-                <span className="text-[10px] text-neutral-400">🇩🇪 MUC</span>
+                <span className="text-[10px] text-neutral-400">🇪🇺 BRU</span>
               </div>
               <p className="text-[10px] text-neutral-400 mt-0.5 truncate">
                 Mustang & Lexus Enthusiast
@@ -141,7 +141,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Christian Bauer"
+                placeholder="e.g. Pieter de Vries"
                 className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 required
               />
@@ -154,7 +154,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@business.de"
+              placeholder="name@company.eu"
               className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
               required
             />
@@ -168,7 +168,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="Frankfurt"
+                  placeholder="Amsterdam"
                   className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
@@ -178,7 +178,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  placeholder="Germany"
+                  placeholder="Netherlands"
                   className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>

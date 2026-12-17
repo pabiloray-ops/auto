@@ -25,7 +25,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
 
-  const categories = ['ALL', 'Comparative Test', 'Import Guide', 'Autobahn EV Analysis'];
+  const categories = ['ALL', 'Comparative Test', 'Import Guide', 'European EV Analysis'];
 
   const filteredPosts = activeCategory === 'ALL'
     ? BLOG_POSTS
@@ -39,13 +39,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/60 text-blue-300 text-xs font-semibold mb-3">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Frankfurt Editorial Desk • Transatlantic Insights</span>
+              <span>Amsterdam Editorial Desk • Pan-European Insights</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
               Expert Automotive Reviews & Import Guides
             </h2>
             <p className="text-sm text-neutral-400 mt-2 max-w-2xl">
-              In-depth Autobahn evaluations, §21 StVZO homologation breakdowns, and head-to-head comparisons of Japanese hybrids vs. American muscle vs. German domestic benchmarks.
+              In-depth European road evaluations, RDW & EU CoC homologation breakdowns, and head-to-head comparisons of Japanese hybrids, American muscle, and domestic European icons.
             </p>
           </div>
 
@@ -237,7 +237,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2 flex items-center gap-1.5 font-mono">
                     <XCircle className="w-4 h-4" />
-                    Trade-offs & German Limitations
+                    Trade-offs & European Considerations
                   </h4>
                   <ul className="space-y-1.5 text-xs text-neutral-300">
                     {selectedPost.cons.map((c, i) => (
@@ -261,7 +261,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
               {selectedPost.relatedCarIds.length > 0 && (
                 <div className="pt-6 border-t border-neutral-800">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3 font-mono">
-                    Vehicles Evaluated in this Review (Available in Frankfurt)
+                    Vehicles Evaluated in this Review (Available in Amsterdam)
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {selectedPost.relatedCarIds.map((cId) => {

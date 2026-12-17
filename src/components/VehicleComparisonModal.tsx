@@ -40,7 +40,7 @@ interface VehicleComparisonModalProps {
 const REGION_FLAGS: Record<string, string> = {
   Japan: '🇯🇵',
   'North America': '🇺🇸',
-  Europe: '🇩🇪',
+  Europe: '🇪🇺',
   'South Korea': '🇰🇷',
 };
 
@@ -144,7 +144,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   </span>
                 </div>
                 <p className="hidden sm:block text-xs text-neutral-400 truncate">
-                  Side-by-side German homologation, performance metrics, and transatlantic imports
+                  Side-by-side EU RDW homologation, performance metrics, and Pan-European pricing
                 </p>
               </div>
             </div>
@@ -224,7 +224,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
               </div>
               <h3 className="text-lg font-bold text-white mb-2">No Vehicles Currently Selected</h3>
               <p className="text-xs text-neutral-400 leading-relaxed mb-6">
-                Select up to three vehicles from our Frankfurt inventory to compare German TÜV homologation, Autobahn horsepower, WLTP efficiency, and 19% MwSt. pricing side by side.
+                Select up to three vehicles from our Netherlands hub to compare RDW / EU CoC homologation, highway horsepower, WLTP efficiency, and EU VAT-deductible pricing side by side.
               </p>
 
               {/* Quick Launch Presets */}
@@ -274,7 +274,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   </div>
                   <div className="pt-3 border-t border-neutral-800/80">
                     <p className="text-[10px] text-neutral-500">
-                      🇩🇪 All prices include 19% MwSt. and §21 StVZO inspection.
+                      🇪🇺 All vehicles include RDW / EU CoC inspection & 0% EU B2B export support.
                     </p>
                   </div>
                 </div>
@@ -332,7 +332,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                           </span>
                           {car.vatDeductible && (
                             <span className="text-[10px] text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-800/50">
-                              MwSt. 19%
+                              VAT Deductible
                             </span>
                           )}
                         </div>
@@ -461,12 +461,12 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
               <div className="space-y-6">
 
                 {/* Section 1: Pricing & Financing */}
-                <ComparisonSection title="Pricing, MwSt. & Financing" icon={<Fuel className="w-4 h-4 text-amber-400" />}>
+                <ComparisonSection title="Pricing, EU VAT & Financing" icon={<Fuel className="w-4 h-4 text-amber-400" />}>
                   <SpecRow
                     label="Retail Price"
-                    sub="German List Price"
+                    sub="Netherlands Showroom Price"
                     comparisonCars={comparisonCars}
-                    getValue={(c) => selectedCurrency === 'EUR' ? `€${c.priceEur.toLocaleString('de-DE')}` : `$${c.priceUsdEquivalent.toLocaleString('en-US')}`}
+                    getValue={(c) => selectedCurrency === 'EUR' ? `€${c.priceEur.toLocaleString('nl-NL')}` : `$${c.priceUsdEquivalent.toLocaleString('en-US')}`}
                     isBest={(c) => bestValues.priceEur === c.priceEur}
                     bestBadge="Best Value"
                     highlightDiff={highlightDifferences}
@@ -476,35 +476,35 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                     label="Monthly Leasing"
                     sub="from 48 mo. estimate"
                     comparisonCars={comparisonCars}
-                    getValue={(c) => `€${c.monthlyFinancingEur.toLocaleString('de-DE')} / mo`}
+                    getValue={(c) => `€${c.monthlyFinancingEur.toLocaleString('nl-NL')} / mo`}
                     highlightDiff={highlightDifferences}
                     onlyDiff={onlyDifferences}
                   />
                   <SpecRow
-                    label="German 19% MwSt."
-                    sub="Tax deductible for business"
+                    label="EU VAT / BTW"
+                    sub="0% Intra-EU B2B Supply eligible"
                     comparisonCars={comparisonCars}
-                    getValue={(c) => c.vatDeductible ? 'Yes (19% Deductible)' : 'Regular / Differential'}
+                    getValue={(c) => c.vatDeductible ? 'Yes (0% EU Export Eligible)' : 'Margin / Standard'}
                     renderCustom={(c) => (
                       <span className={`inline-flex items-center gap-1 text-xs font-semibold ${c.vatDeductible ? 'text-emerald-400' : 'text-neutral-400'}`}>
                         {c.vatDeductible ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Minus className="w-3.5 h-3.5" />}
-                        {c.vatDeductible ? '19% Deductible' : 'Standard'}
+                        {c.vatDeductible ? 'VAT Deductible' : 'Margin Scheme'}
                       </span>
                     )}
                     highlightDiff={highlightDifferences}
                     onlyDiff={onlyDifferences}
                   />
                   <SpecRow
-                    label="0.5% Company Car Tax"
-                    sub="Dienstwagenbesteuerung advantage"
+                    label="EU Low-CO2 Tax Incentive"
+                    sub="NL Bijtelling & EU fleet advantage"
                     comparisonCars={comparisonCars}
-                    getValue={(c) => (c.engineType === 'Electric' || c.engineType === 'Plug-in Hybrid') ? 'Eligible (0.5% rate)' : 'Standard (1.0% rate)'}
+                    getValue={(c) => (c.engineType === 'Electric' || c.engineType === 'Plug-in Hybrid') ? 'Zero / Low CO2 Tier' : 'Standard Rate'}
                     renderCustom={(c) => {
                       const eligible = c.engineType === 'Electric' || c.engineType === 'Plug-in Hybrid';
                       return (
                         <span className={`inline-flex items-center gap-1 text-xs font-semibold ${eligible ? 'text-emerald-400' : 'text-neutral-400'}`}>
                           {eligible ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Minus className="w-3.5 h-3.5" />}
-                          {eligible ? '0.5% Tax Rate' : '1.0% Standard'}
+                          {eligible ? 'Low-Emission Tier' : 'Standard Tier'}
                         </span>
                       );
                     }}
@@ -513,9 +513,9 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                   <SpecRow
                     label="Mileage"
-                    sub="Verified German import odometer"
+                    sub="Verified European import odometer"
                     comparisonCars={comparisonCars}
-                    getValue={(c) => `${c.mileageKm.toLocaleString('de-DE')} km`}
+                    getValue={(c) => `${c.mileageKm.toLocaleString('nl-NL')} km`}
                     highlightDiff={highlightDifferences}
                     onlyDiff={onlyDifferences}
                   />
@@ -583,8 +583,8 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                 </ComparisonSection>
 
-                {/* Section 3: Performance & Autobahn Dynamics */}
-                <ComparisonSection title="Autobahn Performance & Speed" icon={<Gauge className="w-4 h-4 text-blue-400" />}>
+                {/* Section 3: Performance & Highway Dynamics */}
+                <ComparisonSection title="European Performance & Speed" icon={<Gauge className="w-4 h-4 text-blue-400" />}>
                   <SpecRow
                     label="0–100 km/h Sprint"
                     sub="Acceleration time"
@@ -596,7 +596,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                     onlyDiff={onlyDifferences}
                   />
                   <SpecRow
-                    label="Autobahn Top Speed"
+                    label="Top Speed"
                     sub="Verified continuous speed"
                     comparisonCars={comparisonCars}
                     getValue={(c) => `${c.topSpeedKmh} km/h`}
@@ -659,14 +659,14 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                     onlyDiff={onlyDifferences}
                   />
                   <SpecRow
-                    label="German Environmental Badge"
-                    sub="Feinstaubplakette (Urban zones)"
+                    label="EU Clean-Air Zone Status"
+                    sub="Euro 6d Zero-Emission Zone access"
                     comparisonCars={comparisonCars}
-                    getValue={() => 'Grüne Plakette (Euro 6d)'}
+                    getValue={() => 'Euro 6d Approved (All EU Cities)'}
                     renderCustom={() => (
                       <span className="inline-flex items-center gap-1 text-xs text-emerald-400 font-medium">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        Grün (Level 4 / Euro 6d)
+                        Euro 6d / EU LEZ Ready
                       </span>
                     )}
                     highlightDiff={highlightDifferences}
@@ -674,11 +674,11 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                 </ComparisonSection>
 
-                {/* Section 5: German TÜV Homologation & Logistics */}
-                <ComparisonSection title="German Homologation & Logistics" icon={<ShieldCheck className="w-4 h-4 text-emerald-400" />}>
+                {/* Section 5: EU Homologation & Logistics */}
+                <ComparisonSection title="European Homologation & Logistics" icon={<ShieldCheck className="w-4 h-4 text-emerald-400" />}>
                   <SpecRow
-                    label="TÜV Inspection"
-                    sub="§21 StVZO single vehicle approval"
+                    label="RDW / EU Inspection"
+                    sub="EU WVTA & CoC vehicle approval"
                     comparisonCars={comparisonCars}
                     getValue={(c) => c.tuvInspectionStatus}
                     renderCustom={(c) => (
@@ -700,7 +700,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                   <SpecRow
                     label="Stock Location"
-                    sub="Direct collection point"
+                    sub="Collection or Pan-EU transport"
                     comparisonCars={comparisonCars}
                     getValue={(c) => c.stockLocation}
                     highlightDiff={highlightDifferences}
@@ -708,7 +708,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                   <SpecRow
                     label="VIN (Chassis Number)"
-                    sub="KBA registered"
+                    sub="RDW & EU registered"
                     comparisonCars={comparisonCars}
                     getValue={(c) => c.vin}
                     renderCustom={(c) => (
@@ -721,11 +721,11 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                   />
                 </ComparisonSection>
 
-                {/* Section 6: German Market Analysis */}
-                <ComparisonSection title="German Market Suitability & Analysis" icon={<Sparkles className="w-4 h-4 text-amber-400" />}>
+                {/* Section 6: European Market Analysis */}
+                <ComparisonSection title="European Market Suitability & Analysis" icon={<Sparkles className="w-4 h-4 text-amber-400" />}>
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-3 bg-neutral-950/60 rounded-xl border border-neutral-800">
                     <div className="text-xs font-semibold text-neutral-300">
-                      Why European & German Buyers Import This Model
+                      Why European Buyers Import This Model
                     </div>
                     {comparisonCars.map((car) => (
                       <div key={car.id} className="text-xs text-neutral-300 leading-relaxed bg-amber-500/5 p-3 rounded-lg border border-amber-500/20">
@@ -796,7 +796,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>
-              All imports inspected under §21 StVZO single-vehicle approval at Frankfurt Hub.
+              All imports inspected under RDW & EU CoC homologation standards at Amsterdam Hub, NL.
             </span>
           </div>
           <div className="flex items-center gap-2 ml-auto">

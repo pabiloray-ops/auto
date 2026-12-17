@@ -42,8 +42,8 @@ export interface Car {
   tuvInspectionStatus: string;
   warrantyMonths: number;
   vin: string;
-  stockLocation: string; // e.g. "Frankfurt Central Hub"
-  availabilityStatus: 'In Showroom (Frankfurt)' | 'Port Arrival (Bremerhaven)' | 'Express Order (Yokohama/LA)';
+  stockLocation: string; // e.g. "Amsterdam Central Hub"
+  availabilityStatus: 'In Showroom (Amsterdam)' | 'Port Arrival (Rotterdam)' | 'Express Order (Yokohama/LA)';
   images: {
     exteriorFront: string;
     sideProfile: string;
@@ -62,7 +62,7 @@ export interface BlogPost {
   id: string;
   title: string;
   slug: string;
-  category: 'Comparative Test' | 'Import Guide' | 'Autobahn EV Analysis' | 'Reliability Index';
+  category: 'Comparative Test' | 'Import Guide' | 'European EV Analysis' | 'Reliability Index';
   excerpt: string;
   readTime: string;
   date: string;
@@ -87,7 +87,7 @@ export interface DealerInquiry {
   customerName: string;
   email: string;
   phone: string;
-  inquiryType: 'Autobahn Test Drive' | 'TÜV & CarFax Documentation' | 'Export / Delivery Quote' | 'Trade-In Valuation';
+  inquiryType: 'European Highway Test Drive' | 'RDW, EU CoC & CarFax Docs' | 'Export / Delivery Quote' | 'Trade-In Valuation';
   preferredDate?: string;
   preferredTime?: string;
   message: string;
@@ -102,7 +102,7 @@ export interface ReservationTransaction {
   carPrice: number;
   depositAmount: number;
   paymentType: 'Holding Deposit (€500)' | 'Direct Purchase / Down Payment';
-  paymentMethod: 'Credit Card (Visa/Mastercard)' | 'SEPA Instant Bank Transfer' | 'Sofort / Klarna';
+  paymentMethod: 'Credit Card (Visa/Mastercard)' | 'SEPA Instant Bank Transfer' | 'iDEAL / Klarna';
   customerName: string;
   email: string;
   city: string;

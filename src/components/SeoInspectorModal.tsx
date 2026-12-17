@@ -35,25 +35,26 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
       {
         '@type': 'AutoDealer',
         '@id': 'https://globalautodrive.eu/#dealership',
-        name: 'GlobalAutoDrive Central Europe',
-        legalName: 'GlobalAutoDrive Central Europe GmbH',
+        name: 'GlobalAutoDrive Europe',
+        legalName: 'GlobalAutoDrive Europe B.V.',
         url: 'https://globalautodrive.eu',
         logo: 'https://globalautodrive.eu/assets/logo.png',
-        description: 'Europe\'s leading transatlantic automotive marketplace based in Frankfurt, Germany. Specializing in Japanese hybrid SUVs and American performance vehicles with TÜV §21 Vollabnahme certification.',
-        telephone: '+49-69-8921-4400',
+        description: 'Europe\'s leading transatlantic automotive marketplace based in Amsterdam & Port of Rotterdam, Netherlands. Specializing in Japanese hybrid SUVs and American performance vehicles with RDW & EU CoC homologation for all of Europe.',
+        telephone: '+31-20-894-3100',
         priceRange: '€€€€',
+        areaServed: 'Europe',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Hanauer Landstraße 410',
-          addressLocality: 'Frankfurt am Main',
-          postalCode: '60314',
-          addressRegion: 'Hessen',
-          addressCountry: 'DE',
+          streetAddress: 'Arena Boulevard 220',
+          addressLocality: 'Amsterdam',
+          postalCode: '1101 DJ',
+          addressRegion: 'Noord-Holland',
+          addressCountry: 'NL',
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 50.1132,
-          longitude: 8.7351,
+          latitude: 52.3132,
+          longitude: 4.9415,
         },
         openingHoursSpecification: [
           {
@@ -66,7 +67,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
       },
       {
         '@type': 'ItemList',
-        name: 'High-Demand Japanese & American Vehicles in Germany',
+        name: 'High-Demand Japanese & American Vehicles in Europe',
         itemListElement: CARS_DATA.slice(0, 4).map((car, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -188,7 +189,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
           {activeTab === 'serp' && (
             <div className="space-y-4">
               <div className="p-3 rounded-lg bg-blue-950/30 border border-blue-800/40 text-xs text-neutral-300">
-                Preview how Google Germany (Google.de) displays the optimized meta snippet for search queries like <strong className="text-amber-400">"Japanese SUVs Germany"</strong> and <strong className="text-amber-400">"American car import Frankfurt TÜV"</strong>.
+                Preview how Google Europe (Google.nl / Google.eu) displays the optimized meta snippet for search queries like <strong className="text-amber-400">"Japanese SUVs Europe"</strong> and <strong className="text-amber-400">"American car import Rotterdam RDW"</strong>.
               </div>
 
               {/* Google Result Mock */}
@@ -197,26 +198,26 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                   <div className="w-4 h-4 rounded-full bg-amber-500 flex items-center justify-center text-[9px] font-bold text-black">
                     G
                   </div>
-                  <span>https://globalautodrive.eu › cars › germany-import</span>
+                  <span>https://globalautodrive.eu › europe › netherlands-hub</span>
                 </div>
 
                 <h4 className="text-blue-800 hover:underline text-lg font-medium cursor-pointer leading-snug">
-                  GlobalAutoDrive | Europe's Transatlantic & Japanese Car Marketplace | Frankfurt
+                  GlobalAutoDrive | Europe's Transatlantic & Japanese Car Hub | Amsterdam, NL
                 </h4>
 
                 <p className="text-xs text-neutral-700 mt-1.5 leading-relaxed">
-                  Discover high-demand SUVs, sedans, and performance cars from Japan, America, and Europe for the German market. TÜV Rheinland §21 certified, expert reviews, and secure European vehicle transactions in Frankfurt am Main...
+                  Discover high-demand SUVs, sedans, and performance cars from Japan, America, and Europe delivered from our Amsterdam & Rotterdam hub across all of Europe. RDW & EU CoC certified, 0% EU B2B VAT export, and ING escrow protection...
                 </p>
 
                 {/* Sitelinks Rich snippet */}
                 <div className="mt-3 pt-3 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-blue-800 font-medium">Japanese Hybrid SUVs (RAV4, Lexus RX)</span>
-                    <p className="text-[11px] text-neutral-500">0.5% German company car tax eligible.</p>
+                    <p className="text-[11px] text-neutral-500">0% Intra-EU B2B VAT export eligible.</p>
                   </div>
                   <div>
                     <span className="text-blue-800 font-medium">American V8s & EVs (Mustang, Model Y)</span>
-                    <p className="text-[11px] text-neutral-500">Passed §21 StVZO full Vollabnahme.</p>
+                    <p className="text-[11px] text-neutral-500">Passed RDW IKS & EU WVTA approval.</p>
                   </div>
                 </div>
               </div>
@@ -224,18 +225,18 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
               {/* Keyword Target Matrix */}
               <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-2">
                 <h5 className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-                  Targeted High-Intent SEO Keywords for European & German Buyers
+                  Targeted High-Intent SEO Keywords for Netherlands & Pan-European Buyers
                 </h5>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    'Japanese SUVs Germany',
-                    'Toyota RAV4 Prime Frankfurt',
-                    'American car import Bremerhaven',
-                    'Ford Mustang Dark Horse TÜV',
-                    'Tesla Model Y Performance used Germany',
-                    'Lexus RX 500h import Europe',
-                    '0.5% Dienstwagen PHEV Germany',
-                    '§21 StVZO Vollabnahme Frankfurt',
+                    'Japanese SUVs Europe',
+                    'Toyota RAV4 Prime Amsterdam',
+                    'American car import Rotterdam',
+                    'Ford Mustang Dark Horse EU CoC',
+                    'Tesla Model Y Performance Europe',
+                    'Lexus RX 500h import Netherlands',
+                    '0% Intra-EU B2B VAT export',
+                    'RDW & EU WVTA homologation',
                   ].map((kw) => (
                     <span key={kw} className="px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300 font-mono">
                       ✓ {kw}
@@ -273,28 +274,28 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                 <div className="text-neutral-400">
                   <strong className="text-white">&lt;meta name="description"&gt;</strong>
                   <p className="text-amber-300 mt-0.5">
-                    "Discover high-demand SUVs, sedans, and performance cars from Japan, America, and Europe for the German market. TÜV Rheinland certified, expert reviews, and secure European vehicle transactions."
+                    "Discover high-demand SUVs, sedans, and performance cars from Japan, America, and Europe at our Amsterdam & Port of Rotterdam hub. RDW & EU CoC certified for delivery across all of Europe."
                   </p>
                 </div>
 
                 <div className="pt-2 border-t border-neutral-850 text-neutral-400">
                   <strong className="text-white">&lt;meta property="og:locale"&gt;</strong>
-                  <p className="text-neutral-200">"en_DE" (English in Germany / Continental Europe)</p>
+                  <p className="text-neutral-200">"en_NL" (English in Netherlands / Pan-European)</p>
                 </div>
 
                 <div className="pt-2 border-t border-neutral-850 text-neutral-400">
                   <strong className="text-white">&lt;link rel="canonical"&gt;</strong>
-                  <p className="text-neutral-200">"https://globalautodrive.eu/frankfurt"</p>
+                  <p className="text-neutral-200">"https://globalautodrive.eu/europe"</p>
                 </div>
 
                 <div className="pt-2 border-t border-neutral-850 text-neutral-400">
                   <strong className="text-white">&lt;meta name="geo.region"&gt;</strong>
-                  <p className="text-neutral-200">"DE-HE" (Hessen, Germany)</p>
+                  <p className="text-neutral-200">"NL-NH" (Noord-Holland, Netherlands)</p>
                 </div>
 
                 <div className="pt-2 border-t border-neutral-850 text-neutral-400">
                   <strong className="text-white">&lt;meta name="geo.placename"&gt;</strong>
-                  <p className="text-neutral-200">"Frankfurt am Main"</p>
+                  <p className="text-neutral-200">"Amsterdam"</p>
                 </div>
               </div>
             </div>

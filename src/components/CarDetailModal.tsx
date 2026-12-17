@@ -85,7 +85,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                 {car.name}
               </h2>
               <p className="hidden sm:block text-[11px] text-neutral-400 font-mono truncate">
-                VIN: {car.vin} • Location: Frankfurt Central Hub
+                VIN: {car.vin} • Location: Amsterdam Central Hub, NL
               </p>
             </div>
           </div>
@@ -216,23 +216,23 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                         {displayPrice}
                       </span>
                       <p className="text-[11px] text-neutral-400 mt-0.5">
-                        Incl. 19% German VAT (MwSt.)
+                        Incl. 21% NL BTW (0% Intra-EU B2B Export)
                       </p>
                     </div>
                     {car.vatDeductible && (
                       <div className="text-right">
                         <span className="text-xs font-mono text-emerald-400 font-semibold">
-                          €{netPrice.toLocaleString('de-DE')} Net
+                          €{netPrice.toLocaleString('nl-NL')} Net EU
                         </span>
                         <p className="text-[10px] text-neutral-400">
-                          (€{vatAmount.toLocaleString('de-DE')} 19% MwSt.)
+                          (€{vatAmount.toLocaleString('nl-NL')} Reclaimable VAT)
                         </p>
                       </div>
                     )}
                   </div>
 
                   <div className="mt-3 pt-3 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-300">
-                    <span>Financing / Leasing from</span>
+                    <span>European Leasing from</span>
                     <span className="font-mono font-bold text-amber-400">
                       €{car.monthlyFinancingEur} / month
                     </span>
@@ -243,7 +243,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                 <div className="mt-4 p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs text-neutral-300">
                   <p className="font-semibold text-amber-400 mb-1 flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4" />
-                    German Market Qualification
+                    European Market Qualification
                   </p>
                   <p className="leading-relaxed text-neutral-300 text-[11px]">
                     {car.germanMarketDemandReason}
@@ -266,7 +266,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                   className="w-full py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-semibold text-xs flex items-center justify-center gap-2 border border-neutral-700 transition-colors"
                 >
                   <Calendar className="w-4 h-4 text-amber-400" />
-                  <span>Schedule Autobahn Test Drive in Frankfurt</span>
+                  <span>Schedule Test Drive in Amsterdam or Request EU Quote</span>
                 </button>
 
                 {onToggleCompare && (
@@ -290,7 +290,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
           <div>
             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2 font-mono">
               <Gauge className="w-5 h-5 text-amber-500" />
-              <span>Homologation & Technical Data (TÜV Rheinland Certified)</span>
+              <span>Homologation & Technical Data (RDW / EU WVTA Certified)</span>
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -313,21 +313,21 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
               </div>
 
               <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800">
-                <p className="text-[11px] text-neutral-400">CO2 Emissions & Tax Class</p>
+                <p className="text-[11px] text-neutral-400">CO2 Emissions & EU Zone</p>
                 <p className="text-base font-bold text-white mt-1">{car.co2EmissionsGkm} g/km</p>
-                <p className="text-[10px] text-emerald-400">Euro 6d Green Plakette</p>
+                <p className="text-[10px] text-emerald-400">Euro 6d Clean-Air Approved</p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800">
-                <p className="text-[11px] text-neutral-400">TÜV Inspection</p>
-                <p className="text-xs font-bold text-emerald-400 mt-1">Passed §21 StVZO</p>
+                <p className="text-[11px] text-neutral-400">EU Inspection</p>
+                <p className="text-xs font-bold text-emerald-400 mt-1">RDW & EU CoC Ready</p>
                 <p className="text-[10px] text-neutral-400">{car.tuvInspectionStatus}</p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800">
-                <p className="text-[11px] text-neutral-400">Origin & Factory</p>
+                <p className="text-[11px] text-neutral-400">Origin & Port Entry</p>
                 <p className="text-xs font-bold text-white mt-1">{car.originCountry}</p>
-                <p className="text-[10px] text-neutral-400">Port arrival: Bremerhaven</p>
+                <p className="text-[10px] text-neutral-400">Port arrival: Rotterdam, NL</p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800">
@@ -364,7 +364,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2 text-white font-bold text-sm">
                 <Calculator className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>German Corporate & Private Leasing Calculator</span>
+                <span>European Corporate & Private Leasing Calculator</span>
               </div>
               <span className="text-xs font-mono text-amber-400 whitespace-nowrap">
                 Est. €{calculatedMonthlyPayment} / Month
@@ -374,8 +374,8 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
               <div>
                 <label className="text-neutral-400 flex justify-between mb-1.5">
-                  <span>Down Payment (Anzahlung)</span>
-                  <span className="font-mono text-white font-bold">€{downPaymentEur.toLocaleString('de-DE')}</span>
+                  <span>Down Payment</span>
+                  <span className="font-mono text-white font-bold">€{downPaymentEur.toLocaleString('nl-NL')}</span>
                 </label>
                 <input
                   type="range"

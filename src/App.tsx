@@ -267,7 +267,7 @@ function MainAppContent() {
             <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
             <span className="flex items-center gap-1 text-neutral-300">
               <MapPin className="w-3 h-3 text-amber-500" />
-              <span>Frankfurt Showroom</span>
+              <span>Netherlands Hub • All of Europe</span>
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
             <span className="text-amber-400 font-semibold">
@@ -295,7 +295,7 @@ function MainAppContent() {
                 </span>
               </h2>
               <p className="text-xs text-neutral-400 mt-1">
-                TÜV Rheinland §21 Vollabnahme completed • 19% MwSt. transparent German pricing
+                RDW & EU CoC homologation completed • 0% Intra-EU B2B VAT export available • Pan-European delivery
               </p>
             </div>
 
@@ -368,7 +368,7 @@ function MainAppContent() {
         {/* Expert Reviews & Blog Section */}
         <BlogSection onSelectCar={setSelectedCarForDetail} />
 
-        {/* Dealership Location & Hub Showcase (Frankfurt, Germany) */}
+        {/* Dealership Location & Hub Showcase (Amsterdam & Rotterdam, Netherlands) */}
         <LocationHubSection />
       </main>
 

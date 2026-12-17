@@ -61,14 +61,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="text-neutral-500">•</span>
             <div className="flex items-center gap-1 text-neutral-300 truncate">
               <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span className="truncate">Frankfurt am Main, Germany (Hanauer Landstr. 410)</span>
+              <span className="truncate">Amsterdam, Netherlands (Arena Boulevard 220) • EU-Wide Delivery</span>
             </div>
           </div>
 
           <div className="flex items-center gap-4 text-neutral-400 shrink-0">
             <div className="flex items-center gap-1.5 text-neutral-300 whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="font-mono text-[11px]">TÜV Rheinland §21 Certified</span>
+              <span className="font-mono text-[11px]">RDW & EU CoC Certified</span>
             </div>
 
             <button
@@ -111,11 +111,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Global<span className="text-amber-500">AutoDrive</span>
                 </span>
                 <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300 border border-neutral-700 whitespace-nowrap">
-                  Frankfurt
+                  Europe
                 </span>
               </div>
               <p className="hidden sm:block text-[11px] text-neutral-400 tracking-wide whitespace-nowrap">
-                Transatlantic & Japanese Vehicle Hub Europe
+                Pan-European Transatlantic & Japanese Vehicle Hub
               </p>
             </div>
           </button>
@@ -172,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onScrollToSection('location-hub')}
               className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
-              Frankfurt Hub
+              NL & EU Hub
             </button>
           </nav>
 
@@ -401,15 +401,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile / Tablet Menu Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden mt-3 pt-3 border-t border-neutral-800 flex flex-col gap-1.5 pb-2">
-            {/* Frankfurt Hub Badge Strip inside Drawer for mobile */}
+            {/* Amsterdam Hub Badge Strip inside Drawer for mobile */}
             <div className="md:hidden mb-2 p-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div className="flex items-center gap-1.5 text-neutral-300">
                 <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Frankfurt Hub • Hanauer Landstr. 410</span>
+                <span>Amsterdam Hub • EU-Wide Delivery</span>
               </div>
               <span className="inline-flex items-center gap-1 text-emerald-400 font-mono">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                TÜV §21
+                RDW / EU CoC
               </span>
             </div>
 
@@ -451,7 +451,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
             >
-              Frankfurt Dealership & Hub
+              Netherlands Showroom & EU Delivery
             </button>
             {onOpenComparison && (
               <button

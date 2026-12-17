@@ -26,7 +26,7 @@ interface CarCardProps {
 const REGION_FLAGS: Record<string, string> = {
   Japan: '🇯🇵',
   'North America': '🇺🇸',
-  Europe: '🇩🇪',
+  Europe: '🇪🇺',
   'South Korea': '🇰🇷',
 };
 
@@ -119,7 +119,7 @@ export const CarCard: React.FC<CarCardProps> = ({
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-neutral-300 font-medium bg-neutral-950/85 px-2 py-1 rounded border border-neutral-800 whitespace-nowrap">
             <MapPin className="w-3 h-3 text-amber-500 shrink-0" />
-            <span>Frankfurt Hub</span>
+            <span>Amsterdam Hub, NL</span>
           </div>
 
           <div className="flex items-center gap-1">
@@ -225,11 +225,11 @@ export const CarCard: React.FC<CarCardProps> = ({
             </div>
           </div>
 
-          {/* Why High Demand in Germany Highlight */}
+          {/* Why High Demand in Europe Highlight */}
           <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg p-2.5 mb-3.5 flex items-start gap-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
             <p className="text-[11px] text-neutral-300 leading-snug">
-              <strong className="text-amber-400 font-semibold">German Market Demand: </strong>
+              <strong className="text-amber-400 font-semibold">European Demand: </strong>
               {car.germanMarketDemandReason}
             </p>
           </div>
@@ -250,7 +250,7 @@ export const CarCard: React.FC<CarCardProps> = ({
               </span>
               {car.vatDeductible && (
                 <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/60 whitespace-nowrap">
-                  MwSt. 19%
+                  VAT / BTW Deductible
                 </span>
               )}
             </div>
@@ -279,7 +279,7 @@ export const CarCard: React.FC<CarCardProps> = ({
               type="button"
               onClick={() => onQuickInquire(car)}
               className="flex-1 sm:flex-none lg:flex-1 xl:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap"
-              title="Schedule Test Drive in Frankfurt or Inquire"
+              title="Schedule Test Drive in Amsterdam or Request EU Delivery"
             >
               Test Drive
             </button>

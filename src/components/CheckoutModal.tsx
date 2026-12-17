@@ -32,15 +32,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const [paymentType, setPaymentType] = useState<'deposit' | 'downpayment'>('deposit');
   const [paymentMethod, setPaymentMethod] = useState<
-    'SEPA Instant Bank Transfer' | 'Credit Card (Visa/Mastercard)' | 'Sofort / Klarna'
+    'SEPA Instant Bank Transfer' | 'Credit Card (Visa/Mastercard)' | 'iDEAL / Klarna'
   >('SEPA Instant Bank Transfer');
 
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
-  const [city, setCity] = useState(user?.city || 'Frankfurt am Main');
-  const [country, setCountry] = useState(user?.country || 'Germany');
-  const [postalCode, setPostalCode] = useState('60314');
-  const [streetAddress, setStreetAddress] = useState('Hanauer Landstr. 120');
+  const [city, setCity] = useState(user?.city || 'Amsterdam');
+  const [country, setCountry] = useState(user?.country || 'Netherlands');
+  const [postalCode, setPostalCode] = useState('1101 DJ');
+  const [streetAddress, setStreetAddress] = useState('Arena Boulevard 220');
 
   // Card details
   const [cardNumber, setCardNumber] = useState('4532 •••• •••• 8821');
@@ -48,8 +48,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [cardCvc, setCardCvc] = useState('782');
 
   // SEPA details
-  const [iban, setIban] = useState('DE89 3704 0044 0532 0130 00');
-  const [bic, setBic] = useState('DBBADEFFXXX');
+  const [iban, setIban] = useState('NL91 INGB 0002 4455 88');
+  const [bic, setBic] = useState('INGBNL2A');
 
   const [homeDeliverySelected, setHomeDeliverySelected] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -101,13 +101,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
             <div className="min-w-0">
               <h3 className="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-1.5">
-                <span className="truncate">Secure German Escrow Payment Gateway</span>
+                <span className="truncate">Secure European Escrow Payment Gateway</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-mono whitespace-nowrap">
                   256-Bit SSL
                 </span>
               </h3>
               <p className="text-[11px] text-neutral-400 font-mono truncate">
-                Deutsche Bank Frankfurt Escrow • GlobalAutoDrive
+                ING Bank Amsterdam Escrow • GlobalAutoDrive Europe
               </p>
             </div>
           </div>
@@ -158,8 +158,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <span className="text-neutral-400 block text-[11px]">Beneficiary / Dealership</span>
-                  <span className="text-white font-medium">GlobalAutoDrive Central Europe GmbH</span>
-                  <span className="text-neutral-400 text-[10px] block">Hanauer Landstr. 410, Frankfurt</span>
+                  <span className="text-white font-medium">GlobalAutoDrive Europe B.V.</span>
+                  <span className="text-neutral-400 text-[10px] block">Arena Boulevard 220, Amsterdam</span>
                 </div>
 
                 <div>
@@ -177,7 +177,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div>
                   <span className="text-neutral-400 block text-[11px]">Total Paid Today</span>
                   <span className="text-lg font-bold text-amber-400 font-mono">
-                    €{completedReservation.totalPaid.toLocaleString('de-DE')}
+                    €{completedReservation.totalPaid.toLocaleString('nl-NL')}
                   </span>
                 </div>
               </div>
@@ -185,9 +185,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300">
                 <p className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-0.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  TÜV Rheinland §21 Vollabnahme Included
+                  RDW & EU CoC (WVTA) Homologation Included
                 </p>
-                This vehicle is now held exclusively for 7 business days. Our Frankfurt hand-over manager will contact you with the registration paperwork (Fahrzeugbrief) and schedule your collection or delivery.
+                This vehicle is now held exclusively for 7 business days. Our Amsterdam hand-over manager will contact you with the RDW & EU CoC registration paperwork and schedule your collection or pan-European delivery.
               </div>
             </div>
 
@@ -197,7 +197,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold flex items-center gap-2 border border-neutral-700 transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>Print German Commercial Invoice</span>
+                <span>Print European Commercial Invoice</span>
               </button>
 
               <button
@@ -223,7 +223,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="min-w-0">
                   <h4 className="text-xs font-bold text-white truncate">{car.name}</h4>
                   <p className="text-[11px] text-neutral-400 font-mono">
-                    Price: €{car.priceEur.toLocaleString('de-DE')} (incl. 19% MwSt.)
+                    Price: €{car.priceEur.toLocaleString('nl-NL')} (incl. 21% NL BTW / 0% EU B2B)
                   </p>
                 </div>
               </div>
@@ -266,11 +266,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold">Purchase Down Payment (10%)</span>
                     <span className="text-sm font-mono font-bold text-amber-400">
-                      €{downPaymentAmount.toLocaleString('de-DE')}
+                      €{downPaymentAmount.toLocaleString('nl-NL')}
                     </span>
                   </div>
                   <p className="text-[11px] text-neutral-400 mt-1">
-                    Binds the vehicle under an official German purchase contract with priority registration and preparation.
+                    Binds the vehicle under an official Dutch & European purchase contract with priority RDW/CoC registration and preparation.
                   </p>
                 </div>
               </div>
@@ -282,7 +282,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <Truck className="w-4 h-4 text-blue-400" />
                 <div>
                   <span className="font-semibold text-white">Insured Enclosed Transport to your Doorstep</span>
-                  <p className="text-[10px] text-neutral-400">Any address in Germany or contiguous EU (+€490)</p>
+                  <p className="text-[10px] text-neutral-400">Any address in the Netherlands or across Europe (+€490)</p>
                 </div>
               </div>
               <input
@@ -338,7 +338,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     type="text"
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder="PLZ / Zip"
+                    placeholder="Postcode / Zip"
                     className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none font-mono"
                     required
                   />
@@ -350,7 +350,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="City (e.g. Frankfurt, Munich, Berlin)"
+                  placeholder="City (e.g. Amsterdam, Brussels, Paris, Munich)"
                   className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                   required
                 />
@@ -359,11 +359,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   onChange={(e) => setCountry(e.target.value)}
                   className="w-full min-h-[42px] bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                 >
+                  <option value="Netherlands">Netherlands (Nederland)</option>
+                  <option value="Belgium">Belgium (België / Belgique)</option>
                   <option value="Germany">Germany (Deutschland)</option>
-                  <option value="Austria">Austria (Österreich)</option>
-                  <option value="Switzerland">Switzerland (Schweiz)</option>
                   <option value="France">France</option>
-                  <option value="Netherlands">Netherlands</option>
+                  <option value="Luxembourg">Luxembourg</option>
+                  <option value="Austria">Austria (Österreich)</option>
+                  <option value="Switzerland">Switzerland (Schweiz / Suisse)</option>
+                  <option value="Italy">Italy (Italia)</option>
+                  <option value="Spain">Spain (España)</option>
+                  <option value="Portugal">Portugal</option>
+                  <option value="Sweden">Sweden (Sverige)</option>
+                  <option value="Denmark">Denmark (Danmark)</option>
+                  <option value="Norway">Norway (Norge)</option>
+                  <option value="Poland">Poland (Polska)</option>
+                  <option value="Ireland">Ireland</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Czech Republic">Czech Republic</option>
                 </select>
               </div>
             </div>
@@ -378,7 +390,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {[
                   'SEPA Instant Bank Transfer',
                   'Credit Card (Visa/Mastercard)',
-                  'Sofort / Klarna',
+                  'iDEAL / Klarna',
                 ].map((method) => (
                   <button
                     key={method}
@@ -406,7 +418,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     type="text"
                     value={iban}
                     onChange={(e) => setIban(e.target.value)}
-                    placeholder="Your IBAN (e.g. DE89...)"
+                    placeholder="Your IBAN (e.g. NL91...)"
                     className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-white font-mono text-xs focus:border-amber-500 focus:outline-none"
                     required
                   />
@@ -459,11 +471,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               )}
 
-              {/* Sofort */}
-              {paymentMethod === 'Sofort / Klarna' && (
+              {/* iDEAL / Klarna */}
+              {paymentMethod === 'iDEAL / Klarna' && (
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">
-                  <p className="font-semibold text-white mb-1">Instant Bank Authorization (Sofortüberweisung)</p>
-                  You will be securely routed through your German bank's TAN authentication interface to complete the holding deposit.
+                  <p className="font-semibold text-white mb-1">Instant European Bank Authorization (iDEAL / Klarna)</p>
+                  You will be securely routed through your Dutch iDEAL or European Klarna banking interface to complete the holding deposit.
                 </div>
               )}
             </div>
@@ -473,7 +485,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div>
                 <p className="text-[11px] text-neutral-400">Amount Due Today</p>
                 <p className="text-2xl font-extrabold text-amber-400 font-mono">
-                  €{totalDueToday.toLocaleString('de-DE')}
+                  €{totalDueToday.toLocaleString('nl-NL')}
                 </p>
               </div>
 
@@ -487,7 +499,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 ) : (
                   <>
                     <Lock className="w-3.5 h-3.5" />
-                    <span>Authorize €{totalDueToday.toLocaleString('de-DE')} & Hold Car</span>
+                    <span>Authorize €{totalDueToday.toLocaleString('nl-NL')} & Hold Car</span>
                   </>
                 )}
               </button>

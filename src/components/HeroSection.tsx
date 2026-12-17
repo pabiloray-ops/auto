@@ -39,7 +39,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     { label: 'All Continents', value: 'ALL', flag: '🌍', highlight: 'Global Curation' },
     { label: 'Japan', value: 'Japan', flag: '🇯🇵', highlight: 'PHEV & Hybrid SUVs' },
     { label: 'North America', value: 'North America', flag: '🇺🇸', highlight: 'Performance V8s & EVs' },
-    { label: 'Europe (Germany)', value: 'Europe', flag: '🇩🇪', highlight: 'Autobahn Benchmarks' },
+    { label: 'Europe (EU-Spec)', value: 'Europe', flag: '🇪🇺', highlight: 'Continental Benchmarks' },
     { label: 'South Korea', value: 'South Korea', flag: '🇰🇷', highlight: '800V Track EVs' },
   ];
 
@@ -65,22 +65,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-2xl pt-1 sm:pt-3">
           <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-neutral-950/80 border border-neutral-700/80 text-[10px] sm:text-[11px] text-neutral-200 mb-3 shadow-sm backdrop-blur-md">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-            <span className="font-semibold text-white">Frankfurt Central Hub</span>
+            <span className="font-semibold text-white">Amsterdam & Rotterdam Hub, NL</span>
             <span className="hidden sm:inline text-neutral-500">|</span>
-            <span className="hidden sm:inline">Hanauer Landstraße 410</span>
+            <span className="hidden sm:inline">Pan-European Delivery</span>
             <span className="text-neutral-500">|</span>
-            <span className="text-amber-400 font-medium">TÜV §21 Vollabnahme Ready</span>
+            <span className="text-amber-400 font-medium">RDW & EU CoC Ready</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-bold tracking-tight text-white font-mono leading-snug drop-shadow-md [text-wrap:balance]">
             High-Demand Cars from Every Continent, Curated for{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">
-              Germany & Europe
+              All of Europe
             </span>
           </h1>
 
           <p className="mt-2.5 text-xs sm:text-sm text-neutral-200 max-w-xl leading-relaxed drop-shadow">
-            Bridging Tokyo, Detroit, Seoul, and Munich. Explore Japan’s hybrid SUVs, iconic American V8s and EVs, and German Autobahn benchmarks with transparent 19% MwSt. pricing, complete TÜV Rheinland homologation, and secure escrow reservations.
+            From our Netherlands hub in Amsterdam & Port of Rotterdam to every corner of Europe. Explore Japanese hybrid SUVs, iconic American V8s and EVs, and European icons with full RDW / EU CoC homologation, 0% EU B2B VAT export, and insured door-to-door delivery.
           </p>
 
           {/* Compact Quick Metrics Bar */}
@@ -88,28 +88,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="p-2.5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 backdrop-blur-md text-left">
               <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-neutral-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>German TÜV</span>
+                <span>EU Approval</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">100% §21 Passed</p>
-              <p className="text-[10px] text-neutral-400 truncate">Full KBA Zulassung</p>
+              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">RDW & EU CoC</p>
+              <p className="text-[10px] text-neutral-400 truncate">Ready Across 27+ States</p>
             </div>
 
             <div className="p-2.5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 backdrop-blur-md text-left">
               <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-neutral-300">
                 <PlaneTakeoff className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                <span>Transatlantic</span>
+                <span>Sea Gateway</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">Bremerhaven Port</p>
+              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">Rotterdam Port</p>
               <p className="text-[10px] text-neutral-400 truncate">Weekly Tokyo/US Vessels</p>
             </div>
 
             <div className="p-2.5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 backdrop-blur-md text-left">
               <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-neutral-300">
                 <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Company Car</span>
+                <span>EU B2B Supply</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">0.5% Tax Rate</p>
-              <p className="text-[10px] text-neutral-400 truncate">PHEV & EV Advantage</p>
+              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">0% EU Export</p>
+              <p className="text-[10px] text-neutral-400 truncate">Net VAT Invoicing</p>
             </div>
 
             <div className="p-2.5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 backdrop-blur-md text-left">
@@ -118,7 +118,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>Live Inventory</span>
               </div>
               <p className="text-xs sm:text-sm font-bold text-white mt-0.5">{totalVehiclesCount} Verified Cars</p>
-              <p className="text-[10px] text-neutral-400 truncate">Available in Frankfurt</p>
+              <p className="text-[10px] text-neutral-400 truncate">Amsterdam & Port NL</p>
             </div>
           </div>
         </div>

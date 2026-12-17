@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe2, ShieldCheck, Sparkles, ArrowRight, Zap, Flame, Compass } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { RegionOfOrigin, VehicleSegment } from '../types';
 import rx500h_side_img from '../assets/images/rx500h_side_color_1793885512678.jpg';
 import mustang_side_img from '../assets/images/mustang_side_blue_1793887632988.jpg';
@@ -18,9 +18,9 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
       flag: '🇯🇵',
       title: 'Popular SUVs & Precision Sedans',
       focus: 'Toyota RAV4 Prime, Lexus RX 500h, Mazda CX-60, Honda Civic Type R',
-      badge: '0.5% German Tax Benefit & Ultra Reliability',
+      badge: 'Low-CO2 EU Tax Benefit & Ultra Reliability',
       badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
-      description: 'Japanese hybrid powertrains and plug-in electric AWDs are surging in German cities. With Toyota’s 10-year Relax warranty and sub-25g CO2 emissions, they combine zero inner-city restriction worries with bulletproof daily durability.',
+      description: 'Japanese hybrid powertrains and plug-in electric AWDs are surging across European capitals. With Zero-Emission Zone compliance and sub-25g CO2 emissions, they excel from Amsterdam and Brussels to Paris and Milan.',
       stats: '75 km Pure EV City Range • E-Four AWD • Takumi Luxury',
       image: rx500h_side_img,
       region: 'Japan' as RegionOfOrigin,
@@ -32,23 +32,23 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
       flag: '🇺🇸',
       title: 'Iconic V8 Sedans, Electric SUVs & Muscle',
       focus: 'Tesla Model Y & 3, Ford Mustang Dark Horse, Cadillac Lyriq, Jeep 4xe',
-      badge: 'TÜV Rheinland §21 Vollabnahme Certified',
+      badge: 'RDW & EU WVTA Homologated at Rotterdam Port',
       badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
-      description: 'From derestricted Autobahn-ready Tesla Model Ys built with German engineering to naturally aspirated 5.0L Coyote V8 Mustang icons that turn heads across Munich and Frankfurt, American cars bring unmatched presence and performance.',
-      stats: 'Up to 507 HP V8 • 33-inch 9K Cockpits • 250 km/h Autobahn Spec',
+      description: 'From CCS2-equipped Tesla Model Ys to naturally aspirated 5.0L Coyote V8 Mustang icons and Cadillac Lyriqs unloaded weekly at Rotterdam Port, American models deliver unmatched presence across Europe.',
+      stats: 'Up to 507 HP V8 • 33-inch 9K Cockpits • EU Lighting Spec',
       image: mustang_side_img,
       region: 'North America' as RegionOfOrigin,
       defaultSegment: 'Coupe' as VehicleSegment,
     },
     {
       id: 'Europe',
-      name: 'Europe (Germany)',
-      flag: '🇩🇪',
-      title: 'Autobahn Benchmarks & Executive Touring',
+      name: 'Europe (EU-Spec)',
+      flag: '🇪🇺',
+      title: 'Continental Benchmarks & Executive Touring',
       focus: 'Porsche Macan GTS, BMW X5 xDrive50e, Audi RS6 Avant',
-      badge: 'The Gold Standard of German Engineering',
+      badge: 'The Gold Standard of European Engineering',
       badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-      description: 'The domestic titans engineered natively for unlimited velocity on the German Autobahn network. Used as our engineering control baseline to benchmark every transatlantic and Japanese import.',
+      description: 'Europe’s domestic grand tourers and PHEV flagships curated at our Amsterdam hub with full EU Certificate of Conformity (CoC) and 0% Intra-EU B2B export invoicing.',
       stats: '305 km/h Top Speeds • Quattro & xDrive • 104 km PHEV Range',
       image: rs6_side_img,
       region: 'Europe' as RegionOfOrigin,
@@ -58,11 +58,11 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
       id: 'South Korea',
       name: 'South Korea (Asia)',
       flag: '🇰🇷',
-      title: '800V Track Architecture & Nürburgring DNA',
+      title: '800V Track Architecture & Grand Touring EVs',
       focus: 'Hyundai Ioniq 5 N Track Edition (650 PS)',
-      badge: 'Developed at the Nürburgring Nordschleife',
+      badge: '800V Fastned / Ionity Pan-European Ready',
       badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
-      description: 'South Korea’s high-performance electric revolution engineered at Hyundai’s technical center at the Nürburgring, delivering simulated dual-clutch gearshifts and 18-minute 800V fast-charging at Ionity stations.',
+      description: 'South Korea’s high-performance electric revolution built for European roads and track days, delivering simulated dual-clutch gearshifts and 18-minute 800V fast-charging across Europe’s Ionity and Fastned networks.',
       stats: '650 HP Dual-Motor • 0-100 in 3.4s • 800V Architecture',
       image: ioniq5n_track_img,
       region: 'South Korea' as RegionOfOrigin,
@@ -79,10 +79,10 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
             <span>Transatlantic & Global Vehicle Curation</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-            High-Demand Vehicles From Every Continent for Germany
+            High-Demand Vehicles From Every Continent for All of Europe
           </h2>
           <p className="text-sm text-neutral-400 mt-2">
-            Why specific Japanese SUVs and American sedans outperform expectations on German roads, compliance-tested for German StVZO regulations.
+            Homologated in the Netherlands and delivered door-to-door across all 27 EU member states, UK, Norway, and Switzerland.
           </p>
         </div>
 

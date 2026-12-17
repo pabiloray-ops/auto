@@ -6,7 +6,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   login: (email: string, name?: string) => void;
   register: (name: string, email: string, city: string, country: string) => void;
-  quickLoginDemo: (profileType: 'frankfurt' | 'munich') => void;
+  quickLoginDemo: (profileType: 'amsterdam' | 'europe') => void;
   logout: () => void;
   toggleFavoriteCar: (carId: string) => void;
   isCarSaved: (carId: string) => boolean;
@@ -16,13 +16,13 @@ interface AuthContextType {
 
 const STORAGE_KEY = 'globalautodrive_user_session';
 
-const DEMO_PROFILES: Record<string, UserProfile> = {
-  frankfurt: {
-    id: 'user_frankfurt_01',
-    name: 'Maximilian Weber',
-    email: 'm.weber@frankfurt-invest.de',
-    city: 'Frankfurt am Main',
-    country: 'Germany',
+const DEMO_PROFILES: Record<'amsterdam' | 'europe', UserProfile> = {
+  amsterdam: {
+    id: 'user_amsterdam_01',
+    name: 'Hendrik van der Berg',
+    email: 'h.vanderberg@randstad-capital.nl',
+    city: 'Amsterdam',
+    country: 'Netherlands',
     savedCarIds: ['toyota-rav4-prime-2024', 'tesla-model-y-performance-2024', 'cadillac-lyriq-luxury-awd-2024'],
     savedSearches: [
       { segment: 'SUV', region: 'Japan', maxPrice: 60000 }
@@ -32,46 +32,46 @@ const DEMO_PROFILES: Record<string, UserProfile> = {
         id: 'INQ-94812',
         carId: 'toyota-rav4-prime-2024',
         carName: 'Toyota RAV4 Prime Plug-in Hybrid AWD',
-        customerName: 'Maximilian Weber',
-        email: 'm.weber@frankfurt-invest.de',
-        phone: '+49 69 9823 4410',
-        inquiryType: 'Autobahn Test Drive',
+        customerName: 'Hendrik van der Berg',
+        email: 'h.vanderberg@randstad-capital.nl',
+        phone: '+31 20 894 3102',
+        inquiryType: 'European Highway Test Drive',
         preferredDate: '2025-04-12',
         preferredTime: '14:30',
-        message: 'Interested in evaluating electric city range and 0.5% corporate leasing benefits for our Frankfurt firm.',
+        message: 'Interested in evaluating EV city range for Amsterdam Zero-Emission Zones and European fleet leasing benefits.',
         status: 'Appointment Scheduled',
         createdAt: '2025-03-28'
       }
     ],
     reservations: [
       {
-        id: 'RES-DE-7729',
+        id: 'RES-NL-7729',
         carId: 'toyota-rav4-prime-2024',
         carName: 'Toyota RAV4 Prime Plug-in Hybrid AWD',
         carPrice: 52900,
         depositAmount: 500,
         paymentType: 'Holding Deposit (€500)',
-        paymentMethod: 'SEPA Instant Bank Transfer',
-        customerName: 'Maximilian Weber',
-        email: 'm.weber@frankfurt-invest.de',
-        city: 'Frankfurt am Main',
-        country: 'Germany',
-        postalCode: '60314',
+        paymentMethod: 'iDEAL / Klarna',
+        customerName: 'Hendrik van der Berg',
+        email: 'h.vanderberg@randstad-capital.nl',
+        city: 'Amsterdam',
+        country: 'Netherlands',
+        postalCode: '1101 DJ',
         tuvPackageIncluded: true,
         homeDeliverySelected: false,
         totalPaid: 500,
         timestamp: '2025-03-29T10:15:00Z',
         status: 'Confirmed',
-        qrCodeToken: 'GAD-FRA-DE-882194'
+        qrCodeToken: 'GAD-AMS-NL-882194'
       }
     ]
   },
-  munich: {
-    id: 'user_munich_02',
-    name: 'Sarah Lindqvist',
-    email: 'sarah.lindqvist@nordic-tech.eu',
-    city: 'Munich',
-    country: 'Germany',
+  europe: {
+    id: 'user_europe_02',
+    name: 'Sophie Laurent',
+    email: 'sophie.laurent@benelux-mobility.eu',
+    city: 'Brussels',
+    country: 'Belgium',
     savedCarIds: ['ford-mustang-dark-horse-2024', 'lexus-rx-500h-f-sport-2024'],
     savedSearches: [
       { segment: 'Coupe', region: 'North America' }
@@ -81,11 +81,11 @@ const DEMO_PROFILES: Record<string, UserProfile> = {
         id: 'INQ-78321',
         carId: 'ford-mustang-dark-horse-2024',
         carName: 'Ford Mustang Dark Horse 5.0L V8 Fastback',
-        customerName: 'Sarah Lindqvist',
-        email: 'sarah.lindqvist@nordic-tech.eu',
-        phone: '+49 89 2049 8812',
-        inquiryType: 'TÜV & CarFax Documentation',
-        message: 'Please send the complete §21 StVZO single approval certificate and Bremerhaven customs declaration.',
+        customerName: 'Sophie Laurent',
+        email: 'sophie.laurent@benelux-mobility.eu',
+        phone: '+32 2 588 4120',
+        inquiryType: 'RDW, EU CoC & CarFax Docs',
+        message: 'Please send the complete RDW IKS single approval certificate, EU CoC paperwork, and Rotterdam port customs clearance.',
         status: 'Documentation Ready',
         createdAt: '2025-03-25'
       }
@@ -101,13 +101,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        // Migrate legacy demo session cities seamlessly if present
+        if (parsed?.city === 'Frankfurt am Main' && parsed?.email === 'm.weber@frankfurt-invest.de') {
+          return DEMO_PROFILES.amsterdam;
+        }
+        return parsed;
       }
     } catch {
       // Fallback
     }
-    // Default to the realistic Frankfurt user profile so the reviewer immediately sees saved preferences, inquiries, and verified status!
-    return DEMO_PROFILES.frankfurt;
+    return DEMO_PROFILES.amsterdam;
   });
 
   useEffect(() => {
@@ -123,7 +127,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [user]);
 
   const login = (email: string, name?: string) => {
-    const existing = user ? { ...user } : DEMO_PROFILES.frankfurt;
+    const existing = user ? { ...user } : DEMO_PROFILES.amsterdam;
     setUser({
       ...existing,
       id: `usr_${Date.now()}`,
@@ -147,7 +151,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(newUser);
   };
 
-  const quickLoginDemo = (profileType: 'frankfurt' | 'munich') => {
+  const quickLoginDemo = (profileType: 'amsterdam' | 'europe') => {
     setUser(DEMO_PROFILES[profileType]);
   };
 
@@ -157,13 +161,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const toggleFavoriteCar = (carId: string) => {
     if (!user) {
-      // Automatically initialize user session if not logged in
       setUser({
         id: `guest_${Date.now()}`,
         name: 'Guest Collector',
         email: 'guest@globalautodrive.eu',
-        city: 'Frankfurt am Main',
-        country: 'Germany',
+        city: 'Amsterdam',
+        country: 'Netherlands',
         savedCarIds: [carId],
         savedSearches: [],
         inquiries: [],
@@ -210,10 +213,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   ): ReservationTransaction => {
     const newReservation: ReservationTransaction = {
       ...reservationData,
-      id: `RES-DE-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: `RES-NL-${Math.floor(1000 + Math.random() * 9000)}`,
       timestamp: new Date().toISOString(),
       status: 'Confirmed',
-      qrCodeToken: `GAD-FRA-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+      qrCodeToken: `GAD-AMS-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
     };
 
     if (user) {

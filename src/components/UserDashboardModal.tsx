@@ -170,7 +170,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                           </div>
                           <h5 className="text-xs font-bold text-white truncate mt-0.5">{car.name}</h5>
                           <p className="text-xs font-mono font-bold text-white mt-1">
-                            €{car.priceEur.toLocaleString('de-DE')}
+                            €{car.priceEur.toLocaleString('nl-NL')}
                           </p>
                         </div>
 
@@ -210,7 +210,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                   <MessageSquare className="w-12 h-12 text-neutral-700 mx-auto mb-3" />
                   <h4 className="text-sm font-bold text-neutral-300">No Inquiries Submitted</h4>
                   <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
-                    Schedule a test drive on the Autobahn or request TÜV Rheinland paperwork directly from any vehicle listing.
+                    Schedule a European highway test drive or request RDW & EU CoC paperwork directly from any vehicle listing.
                   </p>
                 </div>
               ) : (
@@ -233,14 +233,14 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                       <p className="text-xs text-neutral-400 mt-0.5">{inq.message}</p>
                       {inq.preferredDate && (
                         <p className="text-[11px] text-neutral-500 font-mono mt-1">
-                          Showroom Slot: {inq.preferredDate} at {inq.preferredTime} (Frankfurt Hub)
+                          Showroom Slot: {inq.preferredDate} at {inq.preferredTime} (Amsterdam Hub)
                         </p>
                       )}
                     </div>
 
                     <div className="text-right sm:self-center shrink-0">
                       <span className="text-[10px] text-neutral-500 block">Submitted on {inq.createdAt}</span>
-                      <span className="text-[11px] text-emerald-400 font-medium">Assigned to Frankfurt Team</span>
+                      <span className="text-[11px] text-emerald-400 font-medium">Assigned to Amsterdam EU Team</span>
                     </div>
                   </div>
                 ))
@@ -256,7 +256,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                   <ShieldCheck className="w-12 h-12 text-neutral-700 mx-auto mb-3" />
                   <h4 className="text-sm font-bold text-neutral-300">No Active Reservations</h4>
                   <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
-                    You can secure any vehicle with a 100% refundable €500 holding deposit via SEPA or Credit Card through our German Escrow Gateway.
+                    You can secure any vehicle with a 100% refundable €500 holding deposit via SEPA, iDEAL, or Credit Card through our Dutch Escrow Gateway.
                   </p>
                 </div>
               ) : (
@@ -278,7 +278,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
 
                       <div className="text-right">
                         <span className="text-base font-extrabold text-white font-mono">
-                          €{res.totalPaid.toLocaleString('de-DE')}
+                          €{res.totalPaid.toLocaleString('nl-NL')}
                         </span>
                         <p className="text-[10px] text-neutral-400">{res.paymentType}</p>
                       </div>
@@ -295,7 +295,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                       </div>
                       <div>
                         <span className="text-neutral-500 text-[10px] block">Pickup / Hub</span>
-                        <span>Frankfurt am Main</span>
+                        <span>Amsterdam, NL</span>
                       </div>
                       <div>
                         <span className="text-neutral-500 text-[10px] block">QR Code Token</span>

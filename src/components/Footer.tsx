@@ -1,14 +1,9 @@
 import React from 'react';
-import { 
-  Car as CarIcon, 
-  MapPin, 
-  ShieldCheck, 
-  Mail, 
-  Phone, 
-  ArrowUp, 
-  Globe2, 
-  FileCheck2,
-  Code2
+import {
+  Car as CarIcon,
+  ShieldCheck,
+  ArrowUp,
+  Code2,
 } from 'lucide-react';
 
 interface FooterProps {
@@ -29,8 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
           <div className="flex items-start sm:items-center gap-2 text-neutral-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0" />
             <div>
-              <span className="font-semibold text-white">Bremerhaven Import Log: </span>
-              <span>Vessel "Tokyo Highway" docked with 42x Toyota RAV4 Prime & Lexus RX units. Homologation underway.</span>
+              <span className="font-semibold text-white">Port of Rotterdam Import Log: </span>
+              <span>Vessel "Tokyo Highway" docked at Waalhaven with 42x Toyota RAV4 Prime & Lexus RX units. EU homologation underway.</span>
             </div>
           </div>
 
@@ -47,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-24 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
-          {/* Brand & Frankfurt HQ */}
+          {/* Brand & Amsterdam HQ */}
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-neutral-950 font-bold">
@@ -59,13 +54,13 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
             </div>
 
             <p className="text-neutral-400 text-xs leading-relaxed max-w-sm">
-              GlobalAutoDrive Central Europe GmbH is Germany’s premier marketplace connecting discerning European buyers with high-demand SUVs, sedans, and sports cars from Japan, America, and Europe.
+              GlobalAutoDrive Europe B.V. is Europe’s premier marketplace headquartered in the Netherlands, connecting buyers across the EU, UK, Switzerland, and Scandinavia with high-demand SUVs, sedans, and performance cars from Japan, America, and Europe.
             </p>
 
             <div className="space-y-1 text-[11px] text-neutral-400 font-mono">
-              <p>Showroom: Hanauer Landstraße 410, 60314 Frankfurt am Main, Germany</p>
-              <p>Branch Hubs: Munich (Leopoldstr.) • Hamburg (Port Terminal) • Stuttgart</p>
-              <p>Hotline: +49 (0) 69 8921 4400 • contact@globalautodrive.eu</p>
+              <p>Showroom: Arena Boulevard 220, 1101 DJ Amsterdam, Netherlands</p>
+              <p>Logistics & Delivery: Rotterdam Port • Brussels • Paris • Munich • Zurich • Milan</p>
+              <p>Hotline: +31 (0) 20 894 3100 • amsterdam@globalautodrive.eu</p>
             </div>
           </div>
 
@@ -76,27 +71,27 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
                   Popular SUVs (PHEV & Hybrid)
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
                   Executive Sedans & EVs
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
                   American Muscle & V8 Coupes
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
-                  Autobahn Touring Estates
+                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                  European Touring Estates
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
                   800V Electric Crossovers
                 </button>
               </li>
@@ -110,76 +105,77 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
                   🇯🇵 Japan (Toyota, Lexus, Mazda, Honda)
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
                   🇺🇸 North America (Tesla, Ford, Cadillac, Jeep)
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
-                  🇩🇪 Germany & EU (Porsche, BMW, Audi)
+                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                  🇪🇺 Europe (Porsche, BMW, Audi)
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
                   🇰🇷 South Korea (Hyundai N Track EVs)
                 </button>
               </li>
               <li>
-                <button onClick={() => onScrollToSection('blog')} className="hover:text-amber-400 transition-colors">
+                <button type="button" onClick={() => onScrollToSection('blog')} className="hover:text-amber-400 transition-colors">
                   Expert Reviews & Import Blog
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Legal & German Compliance */}
+          {/* Legal & European Compliance */}
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3 font-mono">
-              German Compliance
+              European Compliance
             </h4>
             <ul className="space-y-2 text-xs">
               <li className="flex items-center gap-1.5 text-emerald-400 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>TÜV Rheinland §21 Vollabnahme</span>
+                <span>RDW & EU WVTA Certified</span>
               </li>
               <li>
-                <span>19% MwSt. Ausweisbar (EU B2B)</span>
+                <span>0% Intra-EU B2B VAT Supply</span>
               </li>
               <li>
-                <span>Euro 6d Grüne Umweltplakette</span>
+                <span>Euro 6d Zero-Emission Zone Ready</span>
               </li>
               <li>
-                <span>36-Month European Warranty</span>
+                <span>36-Month Pan-European Warranty</span>
               </li>
               <li>
-                <span>Deutsche Bank Escrow Gateway</span>
+                <span>ING Amsterdam Escrow Gateway</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* German Mandatory Impressum & WLTP Legal Notice */}
+        {/* Dutch / EU Mandatory Colofon & WLTP Legal Notice */}
         <div className="pt-8 border-t border-neutral-800/80 space-y-3 text-[11px] text-neutral-400">
           <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800">
             <strong className="text-neutral-300 block mb-1">
-              EU & German Energy Labeling Disclaimer (Pkw-EnVKV & WLTP Directive):
+              EU Energy Labeling & Homologation Notice (Directive 1999/94/EC & WLTP):
             </strong>
             <p className="leading-relaxed">
-              Official fuel consumption and specific CO2 emissions figures are determined according to the Worldwide Harmonized Light Vehicles Test Procedure (WLTP). All vehicles imported by GlobalAutoDrive conform to German Federal Motor Transport Authority (Kraftfahrt-Bundesamt KBA) guidelines and receive full individual vehicle approvals (§21 StVZO) prior to customer handover.
+              Official fuel consumption and CO2 emissions figures are measured under the Worldwide Harmonized Light Vehicles Test Procedure (WLTP). All vehicles supplied by GlobalAutoDrive Europe B.V. via the Netherlands undergo RDW inspection and EU Certificate of Conformity (CoC) / Individual Vehicle Approval (IKS) certification for legal registration across Europe.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-neutral-400">
             <p className="font-mono">
-              © {new Date().getFullYear()} GlobalAutoDrive Central Europe GmbH • Impressum: AG Frankfurt HRB 129481 • USt-IdNr: DE 319 824 102
+              © {new Date().getFullYear()} GlobalAutoDrive Europe B.V. • KvK Amsterdam 84920174 • BTW/VAT: NL 8632.49.102.B01
             </p>
 
             <button
+              type="button"
               onClick={scrollToTop}
               className="flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
             >

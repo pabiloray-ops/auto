@@ -29,12 +29,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const { user, addInquiry } = useAuth();
 
   const [inquiryType, setInquiryType] = useState<
-    'Autobahn Test Drive' | 'TÜV & CarFax Documentation' | 'Export / Delivery Quote' | 'Trade-In Valuation'
-  >('Autobahn Test Drive');
+    'European Highway Test Drive' | 'RDW, EU CoC & CarFax Docs' | 'Export / Delivery Quote' | 'Trade-In Valuation'
+  >('European Highway Test Drive');
 
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
-  const [phone, setPhone] = useState('+49 ');
+  const [phone, setPhone] = useState('+31 ');
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState('14:00');
   const [message, setMessage] = useState('');
@@ -52,12 +52,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         carId: car.id,
         carName: car.name,
         customerName: customerName || 'Enthusiast Customer',
-        email: email || 'customer@example.de',
+        email: email || 'customer@globalautodrive.eu',
         phone,
         inquiryType,
         preferredDate: preferredDate || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
         preferredTime,
-        message: message || `Inquiring about ${car.name} (VIN ${car.vin}) at Frankfurt Central Hub.`,
+        message: message || `Inquiring about ${car.name} (VIN ${car.vin}) at Amsterdam Central Hub.`,
       });
 
       setIsSubmitting(false);
@@ -76,9 +76,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               <CarIcon className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-xs sm:text-sm font-bold text-white truncate">Dealer Inquiry & Frankfurt Hub Booking</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-white truncate">Dealer Inquiry & Amsterdam Hub Booking</h3>
               <p className="text-[11px] text-neutral-400 font-mono truncate">
-                {car.make} {car.model} • Hanauer Landstr. 410, Frankfurt
+                {car.make} {car.model} • Arena Blvd 220, Amsterdam, NL
               </p>
             </div>
           </div>
@@ -101,7 +101,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
             <h4 className="text-xl font-bold text-white">Inquiry Successfully Registered!</h4>
             <p className="text-xs text-neutral-300 max-w-md mx-auto leading-relaxed">
-              Your inquiry reference <strong className="text-amber-400 font-mono">{submittedId}</strong> has been logged with our Frankfurt Automotive Specialists.
+              Your inquiry reference <strong className="text-amber-400 font-mono">{submittedId}</strong> has been logged with our Amsterdam European Automotive Specialists.
             </p>
 
             <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 text-left text-xs space-y-2 max-w-md mx-auto">
@@ -115,7 +115,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-neutral-400">Dealership Location:</span>
-                <span className="text-neutral-200">Hanauer Landstr. 410, 60314 Frankfurt</span>
+                <span className="text-neutral-200">Arena Boulevard 220, 1101 DJ Amsterdam, NL</span>
               </div>
             </div>
 
@@ -143,11 +143,11 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-white truncate">{car.name}</p>
                 <p className="text-[11px] text-amber-500 font-mono">
-                  €{car.priceEur.toLocaleString('de-DE')} • {car.engineType} ({car.powerHp} PS)
+                  €{car.priceEur.toLocaleString('nl-NL')} • {car.engineType} ({car.powerHp} PS)
                 </p>
               </div>
               <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 font-medium whitespace-nowrap">
-                TÜV Certified
+                RDW & EU CoC
               </span>
             </div>
 
@@ -158,8 +158,8 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {[
-                  'Autobahn Test Drive',
-                  'TÜV & CarFax Documentation',
+                  'European Highway Test Drive',
+                  'RDW, EU CoC & CarFax Docs',
                   'Export / Delivery Quote',
                   'Trade-In Valuation',
                 ].map((type) => (
@@ -180,7 +180,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             </div>
 
             {/* If test drive, show date/time pickers */}
-            {inquiryType === 'Autobahn Test Drive' && (
+            {inquiryType === 'European Highway Test Drive' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 text-xs">
                 <div>
                   <label className="text-neutral-400 block mb-1">Preferred Date</label>
@@ -201,7 +201,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   >
                     <option value="10:00">10:00 AM (Morning Slot)</option>
                     <option value="12:00">12:00 PM (Midday Slot)</option>
-                    <option value="14:30">02:30 PM (Autobahn Slot)</option>
+                    <option value="14:30">02:30 PM (EU Highway Slot)</option>
                     <option value="17:00">05:00 PM (Late Slot)</option>
                   </select>
                 </div>
@@ -216,7 +216,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="e.g. Maximilian Weber"
+                  placeholder="e.g. Hendrik van der Berg"
                   className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                   required
                 />
@@ -228,7 +228,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.de"
+                  placeholder="name@company.eu"
                   className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
                   required
                 />
@@ -241,7 +241,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+49 69 1234567"
+                placeholder="+31 20 894 3100"
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none font-mono"
                 required
               />
@@ -253,14 +253,14 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 rows={2}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Ask about Japanese battery warranty, German registration paperwork, trade-in, or export..."
+                placeholder="Ask about battery warranty, RDW / EU CoC paperwork, pan-European delivery, trade-in, or 0% B2B VAT export..."
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none"
               />
             </div>
 
             <div className="flex items-center gap-2 text-[11px] text-neutral-400">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Direct response within 2 business hours from our Frankfurt sales team.</span>
+              <span>Direct response within 2 business hours from our Amsterdam EU sales team.</span>
             </div>
 
             <button
@@ -273,7 +273,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
               ) : (
                 <>
                   <Send className="w-3.5 h-3.5" />
-                  <span>Submit Inquiry to Frankfurt Hub</span>
+                  <span>Submit Inquiry to Amsterdam Hub</span>
                 </>
               )}
             </button>

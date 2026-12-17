@@ -51,7 +51,7 @@ export const ComparisonDock: React.FC<ComparisonDockProps> = ({
             <div className="flex items-center gap-2">
               {comparisonCars.map((car) => {
                 const displayPrice = selectedCurrency === 'EUR'
-                  ? `€${car.priceEur.toLocaleString('de-DE')}`
+                  ? `€${car.priceEur.toLocaleString('nl-NL')}`
                   : `$${car.priceUsdEquivalent.toLocaleString('en-US')}`;
 
                 return (

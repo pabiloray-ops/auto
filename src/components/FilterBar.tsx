@@ -147,7 +147,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             ))}
           </select>
           <p className="text-[11px] text-neutral-500 mt-1">
-            Includes German 0.5% Dienstwagen eligible PHEV/BEVs
+            Includes EU low-CO2 fleet & Bijtelling eligible PHEV/BEVs
           </p>
         </div>
 
@@ -208,7 +208,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           }`}
         >
           <Zap className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span>19% MwSt. Ausweisbar (EU Business)</span>
+          <span>VAT / BTW Deductible (0% EU B2B Export)</span>
         </button>
       </div>
     </div>

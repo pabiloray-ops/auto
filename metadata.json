@@ -1,6 +1,6 @@
 {
   "name": "GlobalAutoDrive",
-  "description": "Europe's premier transatlantic automotive marketplace based in Frankfurt, Germany. Curating high-demand Japanese, American, and European SUVs, sedans, and performance vehicles with TÜV-certified imports, expert reviews, and secure transactions.",
+  "description": "Europe's premier transatlantic automotive marketplace based in Amsterdam and Port of Rotterdam, Netherlands. Curating high-demand Japanese, American, and European SUVs, sedans, and performance vehicles with RDW & EU CoC homologation, expert reviews, and pan-European delivery.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
