@@ -258,7 +258,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                   className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
                 >
                   <Lock className="w-4 h-4" />
-                  <span>Reserve Online (€500 Refundable Holding Deposit)</span>
+                  <span>Order / Reserve Online (Express €0 or €500 Hold)</span>
                 </button>
 
                 <button
@@ -436,7 +436,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
               onClick={() => onOpenCheckout(car)}
               className="px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold whitespace-nowrap shadow-md shadow-amber-500/20"
             >
-              Reserve €500
+              Order Now
             </button>
           </div>
         </div>

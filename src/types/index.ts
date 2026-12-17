@@ -101,10 +101,11 @@ export interface ReservationTransaction {
   carName: string;
   carPrice: number;
   depositAmount: number;
-  paymentType: 'Holding Deposit (€500)' | 'Direct Purchase / Down Payment';
-  paymentMethod: 'Credit Card (Visa/Mastercard)' | 'SEPA Instant Bank Transfer' | 'iDEAL / Klarna';
+  paymentType: 'Express Order Request (€0 Due Now)' | 'Holding Deposit (€500)' | 'Direct Purchase / Down Payment';
+  paymentMethod: 'Advisor Callback / Invoice' | 'Credit Card (Visa/Mastercard)' | 'SEPA Instant Bank Transfer' | 'iDEAL / Klarna';
   customerName: string;
   email: string;
+  phone?: string;
   city: string;
   country: string;
   postalCode: string;

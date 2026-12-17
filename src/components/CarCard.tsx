@@ -34,6 +34,7 @@ export const CarCard: React.FC<CarCardProps> = ({
   car,
   onSelectCar,
   onQuickInquire,
+  onQuickReserve,
   selectedCurrency,
   isComparing = false,
   onToggleCompare,
@@ -49,7 +50,10 @@ export const CarCard: React.FC<CarCardProps> = ({
   return (
     <div className="group bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col">
       {/* Image Showcase with quick view switcher */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-neutral-950">
+      <div
+        onClick={() => onSelectCar(car)}
+        className="relative aspect-[16/10] overflow-hidden bg-neutral-950 cursor-pointer"
+      >
         <img
           src={car.images[activeImageKey] || car.images.exteriorFront}
           alt={`${car.name} - European Import`}
@@ -259,36 +263,44 @@ export const CarCard: React.FC<CarCardProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
             {onToggleCompare && (
               <button
                 type="button"
                 onClick={() => onToggleCompare(car)}
-                className={`px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 border whitespace-nowrap ${
+                className={`px-2 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 border whitespace-nowrap ${
                   isComparing
                     ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
                     : 'bg-neutral-800/80 hover:bg-neutral-800 border-neutral-700/80 text-neutral-300 hover:text-white'
                 }`}
                 title={isComparing ? 'Remove from comparison' : 'Add to side-by-side comparison'}
+                aria-label={isComparing ? 'Remove from comparison' : 'Add to comparison'}
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline lg:inline xl:hidden">{isComparing ? 'In Compare' : 'Compare'}</span>
               </button>
             )}
             <button
               type="button"
-              onClick={() => onQuickInquire(car)}
-              className="flex-1 sm:flex-none lg:flex-1 xl:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap"
-              title="Schedule Test Drive in Amsterdam or Request EU Delivery"
+              onClick={() => onSelectCar(car)}
+              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap border border-neutral-700/70"
+              title="View full specs & photos"
             >
-              Test Drive
+              Details
             </button>
             <button
               type="button"
-              onClick={() => onSelectCar(car)}
-              className="flex-1 sm:flex-none lg:flex-1 xl:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold flex items-center justify-center gap-1 shadow-md shadow-amber-500/10 transition-all whitespace-nowrap"
+              onClick={() => onQuickInquire(car)}
+              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap"
+              title="Schedule Test Drive in Amsterdam or Request EU Delivery"
             >
-              <span>View</span>
+              Inquire
+            </button>
+            <button
+              type="button"
+              onClick={() => onQuickReserve(car)}
+              className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold flex items-center justify-center gap-1 shadow-md shadow-amber-500/15 transition-all whitespace-nowrap"
+            >
+              <span>Order Now</span>
               <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </div>

@@ -10,7 +10,8 @@ import {
   FileText, 
   CheckCircle2, 
   ShieldCheck, 
-  Car as CarIcon
+  Car as CarIcon,
+  AlertTriangle
 } from 'lucide-react';
 import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -40,21 +41,25 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [emailDeliveryStatus, setEmailDeliveryStatus] = useState<{ sent: boolean; message: string } | null>(null);
 
   if (!car) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setEmailDeliveryStatus(null);
 
     const effectiveDate = preferredDate || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
     const effectiveMessage = message || `Inquiring about ${car.name} (VIN ${car.vin}) at Amsterdam Central Hub.`;
+    const safeName = customerName.trim() || 'Enthusiast Customer';
+    const safeEmail = email.trim();
 
     const created = addInquiry({
       carId: car.id,
       carName: car.name,
-      customerName: customerName || 'Enthusiast Customer',
-      email: email || 'customer@globalautodrive.eu',
+      customerName: safeName,
+      email: safeEmail,
       phone,
       inquiryType,
       preferredDate: effectiveDate,
@@ -63,7 +68,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     });
 
     try {
-      await fetch('/api/send-email', {
+      const response = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -71,8 +76,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
           referenceId: created.id,
           carName: car.name,
           carVin: car.vin,
-          customerName: customerName || 'Enthusiast Customer',
-          email: email || 'customer@globalautodrive.eu',
+          carPriceEur: car.priceEur,
+          customerName: safeName,
+          email: safeEmail,
           phone,
           inquiryType,
           preferredDate: effectiveDate,
@@ -80,8 +86,26 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
           message: effectiveMessage,
         }),
       });
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+
+      if (response.ok && data?.ok) {
+        setEmailDeliveryStatus({
+          sent: true,
+          message: `Inquiry sent via Zoho Mail to sales@rs4cars.com & confirmation sent to ${safeEmail}.`,
+        });
+      } else {
+        setEmailDeliveryStatus({
+          sent: false,
+          message:
+            data?.message ||
+            'Inquiry saved locally, but automatic Zoho Mail delivery could not connect on this server.',
+        });
+      }
     } catch {
-      // Local preview fallback when Zoho SMTP serverless endpoint is not configured
+      setEmailDeliveryStatus({
+        sent: false,
+        message: 'Could not reach /api/send-email. Use the direct email button below if needed.',
+      });
     }
 
     setIsSubmitting(false);
@@ -126,6 +150,33 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             <p className="text-xs text-neutral-300 max-w-md mx-auto leading-relaxed">
               Your inquiry reference <strong className="text-amber-400 font-mono">{submittedId}</strong> has been logged with our Amsterdam European Automotive Specialists.
             </p>
+
+            {emailDeliveryStatus && (
+              <div
+                className={`p-3 rounded-xl border text-left text-xs flex items-start gap-2 max-w-md mx-auto ${
+                  emailDeliveryStatus.sent
+                    ? 'bg-emerald-950/50 border-emerald-800 text-emerald-200'
+                    : 'bg-amber-950/50 border-amber-700 text-amber-200'
+                }`}
+              >
+                {emailDeliveryStatus.sent ? (
+                  <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                )}
+                <div className="space-y-1.5 flex-1">
+                  <p>{emailDeliveryStatus.message}</p>
+                  {!emailDeliveryStatus.sent && (
+                    <a
+                      href={`mailto:sales@rs4cars.com?subject=${encodeURIComponent(`Inquiry (${submittedId}): ${car.name}`)}&body=${encodeURIComponent(`Vehicle: ${car.name}\nType: ${inquiryType}\nName: ${customerName}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${message}`)}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500 text-neutral-950 font-bold text-[11px]"
+                    >
+                      Email sales@rs4cars.com
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
 
             <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 text-left text-xs space-y-2 max-w-md mx-auto">
               <div className="flex items-center justify-between">
