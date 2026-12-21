@@ -143,19 +143,100 @@ async function sendWithZohoTransport(
   throw lastError;
 }
 
+function readEnv(...keys: string[]): string {
+  for (const key of keys) {
+    const raw = process.env[key];
+    if (typeof raw === 'string') {
+      const cleaned = raw.trim().replace(/^["']|["']$/g, '').trim();
+      if (cleaned.length > 0) return cleaned;
+    }
+  }
+  return '';
+}
+
+function isPlaceholderValue(value: string): boolean {
+  return /^<.*>$/.test(value) || /your[-_\s]?(new[-_\s]?)?(zoho|app|email)[-_a-z\s]*password/i.test(value);
+}
+
+function resolveSmtpConfig() {
+  const smtpUser = readEnv('EMAIL_SERVER_USER', 'ZOHO_SMTP_USER', 'SMTP_USER', 'ZOHO_USER', 'ZOHO_EMAIL');
+  const smtpPass = readEnv(
+    'EMAIL_SERVER_PASSWORD',
+    'ZOHO_SMTP_PASS',
+    'ZOHO_SMTP_PASSWORD',
+    'SMTP_PASS',
+    'SMTP_PASSWORD',
+    'ZOHO_PASS',
+    'ZOHO_PASSWORD'
+  );
+  const smtpHost = readEnv('EMAIL_SERVER_HOST', 'ZOHO_SMTP_HOST', 'SMTP_HOST') || 'smtp.zoho.com';
+  const parsedPort = Number(readEnv('EMAIL_SERVER_PORT', 'ZOHO_SMTP_PORT', 'SMTP_PORT') || 465);
+  const smtpPort = Number.isFinite(parsedPort) ? parsedPort : 465;
+  const secureRaw = readEnv('ZOHO_SMTP_SECURE', 'EMAIL_SERVER_SECURE', 'SMTP_SECURE');
+  const smtpSecure = secureRaw ? secureRaw === 'true' : smtpPort === 465;
+  const fromEmail = readEnv('EMAIL_FROM', 'ZOHO_FROM_EMAIL', 'SMTP_FROM') || smtpUser;
+  const fromName = sanitizeHeaderValue(readEnv('ZOHO_FROM_NAME', 'EMAIL_FROM_NAME') || 'Global Auto Drive');
+  const toEmail = readEnv('EMAIL_TO', 'ZOHO_TO_EMAIL', 'SALES_EMAIL') || smtpUser;
+  const siteUrl = readEnv('APP_URL', 'VITE_SITE_URL') || 'https://www.rs4cars.com';
+
+  const missing: string[] = [];
+  if (!smtpUser) missing.push('EMAIL_SERVER_USER');
+  if (!smtpPass) missing.push('EMAIL_SERVER_PASSWORD');
+  const placeholderPassword = Boolean(smtpPass && isPlaceholderValue(smtpPass));
+
+  return {
+    smtpUser,
+    smtpPass,
+    smtpHost,
+    smtpPort,
+    smtpSecure,
+    fromEmail,
+    fromName,
+    toEmail,
+    siteUrl,
+    missing,
+    placeholderPassword,
+    configured: missing.length === 0 && !placeholderPassword,
+  };
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  const config = resolveSmtpConfig();
+
+  // Safe health check returning only boolean status and missing variable names (never secrets)
+  if (req.method === 'GET') {
+    return sendJson(res, 200, {
+      ok: config.configured,
+      configured: config.configured,
+      missing: config.missing,
+      placeholderPassword: config.placeholderPassword,
+      host: config.smtpHost,
+      port: config.smtpPort,
+      hasFromEmail: Boolean(config.fromEmail),
+      hasToEmail: Boolean(config.toEmail),
+    });
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return sendJson(res, 405, { ok: false, message: 'Method not allowed' });
   }
 
-  const smtpUser = (process.env.EMAIL_SERVER_USER || process.env.ZOHO_SMTP_USER)?.trim();
-  const smtpPass = (process.env.EMAIL_SERVER_PASSWORD || process.env.ZOHO_SMTP_PASS)?.trim();
-  if (!smtpUser || !smtpPass) {
+  if (config.missing.length > 0) {
     return sendJson(res, 503, {
       ok: false,
       configured: false,
-      message: 'Zoho Mail SMTP environment variables are not configured on this server.',
+      missing: config.missing,
+      message: `Missing server environment variable(s): ${config.missing.join(', ')}. Add them in Vercel Project Settings → Environment Variables (Production & Preview) and redeploy, or in AI Studio Settings → Secrets to test in preview.`,
+    });
+  }
+
+  if (config.placeholderPassword) {
+    return sendJson(res, 503, {
+      ok: false,
+      configured: false,
+      placeholderPassword: true,
+      message: 'EMAIL_SERVER_PASSWORD is still set to a placeholder value. Replace it with your generated Zoho App-Specific Password and redeploy.',
     });
   }
 
@@ -175,14 +256,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return sendJson(res, 400, { ok: false, message: 'Missing or invalid required fields (name, email, or vehicle).' });
   }
 
-  const smtpHost = (process.env.EMAIL_SERVER_HOST || process.env.ZOHO_SMTP_HOST)?.trim() || 'smtp.zoho.com';
-  const parsedPort = Number(process.env.EMAIL_SERVER_PORT || process.env.ZOHO_SMTP_PORT || 465);
-  const smtpPort = Number.isFinite(parsedPort) ? parsedPort : 465;
-  const smtpSecure = process.env.ZOHO_SMTP_SECURE ? process.env.ZOHO_SMTP_SECURE === 'true' : smtpPort === 465;
-  const fromEmail = (process.env.EMAIL_FROM || process.env.ZOHO_FROM_EMAIL)?.trim() || smtpUser;
-  const fromName = sanitizeHeaderValue(process.env.ZOHO_FROM_NAME?.trim() || 'Global Auto Drive');
-  const toEmail = (process.env.EMAIL_TO || process.env.ZOHO_TO_EMAIL)?.trim() || smtpUser;
-  const siteUrl = process.env.APP_URL?.trim() || 'https://www.rs4cars.com';
+  const { smtpHost, smtpPort, smtpSecure, smtpUser, smtpPass, fromEmail, fromName, toEmail, siteUrl } = config;
 
   const subjectPrefix = type === 'reservation' ? 'New Vehicle Order / Reservation' : 'New Dealer Inquiry';
   const safeSubject = sanitizeHeaderValue(`${subjectPrefix}: ${carName} (${body.referenceId || 'rs4cars.com'})`);
