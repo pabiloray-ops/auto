@@ -16,6 +16,12 @@ import { FeaturedInventorySection } from './components/FeaturedInventorySection'
 import { FilterBar } from './components/FilterBar';
 import { CarCard } from './components/CarCard';
 import { EuExportSection } from './components/EuExportSection';
+import {
+  EuExportLandingPage,
+  EU_EXPORT_META,
+  EU_EXPORT_SERVICE_SCHEMA,
+  EU_EXPORT_FAQ_SCHEMA,
+} from './components/EuExportLandingPage';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { CarDetailModal } from './components/CarDetailModal';
 import { InquiryModal } from './components/InquiryModal';
@@ -255,7 +261,6 @@ function MainAppContent() {
   useEffect(() => {
     const sectionMap: Partial<Record<AppRoute['page'], string>> = {
       inventory: 'inventory',
-      export: 'export-delivery',
       origins: 'continents',
       reviews: 'blog',
       about: 'location-hub',
@@ -267,7 +272,7 @@ function MainAppContent() {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
-    } else if (route.page === 'home') {
+    } else if (route.page === 'home' || route.page === 'export') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [route.page]);
@@ -342,11 +347,11 @@ function MainAppContent() {
         break;
       case 'export':
         updateDocumentMeta({
-          title: `EU Export & Door-to-Door Delivery | ${SITE_CONFIG.brandName}`,
-          description:
-            'COC registration documents, RDW export plates, 0% EU B2B VAT invoicing, insured enclosed transport, and warranty coverage across Europe.',
-          path: '/export',
+          title: EU_EXPORT_META.title,
+          description: EU_EXPORT_META.description,
+          path: EU_EXPORT_META.path,
           locale,
+          extraJsonLd: [EU_EXPORT_SERVICE_SCHEMA, EU_EXPORT_FAQ_SCHEMA],
         });
         break;
       case 'origins':
@@ -671,27 +676,38 @@ function MainAppContent() {
       />
 
       <main className="flex-1">
-        {/* Hero with Single H1, 3 Primary CTAs & Trust Badges */}
-        <HeroSection
-          t={t}
-          onBrowseStock={() => scrollToSection('featured-inventory')}
-          onRequestExportQuote={() => setExportQuoteOpen(true)}
-        />
+        {route.page === 'export' ? (
+          <EuExportLandingPage
+            locale={locale}
+            onBrowseInventory={() => scrollToSection('inventory')}
+            onBackHome={() => scrollToSection('hero')}
+            onSuccess={(msg) => showToast(msg)}
+          />
+        ) : (
+          <>
+            {/* Hero with Single H1, 3 Primary CTAs & Trust Badges */}
+            <HeroSection
+              t={t}
+              onBrowseStock={() => scrollToSection('featured-inventory')}
+              onRequestExportQuote={() => setExportQuoteOpen(true)}
+            />
 
-        {/* 6 Featured Vehicles in Plain Crawlable HTML with Vehicle JSON-LD */}
-        <FeaturedInventorySection
-          cars={featuredCars}
-          locale={locale}
-          t={t}
-          onSelectCar={handleSelectCarDetail}
-          onViewAllStock={() => scrollToSection('inventory')}
-        />
+            {/* 6 Featured Vehicles in Plain Crawlable HTML with Vehicle JSON-LD */}
+            <FeaturedInventorySection
+              cars={featuredCars}
+              locale={locale}
+              t={t}
+              onSelectCar={handleSelectCarDetail}
+              onViewAllStock={() => scrollToSection('inventory')}
+            />
 
-        {/* Dedicated EU Export & Door-to-Door Delivery Section */}
-        <EuExportSection
-          t={t}
-          onRequestExportQuote={() => setExportQuoteOpen(true)}
-        />
+            {/* Dedicated EU Export & Door-to-Door Delivery Section */}
+            <EuExportSection
+              locale={locale}
+              t={t}
+              onRequestExportQuote={() => setExportQuoteOpen(true)}
+              onOpenExportPage={() => pushRoute('/eu-export-delivery/')}
+            />
 
         {/* Verified International Buyer Testimonials & Google Rating */}
         <TestimonialsSection t={t} />
@@ -812,8 +828,10 @@ function MainAppContent() {
           }}
         />
 
-        {/* Physical Netherlands Hub & Delivery Desk */}
-        <LocationHubSection />
+            {/* Physical Netherlands Hub & Delivery Desk */}
+            <LocationHubSection />
+          </>
+        )}
       </main>
 
       {/* Floating Comparison Dock */}

@@ -24,6 +24,7 @@ import {
   getWhatsAppLink,
   type SupportedLocale,
 } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 import type { SiteTranslations } from '../i18n/translations';
 
 interface NavbarProps {
@@ -71,6 +72,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-3 text-neutral-300 min-w-0">
             <a
               href={SITE_CONFIG.phoneHref}
+              data-ga-event="call_click"
+              data-ga-location="navbar_utility"
+              onClick={() =>
+                trackLeadEvent('call_click', {
+                  location: 'navbar_utility',
+                  label: SITE_CONFIG.phoneDisplay,
+                })
+              }
               className="inline-flex items-center gap-1.5 text-white hover:text-amber-400 font-semibold tabular-nums whitespace-nowrap shrink-0 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -334,7 +343,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary Quote CTA (Desktop) */}
           <button
             type="button"
-            onClick={onOpenExportQuote}
+            data-ga-event="export_quote_open"
+            data-ga-location="navbar_primary"
+            onClick={() => {
+              trackLeadEvent('export_quote_open', {
+                location: 'navbar_primary',
+                label: 'Export Quote',
+              });
+              onOpenExportQuote();
+            }}
             className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold transition-colors whitespace-nowrap shrink-0"
           >
             Export Quote
@@ -384,6 +401,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-neutral-800 text-xs">
             <a
               href={SITE_CONFIG.phoneHref}
+              data-ga-event="call_click"
+              data-ga-location="mobile_menu"
+              onClick={() =>
+                trackLeadEvent('call_click', {
+                  location: 'mobile_menu',
+                  label: SITE_CONFIG.phoneDisplay,
+                })
+              }
               className="inline-flex items-center gap-1.5 text-white font-semibold tabular-nums"
             >
               <Phone className="w-4 h-4 text-amber-400" />
@@ -480,7 +505,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="pt-2 flex flex-col gap-2">
             <button
               type="button"
+              data-ga-event="export_quote_open"
+              data-ga-location="mobile_menu"
               onClick={() => {
+                trackLeadEvent('export_quote_open', {
+                  location: 'mobile_menu',
+                  label: t.hero.ctaQuote,
+                });
                 onOpenExportQuote();
                 setMobileMenuOpen(false);
               }}
@@ -492,6 +523,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
+              data-ga-event="whatsapp_click"
+              data-ga-location="mobile_menu"
+              onClick={() =>
+                trackLeadEvent('whatsapp_click', {
+                  location: 'mobile_menu',
+                  label: t.hero.ctaWhatsApp,
+                })
+              }
               className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />

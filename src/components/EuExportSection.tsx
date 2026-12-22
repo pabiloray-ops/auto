@@ -5,18 +5,25 @@ import {
   ShieldCheck,
   MessageCircle,
   FileText,
+  ArrowRight,
 } from 'lucide-react';
-import { getWhatsAppLink } from '../config/site';
+import { getWhatsAppLink, type SupportedLocale } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
+import { isModifiedClick, withLocalePrefix } from '../utils/router';
 import type { SiteTranslations } from '../i18n/translations';
 
 interface EuExportSectionProps {
+  locale: SupportedLocale;
   t: SiteTranslations;
   onRequestExportQuote: () => void;
+  onOpenExportPage: () => void;
 }
 
 export const EuExportSection: React.FC<EuExportSectionProps> = ({
+  locale,
   t,
   onRequestExportQuote,
+  onOpenExportPage,
 }) => {
   const pillars = [
     {
@@ -117,26 +124,57 @@ export const EuExportSection: React.FC<EuExportSectionProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 lg:justify-end">
-            <button
-              type="button"
-              onClick={onRequestExportQuote}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 text-sm font-bold transition-colors whitespace-nowrap"
-            >
-              <FileText className="w-4 h-4 shrink-0" />
-              <span>{t.exportSection.ctaQuote}</span>
-            </button>
+          <div className="lg:col-span-5 flex flex-col items-stretch sm:items-end gap-3">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto lg:justify-end">
+              <button
+                type="button"
+                data-ga-event="export_quote_open"
+                data-ga-location="homepage_export_section"
+                onClick={() => {
+                  trackLeadEvent('export_quote_open', {
+                    location: 'homepage_export_section',
+                    label: t.exportSection.ctaQuote,
+                  });
+                  onRequestExportQuote();
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 text-sm font-bold transition-colors whitespace-nowrap"
+              >
+                <FileText className="w-4 h-4 shrink-0" />
+                <span>{t.exportSection.ctaQuote}</span>
+              </button>
+
+              <a
+                href={getWhatsAppLink(
+                  'Hello RS4 Cars, I would like an EU export and door-to-door delivery quote to my country.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-event="whatsapp_click"
+                data-ga-location="homepage_export_section"
+                onClick={() =>
+                  trackLeadEvent('whatsapp_click', {
+                    location: 'homepage_export_section',
+                    label: t.exportSection.ctaWhatsApp,
+                  })
+                }
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>{t.exportSection.ctaWhatsApp}</span>
+              </a>
+            </div>
 
             <a
-              href={getWhatsAppLink(
-                'Hello RS4 Cars, I would like an EU export and door-to-door delivery quote to my country.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors whitespace-nowrap"
+              href={withLocalePrefix('/eu-export-delivery/', locale)}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onOpenExportPage();
+              }}
+              className="inline-flex items-center justify-center sm:justify-end gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" />
-              <span>{t.exportSection.ctaWhatsApp}</span>
+              <span>View full EU export &amp; delivery guide</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
         </div>

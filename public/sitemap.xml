@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Core Pages -->
+  <url>
+    <loc>https://www.rs4cars.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rs4cars.com/en/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.rs4cars.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.rs4cars.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.rs4cars.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rs4cars.com/" />
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/eu-export-delivery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rs4cars.com/en/eu-export-delivery/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.rs4cars.com/nl/eu-export-delivery/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.rs4cars.com/de/eu-export-delivery/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.rs4cars.com/fr/eu-export-delivery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rs4cars.com/eu-export-delivery/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/inventory</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/origins</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/reviews</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/compare</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/vat-export-terms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/privacy-policy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Multi-Language Subfolders -->
+  <url>
+    <loc>https://www.rs4cars.com/en/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/nl/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/de/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/fr/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/en/eu-export-delivery/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/nl/eu-export-delivery/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/de/eu-export-delivery/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/fr/eu-export-delivery/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Individual Vehicle Listings -->
+  <url>
+    <loc>https://www.rs4cars.com/cars/toyota-rav4-prime-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/lexus-rx-500h-f-sport-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/mazda-cx-60-phev-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/honda-civic-type-r-fl5-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/nissan-x-trail-epower-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/tesla-model-y-performance-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/ford-mustang-dark-horse-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/cadillac-lyriq-luxury-awd-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/jeep-grand-cherokee-4xe-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/tesla-model-3-long-range-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/porsche-macan-gts-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/bmw-x5-xdrive50e-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/audi-rs6-avant-performance-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/cars/hyundai-ioniq-5-n-2024</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Editorial Reviews & Import Guides -->
+  <url>
+    <loc>https://www.rs4cars.com/reviews/japanese-hybrids-european-highway-verdict</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/reviews/importing-us-spec-cars-via-rotterdam-rdw-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/reviews/transatlantic-ev-shootout-tesla-model-y-vs-cadillac-lyriq</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/reviews/mazda-cx-60-vs-audi-q5-hiroshima-challenge</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

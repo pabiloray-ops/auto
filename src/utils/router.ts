@@ -44,14 +44,22 @@ export function hasLocalePrefix(rawPath: string): boolean {
 }
 
 export function withLocalePrefix(path: string, locale: SupportedLocale): string {
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  if (normalizedPath === '/') {
-    return `/${locale}/`;
-  }
-  const { path: stripped } = splitLocalePrefix(normalizedPath);
   const queryIdx = path.indexOf('?');
   const search = queryIdx >= 0 ? path.slice(queryIdx) : '';
-  return `/${locale}${stripped === '/' ? '/' : stripped}${search}`;
+  const pathOnly = queryIdx >= 0 ? path.slice(0, queryIdx) : path;
+  const keepTrailingSlash = pathOnly.length > 1 && pathOnly.endsWith('/');
+  const normalizedPath = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
+
+  if (normalizedPath === '/') {
+    return `/${locale}/${search}`;
+  }
+
+  const { path: stripped } = splitLocalePrefix(normalizedPath);
+  if (stripped === '/') {
+    return `/${locale}/${search}`;
+  }
+
+  return `/${locale}${stripped}${keepTrailingSlash ? '/' : ''}${search}`;
 }
 
 export function stripLocalePath(rawPath: string): string {
@@ -74,7 +82,12 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
     return { page: 'origins' };
   }
 
-  if (normalized === '/export' || normalized === '/export-delivery' || normalized === '/delivery') {
+  if (
+    normalized === '/eu-export-delivery' ||
+    normalized === '/export' ||
+    normalized === '/export-delivery' ||
+    normalized === '/delivery'
+  ) {
     return { page: 'export' };
   }
 
@@ -170,7 +183,8 @@ export function getSectionPath(sectionId: string): string {
     case 'inventory':
       return '/inventory';
     case 'export-delivery':
-      return '/export';
+    case 'eu-export-delivery':
+      return '/eu-export-delivery/';
     case 'continents':
     case 'origins':
       return '/origins';
@@ -214,13 +228,17 @@ export function updateDocumentMeta(meta: {
   image?: string;
   locale?: SupportedLocale;
   vehicleJsonLd?: Record<string, unknown> | null;
+  extraJsonLd?: Record<string, unknown>[] | null;
 }): void {
   if (typeof document === 'undefined') return;
 
   const title = meta.title || SITE_CONFIG.defaultTitle;
   const description = meta.description || SITE_CONFIG.defaultDescription;
   const rawPath = meta.path || window.location.pathname;
-  const { path: cleanPath } = splitLocalePrefix(rawPath);
+  const keepTrailingSlash = rawPath.split('?')[0].endsWith('/') && rawPath !== '/';
+  const { path: strippedPath } = splitLocalePrefix(rawPath);
+  const cleanPath =
+    strippedPath === '/' ? '/' : `${strippedPath}${keepTrailingSlash ? '/' : ''}`;
   const activeLocale = meta.locale || extractLocaleFromPath(window.location.pathname);
   const canonicalPath = hasLocalePrefix(window.location.pathname)
     ? withLocalePrefix(cleanPath, activeLocale)
@@ -299,5 +317,17 @@ export function updateDocumentMeta(meta: {
     }
   } else if (existingVehicleScript) {
     existingVehicleScript.remove();
+  }
+
+  // Dynamic page-level extra JSON-LD (e.g., Service + FAQPage on /eu-export-delivery/)
+  document.querySelectorAll('script[data-dynamic-ld="page"]').forEach((node) => node.remove());
+  if (meta.extraJsonLd && meta.extraJsonLd.length > 0) {
+    for (const schema of meta.extraJsonLd) {
+      const scriptEl = document.createElement('script');
+      scriptEl.type = 'application/ld+json';
+      scriptEl.setAttribute('data-dynamic-ld', 'page');
+      scriptEl.textContent = JSON.stringify(schema);
+      document.head.appendChild(scriptEl);
+    }
   }
 }

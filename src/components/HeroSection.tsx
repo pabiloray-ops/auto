@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import heroBmwImage from '../assets/images/pexels-mikebird-892522.jpg';
 import { getWhatsAppLink } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 import type { SiteTranslations } from '../i18n/translations';
 import { getSectionPath, isModifiedClick } from '../utils/router';
 
@@ -80,7 +81,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button
                 type="button"
-                onClick={onRequestExportQuote}
+                data-ga-event="export_quote_open"
+                data-ga-location="hero_cta"
+                onClick={() => {
+                  trackLeadEvent('export_quote_open', {
+                    location: 'hero_cta',
+                    label: t.hero.ctaQuote,
+                  });
+                  onRequestExportQuote();
+                }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-600 text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <FileText className="w-4 h-4 text-amber-400 shrink-0" />
@@ -91,6 +100,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-ga-event="whatsapp_click"
+                data-ga-location="hero_cta"
+                onClick={() =>
+                  trackLeadEvent('whatsapp_click', {
+                    location: 'hero_cta',
+                    label: t.hero.ctaWhatsApp,
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors whitespace-nowrap shadow-lg shadow-emerald-950/50"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />

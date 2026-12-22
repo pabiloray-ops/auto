@@ -20,6 +20,7 @@ import {
   getWhatsAppLink,
   type SupportedLocale,
 } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 import type { SiteTranslations } from '../i18n/translations';
 
 interface FooterProps {
@@ -96,6 +97,14 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href={SITE_CONFIG.phoneHref}
+                  data-ga-event="call_click"
+                  data-ga-location="footer"
+                  onClick={() =>
+                    trackLeadEvent('call_click', {
+                      location: 'footer',
+                      label: SITE_CONFIG.phoneDisplay,
+                    })
+                  }
                   className="inline-flex items-center gap-2 text-neutral-200 hover:text-amber-400 transition-colors tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-amber-400 shrink-0" />
@@ -117,6 +126,14 @@ export const Footer: React.FC<FooterProps> = ({
                   href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ga-event="whatsapp_click"
+                  data-ga-location="footer"
+                  onClick={() =>
+                    trackLeadEvent('whatsapp_click', {
+                      location: 'footer',
+                      label: 'WhatsApp Sales Desk',
+                    })
+                  }
                   className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
@@ -147,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withLocalePrefix('/export', locale)}
+                  href={withLocalePrefix('/eu-export-delivery/', locale)}
                   onClick={(e) => {
                     if (isModifiedClick(e)) return;
                     e.preventDefault();

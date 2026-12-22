@@ -7,6 +7,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppLink } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 
 interface ExportQuoteModalProps {
   isOpen: boolean;
@@ -57,6 +58,12 @@ export const ExportQuoteModal: React.FC<ExportQuoteModalProps> = ({
 
     const refId = `EXP-${Date.now().toString().slice(-6)}`;
     const carLabel = vehicleInterest.trim() || 'General EU Export Quote Request';
+
+    trackLeadEvent('export_quote_submit', {
+      location: 'export_quote_modal',
+      label: destinationCountry,
+      destinationCountry,
+    });
 
     try {
       const response = await fetch('/api/send-email', {
@@ -265,6 +272,8 @@ export const ExportQuoteModal: React.FC<ExportQuoteModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
+                  data-ga-event="export_quote_submit"
+                  data-ga-location="export_quote_modal"
                   className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-neutral-950 text-sm font-bold transition-colors"
                 >
                   <Send className="w-4 h-4" />
@@ -276,6 +285,14 @@ export const ExportQuoteModal: React.FC<ExportQuoteModalProps> = ({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ga-event="whatsapp_click"
+                  data-ga-location="export_quote_modal"
+                  onClick={() =>
+                    trackLeadEvent('whatsapp_click', {
+                      location: 'export_quote_modal',
+                      destinationCountry,
+                    })
+                  }
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
