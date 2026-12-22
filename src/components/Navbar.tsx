@@ -14,6 +14,7 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getSectionPath, isModifiedClick } from '../utils/router';
 
 interface NavbarProps {
   onOpenAuth: () => void;
@@ -97,9 +98,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 md:py-3">
         <div className="flex items-center justify-between gap-2 lg:gap-4">
           {/* Logo */}
-          <button
-            type="button"
-            onClick={() => onScrollToSection('hero')}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (isModifiedClick(e)) return;
+              e.preventDefault();
+              onScrollToSection('hero');
+            }}
             className="cursor-pointer flex items-center gap-2.5 sm:gap-3 group shrink-0 text-left"
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-neutral-950 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform shrink-0">
@@ -118,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Pan-European Transatlantic & Japanese Vehicle Hub
               </p>
             </div>
-          </button>
+          </a>
 
           {/* Search Bar (Tablet & Laptop) */}
           <div className="hidden md:flex flex-1 max-w-[260px] lg:max-w-[280px] xl:max-w-md mx-2">
@@ -145,35 +150,51 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Laptop/Desktop Nav Links - Single line enforcement */}
           <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-neutral-300 shrink-0">
-            <button
-              type="button"
-              onClick={() => onScrollToSection('inventory')}
+            <a
+              href={getSectionPath('inventory')}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onScrollToSection('inventory');
+              }}
               className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               Inventory
-            </button>
-            <button
-              type="button"
-              onClick={() => onScrollToSection('continents')}
+            </a>
+            <a
+              href={getSectionPath('continents')}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onScrollToSection('continents');
+              }}
               className="hover:text-amber-400 transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <Globe2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
               <span>Japan & Americas</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onScrollToSection('blog')}
+            </a>
+            <a
+              href={getSectionPath('blog')}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onScrollToSection('blog');
+              }}
               className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               Expert Reviews
-            </button>
-            <button
-              type="button"
-              onClick={() => onScrollToSection('location-hub')}
+            </a>
+            <a
+              href={getSectionPath('location-hub')}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onScrollToSection('location-hub');
+              }}
               className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               NL & EU Hub
-            </button>
+            </a>
           </nav>
 
           {/* Right Action Icons & User Profile */}

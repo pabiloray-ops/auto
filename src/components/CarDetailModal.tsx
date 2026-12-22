@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { getCarPath } from '../utils/router';
 
 interface CarDetailModalProps {
   car: Car | null;
@@ -32,6 +33,7 @@ interface CarDetailModalProps {
   isComparing?: boolean;
   onToggleCompare?: (car: Car) => void;
   onOpenComparison?: () => void;
+  onCopyShareLink?: (url: string) => void;
 }
 
 export const CarDetailModal: React.FC<CarDetailModalProps> = ({
@@ -43,6 +45,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
   isComparing = false,
   onToggleCompare,
   onOpenComparison,
+  onCopyShareLink,
 }) => {
   const { isCarSaved, toggleFavoriteCar } = useAuth();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -120,6 +123,18 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
             >
               <Heart className={`w-4 h-4 ${saved ? 'fill-rose-500' : ''}`} />
             </button>
+
+            {onCopyShareLink && (
+              <button
+                type="button"
+                onClick={() => onCopyShareLink(`${window.location.origin}${getCarPath(car.id)}`)}
+                className="p-2 min-w-[38px] min-h-[38px] rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-amber-400 hover:border-amber-500/40 transition-all flex items-center justify-center"
+                title="Copy shareable vehicle link"
+                aria-label="Copy shareable vehicle link"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+            )}
 
             <button
               type="button"

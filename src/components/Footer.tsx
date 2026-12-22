@@ -5,6 +5,7 @@ import {
   ArrowUp,
   Code2,
 } from 'lucide-react';
+import { getSectionPath, isModifiedClick, navigateTo } from '../utils/router';
 
 interface FooterProps {
   onScrollToSection: (sectionId: string) => void;
@@ -71,29 +72,74 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <a
+                  href="/inventory?segment=SUV"
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    navigateTo('/inventory?segment=SUV');
+                    document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
                   Popular SUVs (PHEV & Hybrid)
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <a
+                  href="/inventory?segment=Sedan"
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    navigateTo('/inventory?segment=Sedan');
+                    document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
                   Executive Sedans & EVs
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <a
+                  href="/inventory?segment=Coupe"
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    navigateTo('/inventory?segment=Coupe');
+                    document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
                   American Muscle & V8 Coupes
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <a
+                  href="/inventory?segment=Estate"
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    navigateTo('/inventory?segment=Estate');
+                    document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
                   European Touring Estates
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('inventory')} className="hover:text-amber-400 transition-colors">
+                <a
+                  href="/inventory?segment=Crossover"
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    navigateTo('/inventory?segment=Crossover');
+                    document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
                   800V Electric Crossovers
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -105,29 +151,29 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenSeoInsp
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <a href={getSectionPath('continents')} onClick={(e) => { if (isModifiedClick(e)) return; e.preventDefault(); onScrollToSection('continents'); }} className="hover:text-amber-400 transition-colors">
                   🇯🇵 Japan (Toyota, Lexus, Mazda, Honda)
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <a href={getSectionPath('continents')} onClick={(e) => { if (isModifiedClick(e)) return; e.preventDefault(); onScrollToSection('continents'); }} className="hover:text-amber-400 transition-colors">
                   🇺🇸 North America (Tesla, Ford, Cadillac, Jeep)
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <a href={getSectionPath('continents')} onClick={(e) => { if (isModifiedClick(e)) return; e.preventDefault(); onScrollToSection('continents'); }} className="hover:text-amber-400 transition-colors">
                   🇪🇺 Europe (Porsche, BMW, Audi)
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('continents')} className="hover:text-amber-400 transition-colors">
+                <a href={getSectionPath('continents')} onClick={(e) => { if (isModifiedClick(e)) return; e.preventDefault(); onScrollToSection('continents'); }} className="hover:text-amber-400 transition-colors">
                   🇰🇷 South Korea (Hyundai N Track EVs)
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onScrollToSection('blog')} className="hover:text-amber-400 transition-colors">
+                <a href={getSectionPath('blog')} onClick={(e) => { if (isModifiedClick(e)) return; e.preventDefault(); onScrollToSection('blog'); }} className="hover:text-amber-400 transition-colors">
                   Expert Reviews & Import Blog
-                </button>
+                </a>
               </li>
             </ul>
           </div>

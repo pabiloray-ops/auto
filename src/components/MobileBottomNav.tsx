@@ -8,6 +8,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getSectionPath, isModifiedClick } from '../utils/router';
 
 interface MobileBottomNavProps {
   onScrollToSection: (sectionId: string) => void;
@@ -31,36 +32,52 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-neutral-950/95 backdrop-blur-lg border-t border-neutral-800/90 pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 h-14 max-w-lg mx-auto">
-        <button
-          type="button"
-          onClick={() => onScrollToSection('inventory')}
+        <a
+          href={getSectionPath('inventory')}
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onScrollToSection('inventory');
+          }}
           className="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-neutral-300 hover:text-amber-400 active:text-amber-400 transition-colors"
         >
           <CarIcon className="w-4 h-4 text-amber-500" />
           <span className="text-[10px] font-medium whitespace-nowrap">Inventory</span>
-        </button>
+        </a>
 
-        <button
-          type="button"
-          onClick={() => onScrollToSection('continents')}
+        <a
+          href={getSectionPath('continents')}
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onScrollToSection('continents');
+          }}
           className="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-neutral-300 hover:text-amber-400 active:text-amber-400 transition-colors"
         >
           <Globe2 className="w-4 h-4 text-blue-400" />
           <span className="text-[10px] font-medium whitespace-nowrap">Regions</span>
-        </button>
+        </a>
 
-        <button
-          type="button"
-          onClick={() => onScrollToSection('blog')}
+        <a
+          href={getSectionPath('blog')}
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onScrollToSection('blog');
+          }}
           className="flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-neutral-300 hover:text-amber-400 active:text-amber-400 transition-colors"
         >
           <BookOpen className="w-4 h-4 text-neutral-300" />
           <span className="text-[10px] font-medium whitespace-nowrap">Reviews</span>
-        </button>
+        </a>
 
-        <button
-          type="button"
-          onClick={onOpenComparison}
+        <a
+          href="/compare"
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onOpenComparison();
+          }}
           className="relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-neutral-300 hover:text-amber-400 active:text-amber-400 transition-colors"
         >
           <div className="relative">
@@ -72,11 +89,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             )}
           </div>
           <span className="text-[10px] font-medium whitespace-nowrap">Compare</span>
-        </button>
+        </a>
 
-        <button
-          type="button"
-          onClick={onOpenAccountOrSaved}
+        <a
+          href={isAuthenticated ? '/account/saved' : '/account'}
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onOpenAccountOrSaved();
+          }}
           className="relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-neutral-300 hover:text-amber-400 active:text-amber-400 transition-colors"
         >
           <div className="relative">
@@ -94,7 +115,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           <span className="text-[10px] font-medium whitespace-nowrap">
             {isAuthenticated ? 'Saved' : 'Sign In'}
           </span>
-        </button>
+        </a>
       </div>
     </nav>
   );

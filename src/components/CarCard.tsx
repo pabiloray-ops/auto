@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { getCarPath, getCarInquirePath, getCarOrderPath, isModifiedClick } from '../utils/router';
 
 interface CarCardProps {
   car: Car;
@@ -186,11 +187,18 @@ export const CarCard: React.FC<CarCardProps> = ({
             </span>
           </div>
 
-          <h3
-            onClick={() => onSelectCar(car)}
-            className="text-base sm:text-lg font-bold text-white mt-1 hover:text-amber-400 cursor-pointer transition-colors line-clamp-1"
-          >
-            {car.name}
+          <h3 className="text-base sm:text-lg font-bold text-white mt-1 line-clamp-1">
+            <a
+              href={getCarPath(car.id)}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onSelectCar(car);
+              }}
+              className="hover:text-amber-400 transition-colors"
+            >
+              {car.name}
+            </a>
           </h3>
 
           <p className="text-xs text-neutral-400 line-clamp-1 mt-0.5 font-medium">
@@ -279,30 +287,42 @@ export const CarCard: React.FC<CarCardProps> = ({
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => onSelectCar(car)}
-              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap border border-neutral-700/70"
+            <a
+              href={getCarPath(car.id)}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onSelectCar(car);
+              }}
+              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap border border-neutral-700/70 flex items-center justify-center"
               title="View full specs & photos"
             >
               Details
-            </button>
-            <button
-              type="button"
-              onClick={() => onQuickInquire(car)}
-              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap"
+            </a>
+            <a
+              href={getCarInquirePath(car.id)}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onQuickInquire(car);
+              }}
+              className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap flex items-center justify-center"
               title="Schedule Test Drive in Amsterdam or Request EU Delivery"
             >
               Inquire
-            </button>
-            <button
-              type="button"
-              onClick={() => onQuickReserve(car)}
+            </a>
+            <a
+              href={getCarOrderPath(car.id)}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onQuickReserve(car);
+              }}
               className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold flex items-center justify-center gap-1 shadow-md shadow-amber-500/15 transition-all whitespace-nowrap"
             >
               <span>Order Now</span>
               <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

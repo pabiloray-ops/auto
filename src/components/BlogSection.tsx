@@ -16,13 +16,23 @@ import {
 import { BlogPost, Car } from '../types';
 import { BLOG_POSTS } from '../data/blogs';
 import { CARS_DATA } from '../data/cars';
+import { getCarPath, getReviewPath, isModifiedClick } from '../utils/router';
 
 interface BlogSectionProps {
+  selectedPost: BlogPost | null;
+  onSelectPost: (post: BlogPost) => void;
+  onClosePost: () => void;
   onSelectCar: (car: Car) => void;
+  onCopyShareLink?: (url: string) => void;
 }
 
-export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+export const BlogSection: React.FC<BlogSectionProps> = ({
+  selectedPost,
+  onSelectPost,
+  onClosePost,
+  onSelectCar,
+  onCopyShareLink,
+}) => {
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
 
   const categories = ['ALL', 'Comparative Test', 'Import Guide', 'European EV Analysis'];
@@ -74,7 +84,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
             <article
               key={post.id}
               className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-neutral-700 transition-all hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col group cursor-pointer"
-              onClick={() => setSelectedPost(post)}
+              onClick={() => onSelectPost(post)}
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-neutral-950">
                 <img
@@ -143,10 +153,19 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                     </div>
                   </div>
 
-                  <span className="text-xs font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform whitespace-nowrap shrink-0">
+                  <a
+                    href={getReviewPath(post.slug)}
+                    onClick={(e) => {
+                      if (isModifiedClick(e)) return;
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelectPost(post);
+                    }}
+                    className="text-xs font-bold text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform whitespace-nowrap shrink-0"
+                  >
                     <span>Read Full Review</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  </a>
                 </div>
               </div>
             </article>
@@ -164,14 +183,28 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                 {selectedPost.category}
               </span>
 
-              <button
-                type="button"
-                onClick={() => setSelectedPost(null)}
-                className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
-                aria-label="Close article"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {onCopyShareLink && (
+                  <button
+                    type="button"
+                    onClick={() => onCopyShareLink(`${window.location.origin}${getReviewPath(selectedPost.slug)}`)}
+                    className="px-2.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold flex items-center gap-1.5 min-h-[40px] transition-colors"
+                    title="Copy shareable article link"
+                  >
+                    <Share2 className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="hidden sm:inline">Copy Link</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={onClosePost}
+                  className="p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
+                  aria-label="Close article"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {/* Scrollable Article Body */}
@@ -268,10 +301,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                       const car = CARS_DATA.find((c) => c.id === cId);
                       if (!car) return null;
                       return (
-                        <div
+                        <a
                           key={cId}
-                          onClick={() => {
-                            setSelectedPost(null);
+                          href={getCarPath(car.id)}
+                          onClick={(e) => {
+                            if (isModifiedClick(e)) return;
+                            e.preventDefault();
                             onSelectCar(car);
                           }}
                           className="flex items-center gap-3 p-3 rounded-xl bg-neutral-950 border border-neutral-800 hover:border-amber-500/50 cursor-pointer transition-all group"
@@ -291,7 +326,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectCar }) => {
                             </p>
                           </div>
                           <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                        </div>
+                        </a>
                       );
                     })}
                   </div>
