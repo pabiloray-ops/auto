@@ -1,43 +1,55 @@
 import React, { useState } from 'react';
 import {
   Car as CarIcon,
-  MapPin,
   Heart,
   MessageSquare,
   User,
   Search,
-  ShieldCheck,
-  Globe2,
+  Phone,
   Menu,
   X,
-  Code2,
   ArrowLeftRight,
+  MessageCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getSectionPath, isModifiedClick } from '../utils/router';
+import {
+  getSectionPath,
+  isModifiedClick,
+  stripLocalePath,
+  withLocalePrefix,
+} from '../utils/router';
+import {
+  SITE_CONFIG,
+  SUPPORTED_LOCALES,
+  getWhatsAppLink,
+  type SupportedLocale,
+} from '../config/site';
+import type { SiteTranslations } from '../i18n/translations';
 
 interface NavbarProps {
+  locale: SupportedLocale;
+  onSelectLocale: (locale: SupportedLocale) => void;
+  t: SiteTranslations;
   onOpenAuth: () => void;
   onOpenDashboard: (initialTab?: 'saved' | 'inquiries' | 'reservations') => void;
-  onOpenSeoInspector: () => void;
+  onOpenExportQuote: () => void;
   onScrollToSection: (sectionId: string) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  selectedCurrency: 'EUR' | 'USD';
-  onCurrencyToggle: () => void;
   comparisonCount?: number;
   onOpenComparison?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
+  locale,
+  onSelectLocale,
+  t,
   onOpenAuth,
   onOpenDashboard,
-  onOpenSeoInspector,
+  onOpenExportQuote,
   onScrollToSection,
   searchQuery,
   onSearchChange,
-  selectedCurrency,
-  onCurrencyToggle,
   comparisonCount = 0,
   onOpenComparison,
 }) => {
@@ -48,392 +60,366 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const savedCount = user?.savedCarIds?.length || 0;
   const inquiriesCount = user?.inquiries?.length || 0;
+  const currentBasePath =
+    typeof window !== 'undefined' ? stripLocalePath(window.location.pathname) : '/';
 
   return (
-    <header className="sticky top-0 z-40 bg-neutral-950/92 backdrop-blur-md border-b border-neutral-800 transition-colors">
-      {/* Top Bar: Shown on tablet/laptop (md+) to keep mobile sticky bar sleek & compact */}
-      <div className="hidden md:block bg-neutral-900 border-b border-neutral-800 text-xs py-1.5 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-neutral-300 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-950/80 border border-blue-800/60 text-blue-300 font-medium whitespace-nowrap shrink-0">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-              EU Direct Import Hub
+    <header className="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur-md border-b border-neutral-800/90">
+      {/* Slim Utility Row (Desktop & Tablet): Direct Phone + Response Time + Language Switcher */}
+      <div className="hidden md:block bg-neutral-900/90 border-b border-neutral-800/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-3 text-neutral-300 min-w-0">
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="inline-flex items-center gap-1.5 text-white hover:text-amber-400 font-semibold tabular-nums whitespace-nowrap shrink-0 transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>{SITE_CONFIG.phoneDisplay}</span>
+            </a>
+            <span className="text-neutral-600" aria-hidden="true">·</span>
+            <span className="text-neutral-400 whitespace-nowrap truncate">
+              {t.nav.callNote}
             </span>
-            <span className="text-neutral-500">•</span>
-            <div className="flex items-center gap-1 text-neutral-300 truncate">
-              <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span className="truncate">Amsterdam, Netherlands (Arena Boulevard 220) • EU-Wide Delivery</span>
-            </div>
+            <span className="hidden lg:inline text-neutral-600" aria-hidden="true">·</span>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="hidden lg:inline text-neutral-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              {SITE_CONFIG.email}
+            </a>
           </div>
 
-          <div className="flex items-center gap-4 text-neutral-400 shrink-0">
-            <div className="flex items-center gap-1.5 text-neutral-300 whitespace-nowrap">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="font-mono text-[11px]">RDW & EU CoC Certified</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenSeoInspector}
-              className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors font-mono text-[11px] underline underline-offset-2 whitespace-nowrap"
-              title="Inspect live SEO Schema.org JSON-LD and OpenGraph tags"
-            >
-              <Code2 className="w-3 h-3" />
-              SEO Schema
-            </button>
-
-            <button
-              type="button"
-              onClick={onCurrencyToggle}
-              className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-mono text-[11px] transition-colors whitespace-nowrap"
-              title="Toggle Price Display Currency"
-            >
-              {selectedCurrency === 'EUR' ? '€ EUR' : '$ USD'}
-            </button>
-          </div>
+          {/* Subfolder Language Switcher (EN / NL / DE / FR) — no IP redirects */}
+          <nav aria-label="Language switcher" className="flex items-center gap-1 shrink-0">
+            {SUPPORTED_LOCALES.map((lang, idx) => {
+              const isActive = locale === lang.code;
+              const href = withLocalePrefix(currentBasePath, lang.code);
+              return (
+                <React.Fragment key={lang.code}>
+                  {idx > 0 && (
+                    <span className="text-neutral-700 text-[11px]" aria-hidden="true">/</span>
+                  )}
+                  <a
+                    href={href}
+                    hrefLang={lang.hreflang}
+                    onClick={(e) => {
+                      if (isModifiedClick(e)) return;
+                      e.preventDefault();
+                      onSelectLocale(lang.code);
+                    }}
+                    className={`px-1.5 py-0.5 text-[11px] font-semibold tracking-wide rounded transition-colors whitespace-nowrap ${
+                      isActive
+                        ? 'text-amber-400'
+                        : 'text-neutral-400 hover:text-white'
+                    }`}
+                    title={lang.label}
+                    aria-current={isActive ? 'true' : undefined}
+                  >
+                    {lang.shortLabel}
+                  </a>
+                </React.Fragment>
+              );
+            })}
+          </nav>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 md:py-3">
-        <div className="flex items-center justify-between gap-2 lg:gap-4">
-          {/* Logo */}
+      {/* Main Navigation Row */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <a
+          href={withLocalePrefix('/', locale)}
+          onClick={(e) => {
+            if (isModifiedClick(e)) return;
+            e.preventDefault();
+            onScrollToSection('hero');
+          }}
+          className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
+        >
+          <span className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-neutral-950 shrink-0 transition-transform duration-150 group-hover:scale-105">
+            <CarIcon className="w-5 h-5 stroke-[2.2]" />
+          </span>
+          <span className="text-lg font-bold tracking-tight text-white font-display whitespace-nowrap">
+            RS4 <span className="text-amber-400">Cars</span>
+          </span>
+        </a>
+
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-neutral-300 shrink-0">
           <a
-            href="/"
+            href={withLocalePrefix(getSectionPath('inventory'), locale)}
             onClick={(e) => {
               if (isModifiedClick(e)) return;
               e.preventDefault();
-              onScrollToSection('hero');
+              onScrollToSection('inventory');
             }}
-            className="cursor-pointer flex items-center gap-2.5 sm:gap-3 group shrink-0 text-left"
+            className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-neutral-950 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform shrink-0">
-              <CarIcon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base sm:text-xl font-bold tracking-tight text-white font-mono whitespace-nowrap">
-                  Global<span className="text-amber-500">AutoDrive</span>
-                </span>
-                <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300 border border-neutral-700 whitespace-nowrap">
-                  Europe
-                </span>
-              </div>
-              <p className="hidden sm:block text-[11px] text-neutral-400 tracking-wide whitespace-nowrap">
-                Pan-European Transatlantic & Japanese Vehicle Hub
-              </p>
-            </div>
+            {t.nav.inventory}
           </a>
+          <a
+            href={withLocalePrefix(getSectionPath('export-delivery'), locale)}
+            onClick={(e) => {
+              if (isModifiedClick(e)) return;
+              e.preventDefault();
+              onScrollToSection('export-delivery');
+            }}
+            className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
+          >
+            {t.nav.exportDelivery}
+          </a>
+          <a
+            href={withLocalePrefix(getSectionPath('reviews'), locale)}
+            onClick={(e) => {
+              if (isModifiedClick(e)) return;
+              e.preventDefault();
+              onScrollToSection('testimonials');
+            }}
+            className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
+          >
+            {t.nav.reviews}
+          </a>
+          <a
+            href={withLocalePrefix(getSectionPath('location-hub'), locale)}
+            onClick={(e) => {
+              if (isModifiedClick(e)) return;
+              e.preventDefault();
+              onScrollToSection('location-hub');
+            }}
+            className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
+          >
+            {t.nav.hub}
+          </a>
+        </nav>
 
-          {/* Search Bar (Tablet & Laptop) */}
-          <div className="hidden md:flex flex-1 max-w-[260px] lg:max-w-[280px] xl:max-w-md mx-2">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search RAV4, Mustang, Model Y, VIN..."
-                className="w-full pl-9 pr-12 py-2 bg-neutral-900/80 border border-neutral-800 rounded-lg text-xs xl:text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-200 text-xs"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
+        {/* Zone 3: Search + Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Desktop inline search */}
+          <div className="hidden md:flex relative w-44 xl:w-56">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-500 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search make or model..."
+              aria-label="Search inventory"
+              className="w-full pl-8 pr-3 py-1.5 bg-neutral-900 border border-neutral-800 rounded-lg text-xs text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-500 transition-colors"
+            />
           </div>
 
-          {/* Laptop/Desktop Nav Links - Single line enforcement */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-neutral-300 shrink-0">
-            <a
-              href={getSectionPath('inventory')}
-              onClick={(e) => {
-                if (isModifiedClick(e)) return;
-                e.preventDefault();
-                onScrollToSection('inventory');
-              }}
-              className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
-            >
-              Inventory
-            </a>
-            <a
-              href={getSectionPath('continents')}
-              onClick={(e) => {
-                if (isModifiedClick(e)) return;
-                e.preventDefault();
-                onScrollToSection('continents');
-              }}
-              className="hover:text-amber-400 transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
-            >
-              <Globe2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              <span>Japan & Americas</span>
-            </a>
-            <a
-              href={getSectionPath('blog')}
-              onClick={(e) => {
-                if (isModifiedClick(e)) return;
-                e.preventDefault();
-                onScrollToSection('blog');
-              }}
-              className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
-            >
-              Expert Reviews
-            </a>
-            <a
-              href={getSectionPath('location-hub')}
-              onClick={(e) => {
-                if (isModifiedClick(e)) return;
-                e.preventDefault();
-                onScrollToSection('location-hub');
-              }}
-              className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
-            >
-              NL & EU Hub
-            </a>
-          </nav>
+          {/* Mobile Search Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+            className={`md:hidden p-2 rounded-lg border transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center ${
+              mobileSearchOpen || searchQuery
+                ? 'bg-amber-500/15 border-amber-500/50 text-amber-400'
+                : 'bg-neutral-900 border-neutral-800 text-neutral-300'
+            }`}
+            aria-label="Search vehicles"
+          >
+            <Search className="w-4 h-4" />
+          </button>
 
-          {/* Right Action Icons & User Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Mobile Quick Search Toggle */}
+          {/* Compare */}
+          {onOpenComparison && (
             <button
               type="button"
-              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-              className={`md:hidden p-2.5 rounded-lg border transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center ${
-                mobileSearchOpen || searchQuery
-                  ? 'bg-amber-500/15 border-amber-500/50 text-amber-400'
-                  : 'bg-neutral-900 border-neutral-800 text-neutral-300'
+              onClick={onOpenComparison}
+              className={`hidden sm:flex relative p-2 rounded-lg border transition-colors items-center justify-center ${
+                comparisonCount > 0
+                  ? 'bg-amber-500/15 border-amber-500/60 text-amber-400'
+                  : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700'
               }`}
-              aria-label="Toggle vehicle search"
+              title="Compare vehicles"
+              aria-label="Compare vehicles"
             >
-              <Search className="w-4 h-4" />
+              <ArrowLeftRight className="w-4 h-4" />
+              {comparisonCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-500 text-[10px] font-bold text-neutral-950 flex items-center justify-center">
+                  {comparisonCount}
+                </span>
+              )}
             </button>
+          )}
 
-            {/* Mobile Quick Currency Toggle */}
-            <button
-              type="button"
-              onClick={onCurrencyToggle}
-              className="md:hidden px-2.5 min-h-[40px] rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 font-mono text-[11px] font-semibold whitespace-nowrap"
-              title="Toggle Currency"
-            >
-              {selectedCurrency === 'EUR' ? '€ EUR' : '$ USD'}
-            </button>
-
-            {/* Compare Button (Desktop/Tablet - Mobile uses Bottom Nav + Drawer) */}
-            {onOpenComparison && (
+          {/* Account / Saved */}
+          {isAuthenticated && user ? (
+            <div className="relative hidden sm:block">
               <button
                 type="button"
-                onClick={onOpenComparison}
-                className={`hidden sm:flex relative p-2 rounded-lg border transition-all items-center justify-center ${
-                  comparisonCount > 0
-                    ? 'bg-amber-500/15 border-amber-500/60 text-amber-400 hover:bg-amber-500/25'
-                    : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700'
-                }`}
-                title="Compare Vehicle Specifications (Up to 3 Cars)"
-                aria-label="Vehicle Specification Comparison"
+                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 text-xs text-neutral-200 transition-colors whitespace-nowrap"
               >
-                <ArrowLeftRight className={`w-4 h-4 ${comparisonCount > 0 ? 'text-amber-400' : ''}`} />
-                {comparisonCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-500 text-[10px] font-bold text-neutral-950 flex items-center justify-center">
-                    {comparisonCount}
-                  </span>
-                )}
+                <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-[10px] flex items-center justify-center">
+                  {user.name.charAt(0)}
+                </span>
+                <span className="hidden xl:inline max-w-[90px] truncate">{user.name}</span>
               </button>
-            )}
 
-            {/* Wishlist Button (Desktop/Tablet) */}
-            <button
-              type="button"
-              onClick={() => onOpenDashboard('saved')}
-              className="hidden sm:flex relative p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all items-center justify-center"
-              title="Saved Vehicles Wishlist"
-            >
-              <Heart className={`w-4 h-4 ${savedCount > 0 ? 'text-rose-500 fill-rose-500' : ''}`} />
-              {savedCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-[10px] font-bold text-white flex items-center justify-center">
-                  {savedCount}
-                </span>
-              )}
-            </button>
-
-            {/* Inquiries Tracker (Desktop/Tablet) */}
-            <button
-              type="button"
-              onClick={() => onOpenDashboard('inquiries')}
-              className="hidden sm:flex relative p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all items-center justify-center"
-              title="Dealer Inquiries & Test Drives"
-            >
-              <MessageSquare className="w-4 h-4 text-blue-400" />
-              {inquiriesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-blue-600 text-[10px] font-bold text-white flex items-center justify-center">
-                  {inquiriesCount}
-                </span>
-              )}
-            </button>
-
-            {/* User Account / Auth (Desktop/Tablet - Mobile accesses via bottom nav / drawer) */}
-            {isAuthenticated && user ? (
-              <div className="relative hidden sm:block">
-                <button
-                  type="button"
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 text-sm transition-all whitespace-nowrap"
+              {userDropdownOpen && (
+                <div
+                  className="absolute right-0 mt-2 w-56 rounded-xl bg-neutral-900 border border-neutral-800 shadow-2xl p-2 z-50"
+                  onMouseLeave={() => setUserDropdownOpen(false)}
                 >
-                  <div className="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">
-                    {user.name.charAt(0)}
+                  <div className="px-3 py-2 border-b border-neutral-800">
+                    <p className="text-xs font-semibold text-white">{user.name}</p>
+                    <p className="text-[11px] text-neutral-400 truncate">{user.email}</p>
                   </div>
-                  <span className="hidden xl:inline font-medium text-neutral-200 text-xs max-w-[100px] truncate">
-                    {user.name}
-                  </span>
-                </button>
-
-                {/* Dropdown */}
-                {userDropdownOpen && (
-                  <div
-                    className="absolute right-0 mt-2 w-64 rounded-xl bg-neutral-900 border border-neutral-800 shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2"
-                    onMouseLeave={() => setUserDropdownOpen(false)}
-                  >
-                    <div className="px-3 py-2 border-b border-neutral-800">
-                      <p className="text-xs font-semibold text-white">{user.name}</p>
-                      <p className="text-[11px] text-neutral-400 truncate">{user.email}</p>
-                      <p className="text-[10px] text-amber-500 font-mono mt-0.5">{user.city}, {user.country}</p>
-                    </div>
-
-                    <div className="py-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onOpenDashboard('saved');
-                          setUserDropdownOpen(false);
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
-                      >
-                        <span className="flex items-center gap-2">
-                          <Heart className="w-3.5 h-3.5 text-rose-500" />
-                          Saved Wishlist
-                        </span>
-                        <span className="text-[11px] bg-neutral-800 px-1.5 py-0.5 rounded font-mono">
-                          {savedCount}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onOpenDashboard('inquiries');
-                          setUserDropdownOpen(false);
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
-                      >
-                        <span className="flex items-center gap-2">
-                          <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-                          Dealer Inquiries
-                        </span>
-                        <span className="text-[11px] bg-neutral-800 px-1.5 py-0.5 rounded font-mono">
-                          {inquiriesCount}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onOpenDashboard('reservations');
-                          setUserDropdownOpen(false);
-                        }}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
-                      >
-                        <span className="flex items-center gap-2">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                          Reservations & Invoices
-                        </span>
-                        <span className="text-[11px] bg-neutral-800 px-1.5 py-0.5 rounded font-mono">
-                          {user.reservations?.length || 0}
-                        </span>
-                      </button>
-                    </div>
-
-                    <div className="pt-1 border-t border-neutral-800">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          logout();
-                          setUserDropdownOpen(false);
-                        }}
-                        className="w-full px-3 py-1.5 text-xs text-neutral-400 hover:text-rose-400 hover:bg-rose-950/20 rounded-lg text-left"
-                      >
-                        Sign Out
-                      </button>
-                    </div>
+                  <div className="py-1 space-y-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onOpenDashboard('saved');
+                        setUserDropdownOpen(false);
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Heart className="w-3.5 h-3.5 text-rose-400" />
+                        Saved ({savedCount})
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onOpenDashboard('inquiries');
+                        setUserDropdownOpen(false);
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
+                    >
+                      <span className="flex items-center gap-2">
+                        <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
+                        Inquiries ({inquiriesCount})
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onOpenDashboard('reservations');
+                        setUserDropdownOpen(false);
+                      }}
+                      className="w-full px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 rounded-lg text-left"
+                    >
+                      Orders & Invoices ({user.reservations?.length || 0})
+                    </button>
                   </div>
-                )}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenAuth}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-semibold shadow-md shadow-amber-500/10 transition-all whitespace-nowrap shrink-0"
-              >
-                <User className="w-3.5 h-3.5" />
-                <span>Sign In</span>
-              </button>
-            )}
-
-            {/* Mobile & Tablet Menu Toggle */}
+                  <div className="pt-1 border-t border-neutral-800">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        logout();
+                        setUserDropdownOpen(false);
+                      }}
+                      className="w-full px-3 py-1.5 text-xs text-neutral-400 hover:text-rose-400 hover:bg-rose-950/20 rounded-lg text-left"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center"
-              aria-label="Toggle navigation menu"
+              onClick={onOpenAuth}
+              className="hidden sm:flex p-2 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white transition-colors"
+              title="Sign in"
+              aria-label="Sign in"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <User className="w-4 h-4" />
             </button>
+          )}
+
+          {/* Primary Quote CTA (Desktop) */}
+          <button
+            type="button"
+            onClick={onOpenExportQuote}
+            className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+          >
+            Export Quote
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 min-w-[40px] min-h-[40px] flex items-center justify-center"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Collapsible Mobile Search */}
+      {(mobileSearchOpen || searchQuery.length > 0) && (
+        <div className="md:hidden px-4 pb-3 bg-neutral-950 border-t border-neutral-800/80">
+          <div className="relative pt-2.5">
+            <Search className="absolute left-3.5 top-1/2 mt-1 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search Audi, Porsche, RAV4, Mustang..."
+              className="w-full pl-10 pr-14 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-500"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                className="absolute right-3 top-1/2 mt-1 -translate-y-1/2 text-xs text-amber-400 font-semibold px-1.5 py-1"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
+      )}
 
-        {/* Collapsible Mobile Search Bar */}
-        {(mobileSearchOpen || searchQuery.length > 0) && (
-          <div className="mt-2.5 md:hidden animate-in slide-in-from-top-1 duration-150">
-            <div className="relative w-full">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search Toyota, Mustang, Lexus, Model Y..."
-                className="w-full pl-10 pr-14 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-500"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-400 font-medium px-1.5 py-1"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
+      {/* Mobile / Tablet Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden px-4 pt-3 pb-4 border-t border-neutral-800 bg-neutral-950 space-y-3">
+          {/* Direct Phone & Response Note */}
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-neutral-800 text-xs">
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="inline-flex items-center gap-1.5 text-white font-semibold tabular-nums"
+            >
+              <Phone className="w-4 h-4 text-amber-400" />
+              <span>{SITE_CONFIG.phoneDisplay}</span>
+            </a>
+            <span className="text-neutral-400">{t.nav.callNote}</span>
           </div>
-        )}
 
-        {/* Mobile / Tablet Menu Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 pt-3 border-t border-neutral-800 flex flex-col gap-1.5 pb-2">
-            {/* Amsterdam Hub Badge Strip inside Drawer for mobile */}
-            <div className="md:hidden mb-2 p-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <div className="flex items-center gap-1.5 text-neutral-300">
-                <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Amsterdam Hub • EU-Wide Delivery</span>
-              </div>
-              <span className="inline-flex items-center gap-1 text-emerald-400 font-mono">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                RDW / EU CoC
-              </span>
-            </div>
+          {/* Language Switcher on Mobile */}
+          <div className="flex items-center gap-1.5 pb-3 border-b border-neutral-800">
+            {SUPPORTED_LOCALES.map((lang) => {
+              const isActive = locale === lang.code;
+              return (
+                <a
+                  key={lang.code}
+                  href={withLocalePrefix(currentBasePath, lang.code)}
+                  hrefLang={lang.hreflang}
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    onSelectLocale(lang.code);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`flex-1 py-2 text-center rounded-lg text-xs font-semibold border transition-colors ${
+                    isActive
+                      ? 'bg-amber-500/15 border-amber-500 text-amber-400'
+                      : 'bg-neutral-900 border-neutral-800 text-neutral-300'
+                  }`}
+                >
+                  {lang.shortLabel}
+                </a>
+              );
+            })}
+          </div>
 
+          <div className="flex flex-col gap-1">
             <button
               type="button"
               onClick={() => {
@@ -442,27 +428,27 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
             >
-              Browse Inventory
+              {t.nav.inventory}
             </button>
             <button
               type="button"
               onClick={() => {
-                onScrollToSection('continents');
+                onScrollToSection('export-delivery');
                 setMobileMenuOpen(false);
               }}
               className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
             >
-              High-Demand Japanese & US Imports
+              {t.nav.exportDelivery}
             </button>
             <button
               type="button"
               onClick={() => {
-                onScrollToSection('blog');
+                onScrollToSection('testimonials');
                 setMobileMenuOpen(false);
               }}
               className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
             >
-              Expert Reviews & Import Guides
+              {t.nav.reviews}
             </button>
             <button
               type="button"
@@ -472,7 +458,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
             >
-              Netherlands Showroom & EU Delivery
+              {t.nav.hub}
             </button>
             {onOpenComparison && (
               <button
@@ -481,76 +467,39 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onOpenComparison();
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-amber-400 hover:bg-neutral-900 rounded-xl flex items-center justify-between"
+                className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl flex items-center justify-between"
               >
-                <span className="flex items-center gap-2">
-                  <ArrowLeftRight className="w-4 h-4" />
-                  Vehicle Comparison
-                </span>
+                <span>Compare Vehicles</span>
                 {comparisonCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500 text-neutral-950 text-xs font-bold font-mono">
-                    {comparisonCount} / 3
-                  </span>
+                  <span className="text-xs text-amber-400 font-semibold">{comparisonCount}/3</span>
                 )}
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                onOpenDashboard('inquiries');
-                setMobileMenuOpen(false);
-              }}
-              className="sm:hidden px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl flex items-center justify-between"
-            >
-              <span className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-blue-400" />
-                Dealer Inquiries & Test Drives
-              </span>
-              {inquiriesCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold font-mono">
-                  {inquiriesCount}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onOpenSeoInspector();
-                setMobileMenuOpen(false);
-              }}
-              className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-amber-400 hover:bg-neutral-900 rounded-xl flex items-center gap-2"
-            >
-              <Code2 className="w-4 h-4" />
-              SEO Schema.org JSON-LD Inspector
-            </button>
-            {isAuthenticated && user ? (
-              <button
-                type="button"
-                onClick={() => {
-                  onOpenDashboard('saved');
-                  setMobileMenuOpen(false);
-                }}
-                className="sm:hidden px-3 py-2.5 min-h-[44px] text-left text-sm font-semibold text-white bg-neutral-900 border border-neutral-800 rounded-xl flex items-center justify-between"
-              >
-                <span>Account: {user.name}</span>
-                <span className="text-xs text-amber-400 font-mono">Dashboard</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  onOpenAuth();
-                  setMobileMenuOpen(false);
-                }}
-                className="sm:hidden px-3 py-2.5 min-h-[44px] text-center text-sm font-bold text-neutral-950 bg-amber-500 hover:bg-amber-400 rounded-xl flex items-center justify-center gap-2"
-              >
-                <User className="w-4 h-4" />
-                <span>Sign In / Register</span>
-              </button>
-            )}
           </div>
-        )}
-      </div>
+
+          <div className="pt-2 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onOpenExportQuote();
+                setMobileMenuOpen(false);
+              }}
+              className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-sm"
+            >
+              {t.hero.ctaQuote}
+            </button>
+            <a
+              href={getWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{t.hero.ctaWhatsApp}</span>
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

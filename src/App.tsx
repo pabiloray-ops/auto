@@ -2,14 +2,26 @@ import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CARS_DATA } from './data/cars';
 import { BLOG_POSTS } from './data/blogs';
-import { Car, BlogPost, VehicleSegment, RegionOfOrigin, EngineType, ReservationTransaction } from './types';
+import {
+  Car,
+  BlogPost,
+  VehicleSegment,
+  RegionOfOrigin,
+  EngineType,
+  ReservationTransaction,
+} from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { FeaturedInventorySection } from './components/FeaturedInventorySection';
 import { FilterBar } from './components/FilterBar';
 import { CarCard } from './components/CarCard';
+import { EuExportSection } from './components/EuExportSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { CarDetailModal } from './components/CarDetailModal';
 import { InquiryModal } from './components/InquiryModal';
 import { CheckoutModal } from './components/CheckoutModal';
+import { ExportQuoteModal } from './components/ExportQuoteModal';
+import { LegalModal } from './components/LegalModal';
 import { ContinentShowcase } from './components/ContinentShowcase';
 import { BlogSection } from './components/BlogSection';
 import { LocationHubSection } from './components/LocationHubSection';
@@ -32,17 +44,40 @@ import {
   getComparePath,
   getSectionPath,
   updateDocumentMeta,
+  extractLocaleFromPath,
+  hasLocalePrefix,
+  stripLocalePath,
+  withLocalePrefix,
 } from './utils/router';
 import {
+  SITE_CONFIG,
+  buildVehicleJsonLd,
+  type SupportedLocale,
+} from './config/site';
+import { TRANSLATIONS } from './i18n/translations';
+import {
   ChevronRight,
-  MapPin,
   CheckCircle2,
   SlidersHorizontal,
 } from 'lucide-react';
 
+const FEATURED_CAR_IDS = [
+  'audi-rs6-avant-performance-2024',
+  'porsche-macan-gts-2024',
+  'ford-mustang-dark-horse-2024',
+  'honda-civic-type-r-fl5-2024',
+  'toyota-rav4-prime-2024',
+  'tesla-model-y-performance-2024',
+];
+
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return { page: 'home' };
   return parseRoute(window.location.pathname, window.location.search);
+}
+
+function getInitialLocale(): SupportedLocale {
+  if (typeof window === 'undefined') return 'en';
+  return extractLocaleFromPath(window.location.pathname);
 }
 
 function getInitialFilters(route: AppRoute) {
@@ -58,9 +93,11 @@ function getInitialFilters(route: AppRoute) {
     segment: seg && ['SUV', 'Sedan', 'Estate', 'Coupe', 'Crossover'].includes(seg) ? seg : ('ALL' as const),
     region: reg && ['Japan', 'North America', 'Europe', 'South Korea'].includes(reg) ? reg : ('ALL' as const),
     make: make || 'ALL',
-    engine: engine && ['Electric', 'Plug-in Hybrid', 'Hybrid', 'Petrol Turbo', 'Clean Diesel', 'Performance V8'].includes(engine)
-      ? engine
-      : ('ALL' as const),
+    engine:
+      engine &&
+      ['Electric', 'Plug-in Hybrid', 'Hybrid', 'Petrol Turbo', 'Clean Diesel', 'Performance V8'].includes(engine)
+        ? engine
+        : ('ALL' as const),
     query: q || '',
     maxPriceEur: maxPrice && Number.isFinite(Number(maxPrice)) ? Number(maxPrice) : 150000,
   };
@@ -69,8 +106,18 @@ function getInitialFilters(route: AppRoute) {
 function MainAppContent() {
   const { isAuthenticated } = useAuth();
   const [route, setRoute] = useState<AppRoute>(getInitialRoute);
+  const [locale, setLocale] = useState<SupportedLocale>(getInitialLocale);
   const initialFilters = useMemo(() => getInitialFilters(getInitialRoute()), []);
   const hasNavigatedInternallyRef = useRef(false);
+
+  const t = TRANSLATIONS[locale];
+
+  const featuredCars = useMemo(() => {
+    const ordered = FEATURED_CAR_IDS.map((id) => CARS_DATA.find((c) => c.id === id)).filter(
+      (c): c is Car => Boolean(c)
+    );
+    return ordered.length >= 4 ? ordered : CARS_DATA.slice(0, 6);
+  }, []);
 
   // Comparison state (initialized from ?cars= URL param if provided)
   const [comparisonCarIds, setComparisonCarIds] = useState<string[]>(() => {
@@ -90,8 +137,12 @@ function MainAppContent() {
   const [maxPriceEur, setMaxPriceEur] = useState<number>(initialFilters.maxPriceEur);
   const [onlyRecentListings, setOnlyRecentListings] = useState<boolean>(false);
   const [onlyVatDeductible, setOnlyVatDeductible] = useState<boolean>(false);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'power-desc' | 'accel-asc' | 'mileage-asc'>('featured');
-  const [selectedCurrency, setSelectedCurrency] = useState<'EUR' | 'USD'>('EUR');
+  const [sortBy, setSortBy] = useState<
+    'featured' | 'price-asc' | 'price-desc' | 'power-desc' | 'accel-asc' | 'mileage-asc'
+  >('featured');
+
+  // Standalone Export Quote modal state
+  const [exportQuoteOpen, setExportQuoteOpen] = useState(false);
 
   // Flash toast state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -101,24 +152,49 @@ function MainAppContent() {
     setTimeout(() => setToastMessage(null), 3500);
   }, []);
 
-  const pushRoute = useCallback((path: string, options?: { replace?: boolean }) => {
+  const formatAppPath = useCallback(
+    (path: string) => {
+      if (typeof window !== 'undefined' && hasLocalePrefix(window.location.pathname)) {
+        return withLocalePrefix(path, locale);
+      }
+      return path;
+    },
+    [locale]
+  );
+
+  const pushRoute = useCallback(
+    (path: string, options?: { replace?: boolean }) => {
+      hasNavigatedInternallyRef.current = true;
+      navigateTo(formatAppPath(path), options);
+    },
+    [formatAppPath]
+  );
+
+  const handleSelectLocale = useCallback((nextLocale: SupportedLocale) => {
+    setLocale(nextLocale);
     hasNavigatedInternallyRef.current = true;
-    navigateTo(path, options);
+    const basePath = stripLocalePath(window.location.pathname);
+    const search = window.location.search;
+    navigateTo(`${withLocalePrefix(basePath, nextLocale)}${search}`);
   }, []);
 
-  const closeOverlayRoute = useCallback((fallbackPath: string) => {
-    if (hasNavigatedInternallyRef.current && window.history.length > 1) {
-      window.history.back();
-    } else {
-      pushRoute(fallbackPath, { replace: true });
-    }
-  }, [pushRoute]);
+  const closeOverlayRoute = useCallback(
+    (fallbackPath: string) => {
+      if (hasNavigatedInternallyRef.current && window.history.length > 1) {
+        window.history.back();
+      } else {
+        pushRoute(fallbackPath, { replace: true });
+      }
+    },
+    [pushRoute]
+  );
 
   // Listen for browser Back/Forward and programmatic route changes
   useEffect(() => {
     const handlePopState = () => {
       const next = parseRoute(window.location.pathname, window.location.search);
       setRoute(next);
+      setLocale(extractLocaleFromPath(window.location.pathname));
 
       if (next.page === 'compare' && next.carIds.length > 0) {
         setComparisonCarIds(next.carIds.filter((id) => CARS_DATA.some((c) => c.id === id)));
@@ -169,14 +245,17 @@ function MainAppContent() {
 
   const comparisonModalOpen = route.page === 'compare';
   const seoInspectorOpen = route.page === 'seo';
+  const legalModalMode: 'vat-terms' | 'privacy' | null =
+    route.page === 'vat-terms' ? 'vat-terms' : route.page === 'privacy' ? 'privacy' : null;
   const dashboardModalOpen = route.page === 'account' && isAuthenticated;
   const authModalOpen = route.page === 'account' && !isAuthenticated;
   const dashboardInitialTab: DashboardTab = route.page === 'account' ? route.tab : 'saved';
 
-  // Scroll to matching section on section routes (supports direct links & refreshes)
+  // Scroll to matching section on section routes
   useEffect(() => {
     const sectionMap: Partial<Record<AppRoute['page'], string>> = {
       inventory: 'inventory',
+      export: 'export-delivery',
       origins: 'continents',
       reviews: 'blog',
       about: 'location-hub',
@@ -193,44 +272,60 @@ function MainAppContent() {
     }
   }, [route.page]);
 
-  // Dynamic SEO title, description, OpenGraph & canonical URL per route
+  // Dynamic SEO title, description, canonical, hreflang & Vehicle JSON-LD per route
   useEffect(() => {
     if (selectedCarForDetail) {
       updateDocumentMeta({
-        title: `${selectedCarForDetail.name} (${selectedCarForDetail.year}) | GlobalAutoDrive`,
-        description: `${selectedCarForDetail.name} — €${selectedCarForDetail.priceEur.toLocaleString('nl-NL')}, ${selectedCarForDetail.powerHp} PS, ${selectedCarForDetail.engineType}. RDW & EU CoC homologated for delivery across Europe.`,
+        title: `${selectedCarForDetail.year} ${selectedCarForDetail.make} ${selectedCarForDetail.model} | ${SITE_CONFIG.brandName}`,
+        description: `${selectedCarForDetail.year} ${selectedCarForDetail.name} — €${selectedCarForDetail.priceEur.toLocaleString('en-US')}, ${selectedCarForDetail.mileageKm.toLocaleString('en-US')} km. ${selectedCarForDetail.vatDeductible ? 'VAT deductible' : 'Margin scheme'} with EU export & delivery.`,
         path: getCarPath(selectedCarForDetail.id),
         image: selectedCarForDetail.images.exteriorFront,
+        locale,
+        vehicleJsonLd: buildVehicleJsonLd(
+          selectedCarForDetail,
+          `${SITE_CONFIG.siteUrl}${getCarPath(selectedCarForDetail.id)}`
+        ),
       });
       return;
     }
 
     if (selectedCarForOrder) {
       updateDocumentMeta({
-        title: `Order ${selectedCarForOrder.name} | GlobalAutoDrive`,
-        description: `Place an express order or €500 refundable reservation hold for the ${selectedCarForOrder.name} with pan-European delivery.`,
+        title: `Reserve ${selectedCarForOrder.name} | ${SITE_CONFIG.brandName}`,
+        description: `Request reservation or EU export delivery for the ${selectedCarForOrder.year} ${selectedCarForOrder.name} at RS4 Cars.`,
         path: getCarOrderPath(selectedCarForOrder.id),
         image: selectedCarForOrder.images.exteriorFront,
+        locale,
+        vehicleJsonLd: buildVehicleJsonLd(
+          selectedCarForOrder,
+          `${SITE_CONFIG.siteUrl}${getCarPath(selectedCarForOrder.id)}`
+        ),
       });
       return;
     }
 
     if (selectedCarForInquiry) {
       updateDocumentMeta({
-        title: `Inquire: ${selectedCarForInquiry.name} | GlobalAutoDrive`,
-        description: `Schedule a European highway test drive or request RDW & EU CoC documentation for the ${selectedCarForInquiry.name}.`,
+        title: `Inquire: ${selectedCarForInquiry.name} | ${SITE_CONFIG.brandName}`,
+        description: `Request an export quote, inspection report, or video walkaround for the ${selectedCarForInquiry.year} ${selectedCarForInquiry.name}.`,
         path: getCarInquirePath(selectedCarForInquiry.id),
         image: selectedCarForInquiry.images.exteriorFront,
+        locale,
+        vehicleJsonLd: buildVehicleJsonLd(
+          selectedCarForInquiry,
+          `${SITE_CONFIG.siteUrl}${getCarPath(selectedCarForInquiry.id)}`
+        ),
       });
       return;
     }
 
     if (selectedBlogPost) {
       updateDocumentMeta({
-        title: `${selectedBlogPost.title} | GlobalAutoDrive Reviews`,
+        title: `${selectedBlogPost.title} | ${SITE_CONFIG.brandName}`,
         description: selectedBlogPost.excerpt,
         path: getReviewPath(selectedBlogPost.slug),
         image: selectedBlogPost.coverImage,
+        locale,
       });
       return;
     }
@@ -238,57 +333,105 @@ function MainAppContent() {
     switch (route.page) {
       case 'inventory':
         updateDocumentMeta({
-          title: 'Vehicle Inventory | GlobalAutoDrive',
-          description: 'Browse curated Japanese hybrid SUVs, American V8s & EVs, and European icons ready for registration across all of Europe.',
+          title: `Used & Performance Stock in EUR | ${SITE_CONFIG.brandName}`,
+          description:
+            'Browse inspected used and performance cars ready for EU-wide delivery. Transparent EUR pricing with VAT deductible and margin scheme options.',
           path: '/inventory',
+          locale,
+        });
+        break;
+      case 'export':
+        updateDocumentMeta({
+          title: `EU Export & Door-to-Door Delivery | ${SITE_CONFIG.brandName}`,
+          description:
+            'COC registration documents, RDW export plates, 0% EU B2B VAT invoicing, insured enclosed transport, and warranty coverage across Europe.',
+          path: '/export',
+          locale,
         });
         break;
       case 'origins':
         updateDocumentMeta({
-          title: 'Japan, North America & Europe Origins | GlobalAutoDrive',
-          description: 'Explore high-demand vehicle imports sourced from Japan, North America, South Korea, and Europe via Port of Rotterdam.',
+          title: `International Sourcing & Origins | ${SITE_CONFIG.brandName}`,
+          description:
+            'Explore performance and hybrid vehicles sourced from Europe, Japan, North America, and South Korea via our Netherlands hub.',
           path: '/origins',
+          locale,
         });
         break;
       case 'reviews':
         updateDocumentMeta({
-          title: 'Expert Reviews & Import Guides | GlobalAutoDrive',
-          description: 'European road tests, Port of Rotterdam customs guides, and RDW / EU CoC homologation analysis.',
+          title: `Expert Reviews & Import Guides | ${SITE_CONFIG.brandName}`,
+          description:
+            'European road tests, COC registration guides, and cross-border buying advice from RS4 Cars.',
           path: '/reviews',
+          locale,
         });
         break;
       case 'about':
         updateDocumentMeta({
-          title: 'Amsterdam & Rotterdam Hub | About GlobalAutoDrive',
-          description: 'Visit GlobalAutoDrive Europe B.V. at Arena Boulevard 220, Amsterdam. Direct Port of Rotterdam logistics and delivery across Europe.',
+          title: `Amsterdam Hub & EU Export Desk | ${SITE_CONFIG.brandName}`,
+          description: `Visit ${SITE_CONFIG.brandName} at ${SITE_CONFIG.address.formatted}. Pan-European delivery, COC export paperwork, and direct support.`,
           path: '/about',
+          locale,
+        });
+        break;
+      case 'vat-terms':
+        updateDocumentMeta({
+          title: `VAT & Export Terms | ${SITE_CONFIG.brandName}`,
+          description: 'Transparent EUR pricing, VAT deductible and margin scheme terms, COC paperwork, and EU export conditions.',
+          path: '/vat-export-terms',
+          locale,
+        });
+        break;
+      case 'privacy':
+        updateDocumentMeta({
+          title: `Privacy Policy | ${SITE_CONFIG.brandName}`,
+          description: 'GDPR privacy policy for RS4 Cars Europe B.V. in the Netherlands.',
+          path: '/privacy-policy',
+          locale,
         });
         break;
       case 'compare':
         updateDocumentMeta({
-          title: 'Compare Vehicles Side by Side | GlobalAutoDrive',
-          description: 'Compare specifications, horsepower, WLTP efficiency, and EU VAT-deductible pricing for up to three vehicles.',
+          title: `Compare Vehicles Side by Side | ${SITE_CONFIG.brandName}`,
+          description: 'Compare EUR prices, mileage, power, and specifications for up to three vehicles.',
           path: getComparePath(comparisonCarIds),
+          locale,
         });
         break;
       case 'account':
         updateDocumentMeta({
-          title: 'My Account & Orders | GlobalAutoDrive',
-          description: 'Manage your saved wishlist, dealer inquiries, and vehicle reservations with GlobalAutoDrive.',
+          title: `My Account | ${SITE_CONFIG.brandName}`,
+          description: 'Manage your saved vehicles, inquiries, and orders with RS4 Cars.',
           path: `/account/${route.tab}`,
+          locale,
         });
         break;
       case 'seo':
         updateDocumentMeta({
-          title: 'SEO Schema & Architecture | GlobalAutoDrive',
-          description: 'Inspect structured Schema.org AutoDealer JSON-LD, OpenGraph metadata, and European search signals.',
+          title: `SEO Schema & Metadata | ${SITE_CONFIG.brandName}`,
+          description: 'Inspect AutoDealer and Vehicle Schema.org JSON-LD, OpenGraph, and hreflang tags for rs4cars.com.',
           path: '/seo',
+          locale,
         });
         break;
       default:
-        updateDocumentMeta({ path: '/' });
+        updateDocumentMeta({
+          title: SITE_CONFIG.defaultTitle,
+          description: SITE_CONFIG.defaultDescription,
+          path: '/',
+          locale,
+        });
     }
-  }, [route, selectedCarForDetail, selectedCarForOrder, selectedCarForInquiry, selectedBlogPost, comparisonCarIds]);
+  }, [
+    route,
+    locale,
+    selectedCarForDetail,
+    selectedCarForOrder,
+    selectedCarForInquiry,
+    selectedBlogPost,
+    comparisonCarIds,
+  ]);
 
   // Comparison helpers
   const comparisonCars = useMemo(() => {
@@ -341,38 +484,66 @@ function MainAppContent() {
   };
 
   // URL-synced section navigation helper
-  const scrollToSection = useCallback((sectionId: string) => {
-    const path = getSectionPath(sectionId);
-    pushRoute(path);
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [pushRoute]);
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      if (sectionId === 'hero') {
+        pushRoute('/');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (sectionId === 'testimonials') {
+        const el = document.getElementById('testimonials');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const path = getSectionPath(sectionId);
+      pushRoute(path);
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    [pushRoute]
+  );
 
-  const handleSelectCarDetail = useCallback((car: Car) => {
-    pushRoute(getCarPath(car.id));
-  }, [pushRoute]);
+  const handleSelectCarDetail = useCallback(
+    (car: Car) => {
+      pushRoute(getCarPath(car.id));
+    },
+    [pushRoute]
+  );
 
-  const handleSelectCarOrder = useCallback((car: Car) => {
-    pushRoute(getCarOrderPath(car.id));
-  }, [pushRoute]);
+  const handleSelectCarOrder = useCallback(
+    (car: Car) => {
+      pushRoute(getCarOrderPath(car.id));
+    },
+    [pushRoute]
+  );
 
-  const handleSelectCarInquiry = useCallback((car: Car) => {
-    pushRoute(getCarInquirePath(car.id));
-  }, [pushRoute]);
+  const handleSelectCarInquiry = useCallback(
+    (car: Car) => {
+      pushRoute(getCarInquirePath(car.id));
+    },
+    [pushRoute]
+  );
 
-  const handleSelectBlogPost = useCallback((post: BlogPost) => {
-    pushRoute(getReviewPath(post.slug));
-  }, [pushRoute]);
+  const handleSelectBlogPost = useCallback(
+    (post: BlogPost) => {
+      pushRoute(getReviewPath(post.slug));
+    },
+    [pushRoute]
+  );
 
   const handleOpenComparison = useCallback(() => {
     pushRoute(getComparePath(comparisonCarIds));
   }, [pushRoute, comparisonCarIds]);
 
-  const handleOpenDashboard = useCallback((tab: DashboardTab = 'saved') => {
-    pushRoute(`/account/${tab}`);
-  }, [pushRoute]);
+  const handleOpenDashboard = useCallback(
+    (tab: DashboardTab = 'saved') => {
+      pushRoute(`/account/${tab}`);
+    },
+    [pushRoute]
+  );
 
   // Available Makes
   const availableMakes = useMemo(() => {
@@ -393,7 +564,15 @@ function MainAppContent() {
         const matchesVin = car.vin.toLowerCase().includes(q);
         const matchesKeywords = car.seoKeywords.some((k) => k.toLowerCase().includes(q));
         const matchesEngine = car.engineType.toLowerCase().includes(q);
-        if (!matchesName && !matchesMake && !matchesModel && !matchesTrim && !matchesVin && !matchesKeywords && !matchesEngine) {
+        if (
+          !matchesName &&
+          !matchesMake &&
+          !matchesModel &&
+          !matchesTrim &&
+          !matchesVin &&
+          !matchesKeywords &&
+          !matchesEngine
+        ) {
           return false;
         }
       }
@@ -454,115 +633,119 @@ function MainAppContent() {
   };
 
   const handleInquirySuccess = (inquiryId: string) => {
-    showToast(`Inquiry registered successfully! Reference: ${inquiryId}`);
+    showToast(`Inquiry sent! Reference: ${inquiryId}`);
   };
 
   const handleReservationSuccess = (res: ReservationTransaction) => {
-    showToast(`Order registered! Reference: ${res.id} stored in your dashboard.`);
+    showToast(`Order registered! Reference: ${res.id}`);
   };
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans">
-      {/* Toast message banner */}
+      {/* Toast feedback */}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 p-3.5 sm:p-4 rounded-xl bg-neutral-900 border border-amber-500 shadow-2xl flex items-center gap-3 text-white text-xs animate-in slide-in-from-bottom-3 duration-200 max-w-md sm:max-w-sm">
+        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 p-3.5 sm:p-4 rounded-xl bg-neutral-900 border border-amber-500 shadow-2xl flex items-center gap-3 text-white text-xs max-w-md sm:max-w-sm">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <span className="font-medium leading-snug">{toastMessage}</span>
         </div>
       )}
 
-      {/* Main Navbar */}
+      {/* Header with Phone, Language Switcher & Export Quote CTA */}
       <Navbar
+        locale={locale}
+        onSelectLocale={handleSelectLocale}
+        t={t}
         onOpenAuth={() => pushRoute('/account')}
         onOpenDashboard={(tab) => handleOpenDashboard(tab || 'saved')}
-        onOpenSeoInspector={() => pushRoute('/seo')}
+        onOpenExportQuote={() => setExportQuoteOpen(true)}
         onScrollToSection={scrollToSection}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        selectedCurrency={selectedCurrency}
-        onCurrencyToggle={() => setSelectedCurrency((prev) => (prev === 'EUR' ? 'USD' : 'EUR'))}
+        onSearchChange={(q) => {
+          setSearchQuery(q);
+          if (q.length === 1) {
+            document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+          }
+        }}
         comparisonCount={comparisonCarIds.length}
         onOpenComparison={handleOpenComparison}
       />
 
       <main className="flex-1">
-        {/* Hero Section */}
+        {/* Hero with Single H1, 3 Primary CTAs & Trust Badges */}
         <HeroSection
-          selectedSegment={selectedSegment}
-          onSelectSegment={setSelectedSegment}
-          selectedRegion={selectedRegion}
-          onSelectRegion={setSelectedRegion}
-          onExploreClick={() => scrollToSection('inventory')}
-          totalVehiclesCount={CARS_DATA.length}
+          t={t}
+          onBrowseStock={() => scrollToSection('featured-inventory')}
+          onRequestExportQuote={() => setExportQuoteOpen(true)}
         />
 
-        {/* Inventory Section */}
-        <section id="inventory" className="py-12 max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Breadcrumb Bar with SEO Semantics */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-neutral-400 mb-6 font-mono">
+        {/* 6 Featured Vehicles in Plain Crawlable HTML with Vehicle JSON-LD */}
+        <FeaturedInventorySection
+          cars={featuredCars}
+          locale={locale}
+          t={t}
+          onSelectCar={handleSelectCarDetail}
+          onViewAllStock={() => scrollToSection('inventory')}
+        />
+
+        {/* Dedicated EU Export & Door-to-Door Delivery Section */}
+        <EuExportSection
+          t={t}
+          onRequestExportQuote={() => setExportQuoteOpen(true)}
+        />
+
+        {/* Verified International Buyer Testimonials & Google Rating */}
+        <TestimonialsSection t={t} />
+
+        {/* Full Searchable & Filterable Inventory Section */}
+        <section id="inventory" className="py-14 max-w-7xl mx-auto px-4 sm:px-6 border-t border-neutral-800/80">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-neutral-400 mb-6">
             <a
-              href="/"
+              href={withLocalePrefix('/', locale)}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('hero');
               }}
-              className="text-white font-bold hover:text-amber-400 transition-colors"
+              className="text-white font-semibold hover:text-amber-400 transition-colors"
             >
-              GlobalAutoDrive
+              {SITE_CONFIG.brandName}
             </a>
             <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-            <a
-              href="/about"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('location-hub');
-              }}
-              className="flex items-center gap-1 text-neutral-300 hover:text-amber-400 transition-colors"
-            >
-              <MapPin className="w-3 h-3 text-amber-500" />
-              <span>Amsterdam Hub • All of Europe</span>
-            </a>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-            <span className="text-amber-400 font-semibold">
-              {selectedRegion === 'ALL' ? 'All Continents' : `${selectedRegion}`}
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-            <span className="text-neutral-200">
-              {selectedSegment === 'ALL' ? 'All Segments' : `${selectedSegment}s`}
-            </span>
-            {searchQuery && (
+            <span className="text-amber-400 font-medium">Full Inventory</span>
+            {selectedRegion !== 'ALL' && (
               <>
                 <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-                <span className="text-amber-300">Query: "{searchQuery}"</span>
+                <span className="text-neutral-200">{selectedRegion}</span>
+              </>
+            )}
+            {selectedSegment !== 'ALL' && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
+                <span className="text-neutral-200">{selectedSegment}s</span>
               </>
             )}
           </nav>
 
-          {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
             <div>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-white font-mono tracking-tight flex flex-wrap items-center gap-2">
-                <span>Vehicle Marketplace & Available Inventory</span>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-normal whitespace-nowrap">
-                  {filteredCars.length} in stock
-                </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white font-display tracking-tight">
+                Complete European Stock ({filteredCars.length})
               </h2>
-              <p className="text-xs text-neutral-400 mt-1">
-                RDW & EU CoC homologation completed • 0% Intra-EU B2B VAT export available • Pan-European delivery
+              <p className="text-sm text-neutral-400 mt-1">
+                Filter by make, engine type, price in EUR, or VAT deductible status.
               </p>
             </div>
 
-            {(selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL') && (
+            {(selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
               <button
+                type="button"
                 onClick={resetFilters}
-                className="text-xs text-amber-400 hover:text-amber-300 self-start sm:self-end font-medium underline"
+                className="text-xs text-amber-400 hover:text-amber-300 self-start sm:self-end font-semibold underline"
               >
-                Clear Active Filters
+                Clear Filters
               </button>
             )}
           </div>
 
-          {/* Comprehensive Filter Bar */}
           <FilterBar
             selectedMake={selectedMake}
             onSelectMake={setSelectedMake}
@@ -581,17 +764,17 @@ function MainAppContent() {
             resultsCount={filteredCars.length}
           />
 
-          {/* Vehicle Grid */}
           {filteredCars.length === 0 ? (
             <div className="p-12 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl">
-              <SlidersHorizontal className="w-12 h-12 text-neutral-600 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-white">No vehicles match your specific filter criteria</h3>
-              <p className="text-xs text-neutral-400 mt-1 max-w-md mx-auto">
-                Try widening your price range or clearing the manufacturer/engine filters to see incoming Japanese and American shipments.
+              <SlidersHorizontal className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
+              <h3 className="text-base font-bold text-white">No vehicles match your current filters</h3>
+              <p className="text-sm text-neutral-400 mt-1 max-w-md mx-auto">
+                Reset filters to view all inspected vehicles available for export across Europe.
               </p>
               <button
+                type="button"
                 onClick={resetFilters}
-                className="mt-4 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs"
+                className="mt-4 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs"
               >
                 Reset All Filters
               </button>
@@ -605,7 +788,7 @@ function MainAppContent() {
                   onSelectCar={handleSelectCarDetail}
                   onQuickInquire={handleSelectCarInquiry}
                   onQuickReserve={handleSelectCarOrder}
-                  selectedCurrency={selectedCurrency}
+                  selectedCurrency="EUR"
                   isComparing={comparisonCarIds.includes(car.id)}
                   onToggleCompare={handleToggleCarComparison}
                 />
@@ -614,10 +797,10 @@ function MainAppContent() {
           )}
         </section>
 
-        {/* High-Demand Continent Highlights */}
+        {/* Regional Sourcing Highlights */}
         <ContinentShowcase onSelectContinent={handleContinentSelect} />
 
-        {/* Expert Reviews & Blog Section */}
+        {/* Expert Reviews & Import Guides */}
         <BlogSection
           selectedPost={selectedBlogPost}
           onSelectPost={handleSelectBlogPost}
@@ -629,7 +812,7 @@ function MainAppContent() {
           }}
         />
 
-        {/* Dealership Location & Hub Showcase */}
+        {/* Physical Netherlands Hub & Delivery Desk */}
         <LocationHubSection />
       </main>
 
@@ -640,28 +823,22 @@ function MainAppContent() {
         onClearAll={handleClearComparison}
         onOpenModal={handleOpenComparison}
         onScrollToInventory={() => scrollToSection('inventory')}
-        selectedCurrency={selectedCurrency}
+        selectedCurrency="EUR"
       />
 
-      {/* Footer */}
+      {/* Transparent Footer */}
       <Footer
+        locale={locale}
+        t={t}
         onScrollToSection={scrollToSection}
         onOpenSeoInspector={() => pushRoute('/seo')}
+        onOpenLegal={(mode) => {
+          pushRoute(mode === 'vat-terms' ? '/vat-export-terms' : '/privacy-policy');
+        }}
       />
 
-      {/* Mobile Thumb-Zone Bottom Navigation */}
-      <MobileBottomNav
-        onScrollToSection={scrollToSection}
-        onOpenComparison={handleOpenComparison}
-        onOpenAccountOrSaved={() => {
-          if (isAuthenticated) {
-            handleOpenDashboard('saved');
-          } else {
-            pushRoute('/account');
-          }
-        }}
-        comparisonCount={comparisonCarIds.length}
-      />
+      {/* Sticky Mobile Call & WhatsApp Bar */}
+      <MobileBottomNav t={t} />
 
       {/* URL-Synced Modals */}
       <CarDetailModal
@@ -669,7 +846,7 @@ function MainAppContent() {
         onClose={() => closeOverlayRoute('/inventory')}
         onOpenInquiry={(c) => handleSelectCarInquiry(c)}
         onOpenCheckout={(c) => handleSelectCarOrder(c)}
-        selectedCurrency={selectedCurrency}
+        selectedCurrency="EUR"
         isComparing={Boolean(selectedCarForDetail && comparisonCarIds.includes(selectedCarForDetail.id))}
         onToggleCompare={handleToggleCarComparison}
         onOpenComparison={handleOpenComparison}
@@ -690,20 +867,35 @@ function MainAppContent() {
         onSelectCarForDetail={handleSelectCarDetail}
         onOpenInquiry={handleSelectCarInquiry}
         onOpenCheckout={handleSelectCarOrder}
-        selectedCurrency={selectedCurrency}
+        selectedCurrency="EUR"
       />
 
       <InquiryModal
         car={selectedCarForInquiry}
-        onClose={() => closeOverlayRoute(selectedCarForInquiry ? getCarPath(selectedCarForInquiry.id) : '/inventory')}
+        onClose={() =>
+          closeOverlayRoute(selectedCarForInquiry ? getCarPath(selectedCarForInquiry.id) : '/inventory')
+        }
         onSuccess={handleInquirySuccess}
       />
 
       <CheckoutModal
         car={selectedCarForOrder}
-        onClose={() => closeOverlayRoute(selectedCarForOrder ? getCarPath(selectedCarForOrder.id) : '/inventory')}
+        onClose={() =>
+          closeOverlayRoute(selectedCarForOrder ? getCarPath(selectedCarForOrder.id) : '/inventory')
+        }
         onSuccess={handleReservationSuccess}
-        selectedCurrency={selectedCurrency}
+        selectedCurrency="EUR"
+      />
+
+      <ExportQuoteModal
+        isOpen={exportQuoteOpen}
+        onClose={() => setExportQuoteOpen(false)}
+        onSuccess={(msg) => showToast(msg)}
+      />
+
+      <LegalModal
+        mode={legalModalMode}
+        onClose={() => closeOverlayRoute('/')}
       />
 
       <AuthModal
@@ -722,7 +914,7 @@ function MainAppContent() {
       <SeoInspectorModal
         isOpen={seoInspectorOpen}
         onClose={() => closeOverlayRoute('/')}
-        currentFilterText={`${selectedRegion !== 'ALL' ? selectedRegion : 'Global'} ${selectedSegment !== 'ALL' ? selectedSegment : 'Cars'}`}
+        currentFilterText={`${selectedRegion !== 'ALL' ? selectedRegion : 'Europe'} ${selectedSegment !== 'ALL' ? selectedSegment : 'Cars'}`}
       />
     </div>
   );

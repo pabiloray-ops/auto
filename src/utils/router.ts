@@ -1,4 +1,5 @@
 import type React from 'react';
+import { SITE_CONFIG, SUPPORTED_LOCALES, type SupportedLocale } from '../config/site';
 
 export type DashboardTab = 'saved' | 'inquiries' | 'reservations';
 
@@ -6,6 +7,7 @@ export type AppRoute =
   | { page: 'home' }
   | { page: 'inventory'; query: URLSearchParams }
   | { page: 'origins' }
+  | { page: 'export' }
   | { page: 'reviews' }
   | { page: 'review-detail'; slug: string }
   | { page: 'about' }
@@ -14,21 +16,50 @@ export type AppRoute =
   | { page: 'car-inquire'; carId: string }
   | { page: 'compare'; carIds: string[] }
   | { page: 'account'; tab: DashboardTab }
-  | { page: 'seo' };
+  | { page: 'seo' }
+  | { page: 'vat-terms' }
+  | { page: 'privacy' };
 
-export const BASE_SITE_URL = 'https://www.rs4cars.com';
+export const BASE_SITE_URL = SITE_CONFIG.siteUrl;
 
-const DEFAULT_TITLE = 'GlobalAutoDrive | European Car Import Hub';
-const DEFAULT_DESCRIPTION =
-  'Explore high-demand SUVs, sedans, and performance cars from Japan, America, and Europe. RDW & EU CoC homologated in Amsterdam, delivered across Europe.';
+const LOCALE_CODES: SupportedLocale[] = ['en', 'nl', 'de', 'fr'];
 
-function normalizePathname(rawPath: string): string {
-  const cleaned = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '');
-  return cleaned || '/';
+function splitLocalePrefix(rawPath: string): { locale: SupportedLocale | null; path: string } {
+  const cleaned = rawPath.split('?')[0].split('#')[0];
+  const match = cleaned.match(/^\/(en|nl|de|fr)(?:\/(.*))?$/i);
+  if (match) {
+    const locale = match[1].toLowerCase() as SupportedLocale;
+    const rest = match[2] ? `/${match[2]}` : '/';
+    return { locale, path: rest.replace(/\/+$/, '') || '/' };
+  }
+  return { locale: null, path: cleaned.replace(/\/+$/, '') || '/' };
+}
+
+export function extractLocaleFromPath(rawPath: string): SupportedLocale {
+  return splitLocalePrefix(rawPath).locale || 'en';
+}
+
+export function hasLocalePrefix(rawPath: string): boolean {
+  return splitLocalePrefix(rawPath).locale !== null;
+}
+
+export function withLocalePrefix(path: string, locale: SupportedLocale): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  if (normalizedPath === '/') {
+    return `/${locale}/`;
+  }
+  const { path: stripped } = splitLocalePrefix(normalizedPath);
+  const queryIdx = path.indexOf('?');
+  const search = queryIdx >= 0 ? path.slice(queryIdx) : '';
+  return `/${locale}${stripped === '/' ? '/' : stripped}${search}`;
+}
+
+export function stripLocalePath(rawPath: string): string {
+  return splitLocalePrefix(rawPath).path;
 }
 
 export function parseRoute(pathname: string, search = ''): AppRoute {
-  const normalized = normalizePathname(pathname);
+  const { path: normalized } = splitLocalePrefix(pathname);
   const params = new URLSearchParams(search);
 
   if (normalized === '/') {
@@ -43,6 +74,10 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
     return { page: 'origins' };
   }
 
+  if (normalized === '/export' || normalized === '/export-delivery' || normalized === '/delivery') {
+    return { page: 'export' };
+  }
+
   if (normalized === '/reviews' || normalized === '/blog') {
     return { page: 'reviews' };
   }
@@ -54,6 +89,14 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
 
   if (normalized === '/about' || normalized === '/hub' || normalized === '/location-hub') {
     return { page: 'about' };
+  }
+
+  if (normalized === '/vat-export-terms' || normalized === '/export-terms') {
+    return { page: 'vat-terms' };
+  }
+
+  if (normalized === '/privacy-policy' || normalized === '/privacy') {
+    return { page: 'privacy' };
   }
 
   const carOrderMatch = normalized.match(/^\/(?:cars|products)\/([^/]+)\/(?:order|reserve|checkout)$/);
@@ -123,13 +166,17 @@ export function getComparePath(carIds: string[]): string {
 
 export function getSectionPath(sectionId: string): string {
   switch (sectionId) {
+    case 'featured-inventory':
     case 'inventory':
       return '/inventory';
+    case 'export-delivery':
+      return '/export';
     case 'continents':
     case 'origins':
       return '/origins';
     case 'blog':
     case 'reviews':
+    case 'testimonials':
       return '/reviews';
     case 'location-hub':
     case 'about':
@@ -165,14 +212,23 @@ export function updateDocumentMeta(meta: {
   description?: string;
   path?: string;
   image?: string;
+  locale?: SupportedLocale;
+  vehicleJsonLd?: Record<string, unknown> | null;
 }): void {
   if (typeof document === 'undefined') return;
 
-  const title = meta.title || DEFAULT_TITLE;
-  const description = meta.description || DEFAULT_DESCRIPTION;
-  const canonicalUrl = `${BASE_SITE_URL}${meta.path || window.location.pathname}`;
+  const title = meta.title || SITE_CONFIG.defaultTitle;
+  const description = meta.description || SITE_CONFIG.defaultDescription;
+  const rawPath = meta.path || window.location.pathname;
+  const { path: cleanPath } = splitLocalePrefix(rawPath);
+  const activeLocale = meta.locale || extractLocaleFromPath(window.location.pathname);
+  const canonicalPath = hasLocalePrefix(window.location.pathname)
+    ? withLocalePrefix(cleanPath, activeLocale)
+    : cleanPath;
+  const canonicalUrl = `${BASE_SITE_URL}${canonicalPath}`;
 
   document.title = title;
+  document.documentElement.lang = activeLocale;
 
   const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
     let el = document.querySelector(selector) as HTMLMetaElement | null;
@@ -184,10 +240,15 @@ export function updateDocumentMeta(meta: {
     el.setAttribute('content', content);
   };
 
+  const localeObj = SUPPORTED_LOCALES.find((l) => l.code === activeLocale);
+
   setMeta('meta[name="description"]', 'name', 'description', description);
   setMeta('meta[property="og:title"]', 'property', 'og:title', title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  if (localeObj) {
+    setMeta('meta[property="og:locale"]', 'property', 'og:locale', localeObj.ogLocale);
+  }
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
@@ -203,4 +264,40 @@ export function updateDocumentMeta(meta: {
     document.head.appendChild(canonical);
   }
   canonical.setAttribute('href', canonicalUrl);
+
+  // Sync hreflang alternates for subfolder multi-language structure
+  for (const code of LOCALE_CODES) {
+    let link = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`) as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', code);
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', `${BASE_SITE_URL}${withLocalePrefix(cleanPath, code)}`);
+  }
+
+  let xDefault = document.querySelector('link[rel="alternate"][hreflang="x-default"]') as HTMLLinkElement | null;
+  if (!xDefault) {
+    xDefault = document.createElement('link');
+    xDefault.setAttribute('rel', 'alternate');
+    xDefault.setAttribute('hreflang', 'x-default');
+    document.head.appendChild(xDefault);
+  }
+  xDefault.setAttribute('href', `${BASE_SITE_URL}${cleanPath}`);
+
+  // Dynamic Vehicle Schema.org JSON-LD for active car detail pages
+  const existingVehicleScript = document.getElementById('ld-json-active-vehicle');
+  if (meta.vehicleJsonLd) {
+    const scriptEl =
+      (existingVehicleScript as HTMLScriptElement | null) || document.createElement('script');
+    scriptEl.id = 'ld-json-active-vehicle';
+    scriptEl.type = 'application/ld+json';
+    scriptEl.textContent = JSON.stringify(meta.vehicleJsonLd);
+    if (!existingVehicleScript) {
+      document.head.appendChild(scriptEl);
+    }
+  } else if (existingVehicleScript) {
+    existingVehicleScript.remove();
+  }
 }

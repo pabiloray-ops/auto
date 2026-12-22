@@ -27,7 +27,7 @@ export const LocationHubSection: React.FC = () => {
             </h2>
 
             <p className="text-sm text-neutral-300 leading-relaxed">
-              Anchored by the Port of Rotterdam—Europe’s largest maritime gateway—and our Amsterdam Central Showroom just minutes from Schiphol Airport, GlobalAutoDrive serves buyers across all of Europe. We handle customs clearance, EU homologation, and insured enclosed carrier delivery to every corner of the continent.
+              Anchored by the Port of Rotterdam—Europe’s largest maritime gateway—and our Amsterdam Central Showroom just minutes from Schiphol Airport, RS4 Cars serves buyers across all of Europe. We handle customs clearance, EU homologation, and insured enclosed carrier delivery to every corner of the continent.
             </p>
 
             {/* Hub Features Grid */}
@@ -84,7 +84,7 @@ export const LocationHubSection: React.FC = () => {
                   <span className="text-[10px] uppercase font-mono tracking-wider text-amber-500 font-bold">
                     Official European Flagship
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-white">GlobalAutoDrive Europe B.V.</h3>
+                  <h3 className="text-base sm:text-lg font-bold text-white">RS4 Cars Europe B.V.</h3>
                 </div>
                 <span className="text-xs px-2.5 py-1 rounded bg-emerald-950 border border-emerald-800 text-emerald-400 font-mono whitespace-nowrap">
                   Open Today
@@ -115,7 +115,7 @@ export const LocationHubSection: React.FC = () => {
                   <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                   <div>
                     <strong className="text-white">Pan-European Desk: </strong>
-                    <span className="font-mono text-neutral-300">+31 (0) 20 894 3100</span>
+                    <a href="tel:+31208943100" className="font-mono text-neutral-300 hover:text-amber-400 transition-colors">+31 20 894 3100</a>
                   </div>
                 </div>
 
@@ -123,7 +123,7 @@ export const LocationHubSection: React.FC = () => {
                   <Mail className="w-4 h-4 text-purple-400 shrink-0" />
                   <div>
                     <strong className="text-white">European Sales: </strong>
-                    <span className="font-mono text-neutral-300">amsterdam@globalautodrive.eu</span>
+                    <a href="mailto:sales@rs4cars.com" className="font-mono text-neutral-300 hover:text-amber-400 transition-colors">sales@rs4cars.com</a>
                   </div>
                 </div>
               </div>

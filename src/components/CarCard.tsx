@@ -13,6 +13,7 @@ import {
 import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { getCarPath, getCarInquirePath, getCarOrderPath, isModifiedClick } from '../utils/router';
+import { buildVehicleJsonLd, getDescriptiveCarAlt, SITE_CONFIG } from '../config/site';
 
 interface CarCardProps {
   car: Car;
@@ -48,8 +49,14 @@ export const CarCard: React.FC<CarCardProps> = ({
     ? `€${car.priceEur.toLocaleString('de-DE')}`
     : `$${car.priceUsdEquivalent.toLocaleString('en-US')}`;
 
+  const vehicleSchema = buildVehicleJsonLd(car, `${SITE_CONFIG.siteUrl}${getCarPath(car.id)}`);
+
   return (
-    <div className="group bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col">
+    <article className="group bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(vehicleSchema) }}
+      />
       {/* Image Showcase with quick view switcher */}
       <div
         onClick={() => onSelectCar(car)}
@@ -57,7 +64,14 @@ export const CarCard: React.FC<CarCardProps> = ({
       >
         <img
           src={car.images[activeImageKey] || car.images.exteriorFront}
-          alt={`${car.name} - European Import`}
+          alt={getDescriptiveCarAlt(
+            car,
+            activeImageKey === 'sideProfile'
+              ? 'side profile'
+              : activeImageKey === 'interior'
+                ? 'interior cockpit'
+                : 'exterior front view'
+          )}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           referrerPolicy="no-referrer"
@@ -260,11 +274,9 @@ export const CarCard: React.FC<CarCardProps> = ({
               <span className="text-lg sm:text-xl font-extrabold text-white font-mono tabular-nums">
                 {displayPrice}
               </span>
-              {car.vatDeductible && (
-                <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/60 whitespace-nowrap">
-                  VAT / BTW Deductible
-                </span>
-              )}
+              <span className="text-[11px] font-medium text-neutral-300 whitespace-nowrap">
+                {car.vatDeductible ? 'VAT Deductible' : 'Margin Scheme'}
+              </span>
             </div>
             <p className="text-[11px] text-neutral-400 font-mono whitespace-nowrap">
               from €{car.monthlyFinancingEur}/mo
@@ -326,6 +338,6 @@ export const CarCard: React.FC<CarCardProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
