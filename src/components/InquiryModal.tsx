@@ -14,6 +14,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { Car } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 import { useAuth } from '../context/AuthContext';
 
 interface InquiryModalProps {
@@ -210,7 +211,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             <div className="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-neutral-950 border border-neutral-800">
               <img
                 src={car.images.exteriorFront}
-                alt={car.name}
+                alt={getDescriptiveCarAlt(car, 'front view')}
                 className="w-16 h-12 rounded-lg object-cover shrink-0"
                 referrerPolicy="no-referrer"
               />

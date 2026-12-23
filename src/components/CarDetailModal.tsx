@@ -23,6 +23,7 @@ import {
 import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { getCarPath } from '../utils/router';
+import { getDescriptiveCarAlt } from '../config/site';
 
 interface CarDetailModalProps {
   car: Car | null;
@@ -156,7 +157,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
                 <img
                   src={imageList[activeImageIndex].url}
-                  alt={`${car.name} - ${imageList[activeImageIndex].label}`}
+                  alt={getDescriptiveCarAlt(car, imageList[activeImageIndex].label)}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -195,7 +196,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                   >
                     <img
                       src={img.url}
-                      alt={img.label}
+                      alt={getDescriptiveCarAlt(car, img.label)}
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />

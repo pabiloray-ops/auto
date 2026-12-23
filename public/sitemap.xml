@@ -4,6 +4,7 @@
   <!-- Core Pages -->
   <url>
     <loc>https://www.rs4cars.com/</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rs4cars.com/en/" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.rs4cars.com/nl/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.rs4cars.com/de/" />
@@ -13,7 +14,19 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.rs4cars.com/inventory/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rs4cars.com/en/inventory/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.rs4cars.com/nl/inventory/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.rs4cars.com/de/inventory/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.rs4cars.com/fr/inventory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rs4cars.com/inventory/" />
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://www.rs4cars.com/eu-export-delivery/</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rs4cars.com/en/eu-export-delivery/" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.rs4cars.com/nl/eu-export-delivery/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.rs4cars.com/de/eu-export-delivery/" />
@@ -23,37 +36,32 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.rs4cars.com/inventory</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.rs4cars.com/origins</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/reviews</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.rs4cars.com/compare</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.rs4cars.com/vat-export-terms</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/privacy-policy</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -61,41 +69,73 @@
   <!-- Multi-Language Subfolders -->
   <url>
     <loc>https://www.rs4cars.com/en/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/nl/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/de/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/fr/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.rs4cars.com/en/inventory/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/nl/inventory/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/de/inventory/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.rs4cars.com/fr/inventory/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.rs4cars.com/en/eu-export-delivery/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/nl/eu-export-delivery/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/de/eu-export-delivery/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/fr/eu-export-delivery/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -103,71 +143,85 @@
   <!-- Individual Vehicle Listings -->
   <url>
     <loc>https://www.rs4cars.com/cars/toyota-rav4-prime-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/lexus-rx-500h-f-sport-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/mazda-cx-60-phev-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/honda-civic-type-r-fl5-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/nissan-x-trail-epower-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/tesla-model-y-performance-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/ford-mustang-dark-horse-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/cadillac-lyriq-luxury-awd-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/jeep-grand-cherokee-4xe-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/tesla-model-3-long-range-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/porsche-macan-gts-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/bmw-x5-xdrive50e-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/audi-rs6-avant-performance-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/cars/hyundai-ioniq-5-n-2024</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -175,21 +229,25 @@
   <!-- Editorial Reviews & Import Guides -->
   <url>
     <loc>https://www.rs4cars.com/reviews/japanese-hybrids-european-highway-verdict</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/reviews/importing-us-spec-cars-via-rotterdam-rdw-guide</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/reviews/transatlantic-ev-shootout-tesla-model-y-vs-cadillac-lyriq</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.rs4cars.com/reviews/mazda-cx-60-vs-audi-q5-hiroshima-challenge</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

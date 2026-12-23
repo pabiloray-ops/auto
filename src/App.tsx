@@ -260,7 +260,6 @@ function MainAppContent() {
   // Scroll to matching section on section routes
   useEffect(() => {
     const sectionMap: Partial<Record<AppRoute['page'], string>> = {
-      inventory: 'inventory',
       origins: 'continents',
       reviews: 'blog',
       about: 'location-hub',
@@ -272,7 +271,7 @@ function MainAppContent() {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
-    } else if (route.page === 'home' || route.page === 'export') {
+    } else if (route.page === 'home' || route.page === 'export' || route.page === 'inventory') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [route.page]);
@@ -338,10 +337,10 @@ function MainAppContent() {
     switch (route.page) {
       case 'inventory':
         updateDocumentMeta({
-          title: `Used & Performance Stock in EUR | ${SITE_CONFIG.brandName}`,
+          title: `Used Sports Cars for Sale Europe | ${SITE_CONFIG.brandName}`,
           description:
-            'Browse inspected used and performance cars ready for EU-wide delivery. Transparent EUR pricing with VAT deductible and margin scheme options.',
-          path: '/inventory',
+            'Explore used sports cars for sale across Europe, including inspected Audi RS4, RS6, Porsche, and performance vehicles with transparent EUR pricing and EU export.',
+          path: '/inventory/',
           locale,
         });
         break;
@@ -679,16 +678,115 @@ function MainAppContent() {
         {route.page === 'export' ? (
           <EuExportLandingPage
             locale={locale}
-            onBrowseInventory={() => scrollToSection('inventory')}
+            onBrowseInventory={() => pushRoute('/inventory/')}
             onBackHome={() => scrollToSection('hero')}
             onSuccess={(msg) => showToast(msg)}
           />
+        ) : route.page === 'inventory' ? (
+          <section id="inventory" className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-neutral-400 mb-6">
+              <a
+                href={withLocalePrefix('/', locale)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('hero');
+                }}
+                className="text-neutral-300 font-medium hover:text-amber-400 transition-colors"
+              >
+                Used and performance cars Europe
+              </a>
+              <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
+              <span className="text-amber-400 font-semibold">Used Sports Cars for Sale Europe</span>
+            </nav>
+
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+              <div className="max-w-3xl">
+                <h1 className="text-3xl sm:text-4xl font-bold text-white font-display tracking-tight">
+                  Used Sports Cars for Sale Across Europe
+                </h1>
+                <p className="text-sm sm:text-base text-neutral-300 mt-3 leading-relaxed">
+                  Browse inspected used sports cars for sale across Europe—including Audi RS6, Porsche Macan GTS, Ford Mustang, Honda Civic Type R, and custom EU sourcing for inspected Audi RS4 models. Every listing shows transparent EUR pricing, mileage, and VAT deductible or margin status, backed by our{' '}
+                  <a
+                    href={withLocalePrefix('/eu-export-delivery/', locale)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      pushRoute('/eu-export-delivery/');
+                    }}
+                    className="text-amber-400 hover:text-amber-300 underline underline-offset-4 font-medium"
+                  >
+                    EU car export and delivery
+                  </a>{' '}
+                  service ({filteredCars.length} vehicles available).
+                </p>
+              </div>
+
+              {(selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-xs text-amber-400 hover:text-amber-300 self-start lg:self-end font-semibold underline whitespace-nowrap"
+                >
+                  Clear Filters
+                </button>
+              )}
+            </div>
+
+            <FilterBar
+              selectedMake={selectedMake}
+              onSelectMake={setSelectedMake}
+              availableMakes={availableMakes}
+              selectedEngineType={selectedEngineType}
+              onSelectEngineType={setSelectedEngineType}
+              maxPriceEur={maxPriceEur}
+              onMaxPriceChange={setMaxPriceEur}
+              onlyRecentListings={onlyRecentListings}
+              onToggleRecentListings={() => setOnlyRecentListings(!onlyRecentListings)}
+              onlyVatDeductible={onlyVatDeductible}
+              onToggleVatDeductible={() => setOnlyVatDeductible(!onlyVatDeductible)}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              onResetFilters={resetFilters}
+              resultsCount={filteredCars.length}
+            />
+
+            {filteredCars.length === 0 ? (
+              <div className="p-12 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl">
+                <SlidersHorizontal className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
+                <h2 className="text-base font-bold text-white">No vehicles match your current filters</h2>
+                <p className="text-sm text-neutral-400 mt-1 max-w-md mx-auto">
+                  Reset filters to view all inspected used sports cars available for export across Europe.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-4 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs"
+                >
+                  Reset All Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCars.map((car) => (
+                  <CarCard
+                    key={car.id}
+                    car={car}
+                    onSelectCar={handleSelectCarDetail}
+                    onQuickInquire={handleSelectCarInquiry}
+                    onQuickReserve={handleSelectCarOrder}
+                    selectedCurrency="EUR"
+                    isComparing={comparisonCarIds.includes(car.id)}
+                    onToggleCompare={handleToggleCarComparison}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         ) : (
           <>
             {/* Hero with Single H1, 3 Primary CTAs & Trust Badges */}
             <HeroSection
               t={t}
-              onBrowseStock={() => scrollToSection('featured-inventory')}
+              onBrowseStock={() => pushRoute('/inventory/')}
               onRequestExportQuote={() => setExportQuoteOpen(true)}
             />
 
@@ -698,7 +796,7 @@ function MainAppContent() {
               locale={locale}
               t={t}
               onSelectCar={handleSelectCarDetail}
-              onViewAllStock={() => scrollToSection('inventory')}
+              onViewAllStock={() => pushRoute('/inventory/')}
             />
 
             {/* Dedicated EU Export & Door-to-Door Delivery Section */}
@@ -726,7 +824,16 @@ function MainAppContent() {
               {SITE_CONFIG.brandName}
             </a>
             <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-            <span className="text-amber-400 font-medium">Full Inventory</span>
+            <a
+              href={withLocalePrefix('/inventory/', locale)}
+              onClick={(e) => {
+                e.preventDefault();
+                pushRoute('/inventory/');
+              }}
+              className="text-amber-400 font-medium hover:underline"
+            >
+              Used sports cars for sale
+            </a>
             {selectedRegion !== 'ALL' && (
               <>
                 <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
@@ -747,7 +854,18 @@ function MainAppContent() {
                 Complete European Stock ({filteredCars.length})
               </h2>
               <p className="text-sm text-neutral-400 mt-1">
-                Filter by make, engine type, price in EUR, or VAT deductible status.
+                Filter by make, engine type, EUR price, or VAT deductible status—with{' '}
+                <a
+                  href={withLocalePrefix('/eu-export-delivery/', locale)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    pushRoute('/eu-export-delivery/');
+                  }}
+                  className="text-amber-400 hover:underline"
+                >
+                  EU car export and delivery
+                </a>{' '}
+                available on every car.
               </p>
             </div>
 

@@ -63,9 +63,9 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
     },
     hero: {
       eyebrow: 'Amsterdam & Port of Rotterdam Hub · Serving All of Europe',
-      h1: 'Quality Used & Performance Cars Across Europe',
+      h1: 'Used and Performance Cars Across Europe',
       subtitle:
-        'Inspected performance vehicles, SUVs, and hybrids with transparent EUR pricing, full COC & export documentation, and insured door-to-door EU delivery.',
+        'Buy performance cars in Europe with confidence. Explore inspected used and performance vehicles from our Netherlands hub—with transparent EUR pricing, full COC export documentation, and insured EU-wide delivery.',
       ctaBrowse: 'Browse Stock',
       ctaQuote: 'Request Export Quote',
       ctaWhatsApp: 'WhatsApp Us',
@@ -122,9 +122,9 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
     },
     hero: {
       eyebrow: 'Amsterdam & Haven van Rotterdam · Levering in heel Europa',
-      h1: 'Quality Used & Performance Cars Across Europe',
+      h1: 'Used and Performance Cars Across Europe',
       subtitle:
-        'Gecontroleerde occasions en sportwagens met transparante EUR-prijzen, volledige COC- en exportdocumentatie en verzekerde levering door heel Europa.',
+        'Buy performance cars in Europe met zekerheid: gecontroleerde occasions en sportwagens met transparante EUR-prijzen, volledige COC- en exportdocumentatie en verzekerde EU-levering.',
       ctaBrowse: 'Bekijk Voorraad',
       ctaQuote: 'Vraag Exportofferte aan',
       ctaWhatsApp: 'WhatsApp Ons',
@@ -181,9 +181,9 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
     },
     hero: {
       eyebrow: 'Amsterdam & Hafen Rotterdam · Europaweite Lieferung',
-      h1: 'Quality Used & Performance Cars Across Europe',
+      h1: 'Used and Performance Cars Across Europe',
       subtitle:
-        'Geprüfte Gebraucht- und Performance-Fahrzeuge mit transparenten EUR-Preisen, COC- & Exportpapieren sowie versicherter Haustürlieferung in der gesamten EU.',
+        'Geprüfte Gebraucht- und Performance-Fahrzeuge europaweit kaufen – mit transparenten EUR-Preisen, COC- & Exportpapieren sowie versicherter Haustürlieferung.',
       ctaBrowse: 'Bestand ansehen',
       ctaQuote: 'Export-Angebot anfragen',
       ctaWhatsApp: 'WhatsApp',
@@ -240,9 +240,9 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
     },
     hero: {
       eyebrow: 'Amsterdam & Port de Rotterdam · Livraison toute Europe',
-      h1: 'Quality Used & Performance Cars Across Europe',
+      h1: 'Used and Performance Cars Across Europe',
       subtitle:
-        'Véhicules d’occasion et sportifs inspectés avec prix EUR transparents, documents COC / export complets et livraison assurée dans toute l’UE.',
+        'Achetez des voitures d’occasion et sportives en Europe avec prix EUR transparents, documents COC / export complets et livraison assurée dans toute l’UE.',
       ctaBrowse: 'Voir le Stock',
       ctaQuote: 'Demander un Devis Export',
       ctaWhatsApp: 'WhatsApp',

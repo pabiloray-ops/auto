@@ -173,7 +173,7 @@ export const EuExportSection: React.FC<EuExportSectionProps> = ({
               }}
               className="inline-flex items-center justify-center sm:justify-end gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap"
             >
-              <span>View full EU export &amp; delivery guide</span>
+              <span>EU car export and delivery</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>

@@ -14,6 +14,7 @@ import {
   Share2
 } from 'lucide-react';
 import { BlogPost, Car } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 import { BLOG_POSTS } from '../data/blogs';
 import { CARS_DATA } from '../data/cars';
 import { getCarPath, getReviewPath, isModifiedClick } from '../utils/router';
@@ -313,7 +314,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                         >
                           <img
                             src={car.images.exteriorFront}
-                            alt={car.name}
+                            alt={getDescriptiveCarAlt(car, 'front view')}
                             className="w-16 h-12 rounded-lg object-cover"
                             referrerPolicy="no-referrer"
                           />

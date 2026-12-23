@@ -16,6 +16,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Car, DealerInquiry, ReservationTransaction } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 import { useAuth } from '../context/AuthContext';
 import { CARS_DATA } from '../data/cars';
 
@@ -150,7 +151,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                     >
                       <img
                         src={car.images.exteriorFront}
-                        alt={car.name}
+                        alt={getDescriptiveCarAlt(car, 'front view')}
                         className="w-28 h-20 rounded-lg object-cover"
                         referrerPolicy="no-referrer"
                       />

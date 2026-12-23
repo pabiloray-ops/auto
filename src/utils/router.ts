@@ -74,7 +74,12 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
     return { page: 'home' };
   }
 
-  if (normalized === '/inventory' || normalized === '/cars' || normalized === '/products') {
+  if (
+    normalized === '/inventory' ||
+    normalized === '/stock' ||
+    normalized === '/cars' ||
+    normalized === '/products'
+  ) {
     return { page: 'inventory', query: params };
   }
 
@@ -181,7 +186,8 @@ export function getSectionPath(sectionId: string): string {
   switch (sectionId) {
     case 'featured-inventory':
     case 'inventory':
-      return '/inventory';
+    case 'stock':
+      return '/inventory/';
     case 'export-delivery':
     case 'eu-export-delivery':
       return '/eu-export-delivery/';

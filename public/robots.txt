@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.webp$
+Allow: /*.svg$
 Disallow: /api/
 
 Sitemap: https://www.rs4cars.com/sitemap.xml

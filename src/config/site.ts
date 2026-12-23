@@ -19,9 +19,9 @@ export const SITE_CONFIG = {
   brandName: 'RS4 Cars',
   legalName: 'RS4 Cars Europe B.V.',
   siteUrl: 'https://www.rs4cars.com',
-  defaultTitle: 'RS4 Cars | Used & Performance Cars Across Europe',
+  defaultTitle: 'Used and Performance Cars Europe | RS4 Cars',
   defaultDescription:
-    'Buy inspected used and performance cars across Europe at RS4 Cars. Transparent EUR pricing, export support, and EU-wide delivery. Request a quote today.',
+    'Buy performance cars in Europe at RS4 Cars. Inspected used and performance vehicles with transparent EUR pricing, export support, and EU-wide delivery.',
   phoneDisplay: '+31 20 894 3100',
   phoneHref: 'tel:+31208943100',
   whatsappNumber: '31208943100',
@@ -60,21 +60,28 @@ export function getWhatsAppLink(message?: string): string {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${text}`;
 }
 
-export function getDescriptiveCarAlt(car: Car, angle: string = 'exterior front view'): string {
-  const colorHints: Record<string, string> = {
-    'audi-rs6-avant-performance-2024': 'blue exterior',
-    'porsche-macan-gts-2024': 'red exterior',
-    'ford-mustang-dark-horse-2024': 'blue exterior',
-    'honda-civic-type-r-fl5-2024': 'white exterior',
-    'tesla-model-y-performance-2024': 'white exterior',
-    'tesla-model-3-long-range-2024': 'red exterior',
-    'bmw-x5-xdrive50e-2024': 'black exterior',
-    'cadillac-lyriq-luxury-awd-2024': 'black exterior',
-    'hyundai-ioniq-5-n-2024': 'blue exterior',
-    'mazda-cx-60-phev-2024': 'red exterior',
+export function getDescriptiveCarAlt(car: Car, angle: string = 'front view'): string {
+  const colorMap: Record<string, string> = {
+    'audi-rs6-avant-performance-2024': 'blue',
+    'porsche-macan-gts-2024': 'red',
+    'ford-mustang-dark-horse-2024': 'blue',
+    'honda-civic-type-r-fl5-2024': 'white',
+    'tesla-model-y-performance-2024': 'white',
+    'tesla-model-3-long-range-2024': 'red',
+    'bmw-x5-xdrive50e-2024': 'black',
+    'cadillac-lyriq-luxury-awd-2024': 'black',
+    'hyundai-ioniq-5-n-2024': 'blue',
+    'mazda-cx-60-phev-2024': 'red',
+    'toyota-rav4-prime-2024': 'metallic',
+    'lexus-rx-500h-f-sport-2024': 'silver',
+    'nissan-x-trail-epower-2024': 'metallic',
+    'jeep-grand-cherokee-4xe-2024': 'dark grey',
   };
-  const colorHint = colorHints[car.id] || angle;
-  return `${car.year} ${car.make} ${car.model} ${colorHint}`;
+  const color = colorMap[car.id];
+  const angleLabel = angle.toLowerCase();
+  return color
+    ? `${car.year} ${car.make} ${car.model} ${color} ${angleLabel}`
+    : `${car.year} ${car.make} ${car.model} ${angleLabel}`;
 }
 
 export function buildAutoDealerJsonLd() {

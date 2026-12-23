@@ -13,6 +13,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { Car, ReservationTransaction } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 import { useAuth } from '../context/AuthContext';
 
 interface CheckoutModalProps {
@@ -318,7 +319,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={car.images.exteriorFront}
-                  alt={car.name}
+                  alt={getDescriptiveCarAlt(car, 'front view')}
                   className="w-16 h-12 rounded-lg object-cover shrink-0"
                   referrerPolicy="no-referrer"
                 />

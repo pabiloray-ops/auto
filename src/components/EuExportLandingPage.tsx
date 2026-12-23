@@ -17,9 +17,9 @@ import { trackLeadEvent } from '../utils/tracking';
 import { isModifiedClick, withLocalePrefix } from '../utils/router';
 
 export const EU_EXPORT_META = {
-  title: 'EU Car Export & Door-to-Door Delivery | RS4 Cars',
+  title: 'Car Export from Netherlands to Europe | RS4 Cars',
   description:
-    'Buy a car from the Netherlands with hassle-free EU export, COC & registration paperwork, VAT/margin guidance, and insured enclosed delivery across Europe.',
+    'Car export from Netherlands to Europe with COC registration docs, VAT/margin guidance, and EU-wide enclosed car delivery from RS4 Cars.',
   path: '/eu-export-delivery/',
 } as const;
 
@@ -343,11 +343,23 @@ export const EuExportLandingPage: React.FC<EuExportLandingPageProps> = ({
               </p>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white font-display tracking-tight leading-[1.1] [text-wrap:balance]">
-                Hassle-Free EU Car Export &amp; Door-to-Door Delivery
+                Car Export from Netherlands to Europe &amp; Enclosed Delivery
               </h1>
 
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-                We ship inspected performance and used cars from our Netherlands hub to private and B2B buyers across all of Europe—handling COC registration paperwork, VAT/margin invoicing, export plates, and insured enclosed or open transport straight to your door.
+                We specialize in car export from the Netherlands to Europe, providing inspected vehicles, COC registration paperwork, VAT/margin invoicing, export plates, and insured EU-wide enclosed car delivery straight to private and B2B buyers. Explore our{' '}
+                <a
+                  href={withLocalePrefix('/inventory/', locale)}
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    onBrowseInventory();
+                  }}
+                  className="text-amber-400 hover:text-amber-300 underline underline-offset-4 font-medium"
+                >
+                  used sports cars for sale in Europe
+                </a>{' '}
+                to pick a vehicle for transport.
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -714,7 +726,7 @@ export const EuExportLandingPage: React.FC<EuExportLandingPageProps> = ({
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
               <a
-                href={withLocalePrefix('/inventory', locale)}
+                href={withLocalePrefix('/inventory/', locale)}
                 onClick={(e) => {
                   if (isModifiedClick(e)) return;
                   e.preventDefault();
@@ -722,7 +734,7 @@ export const EuExportLandingPage: React.FC<EuExportLandingPageProps> = ({
                 }}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 text-sm font-bold transition-colors whitespace-nowrap"
               >
-                <span>Browse Stock</span>
+                <span>Used sports cars for sale</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a

@@ -151,7 +151,20 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-xs">
               <li>
                 <a
-                  href={withLocalePrefix(getSectionPath('inventory'), locale)}
+                  href={withLocalePrefix('/', locale)}
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    onScrollToSection('hero');
+                  }}
+                  className="hover:text-amber-400 transition-colors"
+                >
+                  Used and performance cars Europe
+                </a>
+              </li>
+              <li>
+                <a
+                  href={withLocalePrefix('/inventory/', locale)}
                   onClick={(e) => {
                     if (isModifiedClick(e)) return;
                     e.preventDefault();
@@ -159,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   className="hover:text-amber-400 transition-colors"
                 >
-                  Browse Full Stock
+                  Used sports cars for sale
                 </a>
               </li>
               <li>
@@ -172,7 +185,7 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   className="hover:text-amber-400 transition-colors"
                 >
-                  EU Export & Delivery
+                  EU car export and delivery
                 </a>
               </li>
               <li>

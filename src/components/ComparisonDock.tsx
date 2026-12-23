@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeftRight, X, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { Car } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 
 interface ComparisonDockProps {
   comparisonCars: Car[];
@@ -61,7 +62,7 @@ export const ComparisonDock: React.FC<ComparisonDockProps> = ({
                   >
                     <img
                       src={car.images.exteriorFront}
-                      alt={car.name}
+                      alt={getDescriptiveCarAlt(car, 'front view')}
                       referrerPolicy="no-referrer"
                       className="w-9 h-7 rounded object-cover shrink-0 bg-neutral-800"
                     />

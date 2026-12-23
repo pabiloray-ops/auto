@@ -49,7 +49,7 @@ export const FeaturedInventorySection: React.FC<FeaturedInventorySectionProps> =
           </div>
 
           <a
-            href={withLocalePrefix('/inventory', locale)}
+            href={withLocalePrefix('/inventory/', locale)}
             onClick={(e) => {
               if (isModifiedClick(e)) return;
               e.preventDefault();
@@ -57,7 +57,7 @@ export const FeaturedInventorySection: React.FC<FeaturedInventorySectionProps> =
             }}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
           >
-            <span>{t.featured.viewAll}</span>
+            <span>Used sports cars for sale</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

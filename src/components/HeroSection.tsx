@@ -42,7 +42,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute inset-0 z-0">
           <img
             src={heroBmwImage}
-            alt="Performance coupe exterior photographed for RS4 Cars Europe"
+            alt="Black BMW performance coupe front three-quarter view at RS4 Cars Europe"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center"
           />
@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Three Clear Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
-                href={getSectionPath('inventory')}
+                href="/inventory/"
                 onClick={(e) => {
                   if (isModifiedClick(e)) return;
                   e.preventDefault();

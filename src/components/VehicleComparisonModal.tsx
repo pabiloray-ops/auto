@@ -22,6 +22,7 @@ import {
   Award
 } from 'lucide-react';
 import { Car } from '../types';
+import { getDescriptiveCarAlt } from '../config/site';
 
 interface VehicleComparisonModalProps {
   isOpen: boolean;
@@ -304,7 +305,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                         <div className="aspect-[16/10] rounded-lg overflow-hidden bg-neutral-900 mb-3 relative">
                           <img
                             src={car.images.exteriorFront}
-                            alt={car.name}
+                            alt={getDescriptiveCarAlt(car, 'front view')}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
@@ -433,7 +434,7 @@ export const VehicleComparisonModal: React.FC<VehicleComparisonModalProps> = ({
                       >
                         <img
                           src={c.images.exteriorFront}
-                          alt={c.name}
+                          alt={getDescriptiveCarAlt(c, 'front view')}
                           referrerPolicy="no-referrer"
                           className="w-12 h-9 rounded object-cover shrink-0 bg-neutral-950"
                         />
