@@ -138,7 +138,7 @@ export function buildAutoDealerJsonLd() {
 }
 
 export function buildVehicleJsonLd(car: Car, carUrl?: string) {
-  const absoluteUrl = carUrl || `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}`;
+  const absoluteUrl = carUrl || `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}/`;
   const availability =
     car.availabilityStatus.toLowerCase().includes('reserved')
       ? 'https://schema.org/LimitedAvailability'

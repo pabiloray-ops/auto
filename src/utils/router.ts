@@ -22,8 +22,6 @@ export type AppRoute =
 
 export const BASE_SITE_URL = SITE_CONFIG.siteUrl;
 
-const LOCALE_CODES: SupportedLocale[] = ['en', 'nl', 'de', 'fr'];
-
 function splitLocalePrefix(rawPath: string): { locale: SupportedLocale | null; path: string } {
   const cleaned = rawPath.split('?')[0].split('#')[0];
   const match = cleaned.match(/^\/(en|nl|de|fr)(?:\/(.*))?$/i);
@@ -162,7 +160,7 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
 }
 
 export function getCarPath(carId: string): string {
-  return `/cars/${encodeURIComponent(carId)}`;
+  return `/cars/${encodeURIComponent(carId)}/`;
 }
 
 export function getCarOrderPath(carId: string): string {
@@ -174,7 +172,7 @@ export function getCarInquirePath(carId: string): string {
 }
 
 export function getReviewPath(slug: string): string {
-  return `/reviews/${encodeURIComponent(slug)}`;
+  return `/reviews/${encodeURIComponent(slug)}/`;
 }
 
 export function getComparePath(carIds: string[]): string {
@@ -233,6 +231,7 @@ export function updateDocumentMeta(meta: {
   path?: string;
   image?: string;
   locale?: SupportedLocale;
+  robots?: 'index, follow' | 'noindex, follow';
   vehicleJsonLd?: Record<string, unknown> | null;
   extraJsonLd?: Record<string, unknown>[] | null;
 }): void {
@@ -240,16 +239,14 @@ export function updateDocumentMeta(meta: {
 
   const title = meta.title || SITE_CONFIG.defaultTitle;
   const description = meta.description || SITE_CONFIG.defaultDescription;
-  const rawPath = meta.path || window.location.pathname;
-  const keepTrailingSlash = rawPath.split('?')[0].endsWith('/') && rawPath !== '/';
+  const rawPath = (meta.path || window.location.pathname).split('?')[0].split('#')[0];
   const { path: strippedPath } = splitLocalePrefix(rawPath);
-  const cleanPath =
-    strippedPath === '/' ? '/' : `${strippedPath}${keepTrailingSlash ? '/' : ''}`;
-  const activeLocale = meta.locale || extractLocaleFromPath(window.location.pathname);
-  const canonicalPath = hasLocalePrefix(window.location.pathname)
-    ? withLocalePrefix(cleanPath, activeLocale)
-    : cleanPath;
+  // Standardize all canonical URLs with a single trailing slash and no locale prefix
+  // so untranslated /en/, /nl/, /de/, /fr/ views consolidate cleanly to one canonical URL.
+  const canonicalPath =
+    strippedPath === '/' ? '/' : strippedPath.endsWith('/') ? strippedPath : `${strippedPath}/`;
   const canonicalUrl = `${BASE_SITE_URL}${canonicalPath}`;
+  const activeLocale = meta.locale || extractLocaleFromPath(window.location.pathname);
 
   document.title = title;
   document.documentElement.lang = activeLocale;
@@ -267,6 +264,7 @@ export function updateDocumentMeta(meta: {
   const localeObj = SUPPORTED_LOCALES.find((l) => l.code === activeLocale);
 
   setMeta('meta[name="description"]', 'name', 'description', description);
+  setMeta('meta[name="robots"]', 'name', 'robots', meta.robots || 'index, follow');
   setMeta('meta[property="og:title"]', 'property', 'og:title', title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
@@ -289,26 +287,8 @@ export function updateDocumentMeta(meta: {
   }
   canonical.setAttribute('href', canonicalUrl);
 
-  // Sync hreflang alternates for subfolder multi-language structure
-  for (const code of LOCALE_CODES) {
-    let link = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`) as HTMLLinkElement | null;
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', code);
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', `${BASE_SITE_URL}${withLocalePrefix(cleanPath, code)}`);
-  }
-
-  let xDefault = document.querySelector('link[rel="alternate"][hreflang="x-default"]') as HTMLLinkElement | null;
-  if (!xDefault) {
-    xDefault = document.createElement('link');
-    xDefault.setAttribute('rel', 'alternate');
-    xDefault.setAttribute('hreflang', 'x-default');
-    document.head.appendChild(xDefault);
-  }
-  xDefault.setAttribute('href', `${BASE_SITE_URL}${cleanPath}`);
+  // Remove any alternate hreflang links pointing to untranslated duplicate English pages
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
 
   // Dynamic Vehicle Schema.org JSON-LD for active car detail pages
   const existingVehicleScript = document.getElementById('ld-json-active-vehicle');

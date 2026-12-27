@@ -34,7 +34,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
     '@graph': [
       buildAutoDealerJsonLd(),
       ...CARS_DATA.slice(0, 6).map((car) =>
-        buildVehicleJsonLd(car, `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}`)
+        buildVehicleJsonLd(car, `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}/`)
       ),
     ],
   };
@@ -60,7 +60,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                 RS4 Cars SEO & Schema.org Inspector
               </h3>
               <p className="text-[11px] text-neutral-400 truncate">
-                AutoDealer + Vehicle JSON-LD, OpenGraph & hreflang tags
+                AutoDealer + Vehicle JSON-LD, OpenGraph & canonical tags
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
             }`}
           >
             <Globe2 className="w-3.5 h-3.5" />
-            <span>Hreflang & Meta</span>
+            <span>Canonical & Meta</span>
           </button>
         </div>
 
@@ -153,25 +153,20 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
           {activeTab === 'meta' && (
             <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3 text-xs font-mono text-neutral-300">
               <div>
-                <strong className="text-white block">&lt;link rel="alternate" hreflang="en" /&gt;</strong>
-                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/en/</span>
-              </div>
-              <div>
-                <strong className="text-white block">&lt;link rel="alternate" hreflang="nl" /&gt;</strong>
-                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/nl/</span>
-              </div>
-              <div>
-                <strong className="text-white block">&lt;link rel="alternate" hreflang="de" /&gt;</strong>
-                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/de/</span>
-              </div>
-              <div>
-                <strong className="text-white block">&lt;link rel="alternate" hreflang="fr" /&gt;</strong>
-                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/fr/</span>
-              </div>
-              <div>
-                <strong className="text-white block">&lt;link rel="alternate" hreflang="x-default" /&gt;</strong>
+                <strong className="text-white block">Homepage Canonical</strong>
                 <span className="text-amber-300">{SITE_CONFIG.siteUrl}/</span>
               </div>
+              <div>
+                <strong className="text-white block">Inventory Canonical</strong>
+                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/inventory/</span>
+              </div>
+              <div>
+                <strong className="text-white block">EU Export Landing Page Canonical</strong>
+                <span className="text-amber-300">{SITE_CONFIG.siteUrl}/eu-export-delivery/</span>
+              </div>
+              <p className="text-[11px] font-sans text-neutral-400 pt-2 border-t border-neutral-800 leading-relaxed">
+                Untranslated locale previews (/en/, /nl/, /de/, /fr/) canonicalize to their single English URL and alternate hreflang links are disabled until full-page translations are published.
+              </p>
             </div>
           )}
         </div>

@@ -297,7 +297,7 @@ function MainAppContent() {
       updateDocumentMeta({
         title: `Reserve ${selectedCarForOrder.name} | ${SITE_CONFIG.brandName}`,
         description: `Request reservation or EU export delivery for the ${selectedCarForOrder.year} ${selectedCarForOrder.name} at RS4 Cars.`,
-        path: getCarOrderPath(selectedCarForOrder.id),
+        path: getCarPath(selectedCarForOrder.id),
         image: selectedCarForOrder.images.exteriorFront,
         locale,
         vehicleJsonLd: buildVehicleJsonLd(
@@ -312,7 +312,7 @@ function MainAppContent() {
       updateDocumentMeta({
         title: `Inquire: ${selectedCarForInquiry.name} | ${SITE_CONFIG.brandName}`,
         description: `Request an export quote, inspection report, or video walkaround for the ${selectedCarForInquiry.year} ${selectedCarForInquiry.name}.`,
-        path: getCarInquirePath(selectedCarForInquiry.id),
+        path: getCarPath(selectedCarForInquiry.id),
         image: selectedCarForInquiry.images.exteriorFront,
         locale,
         vehicleJsonLd: buildVehicleJsonLd(
@@ -358,7 +358,7 @@ function MainAppContent() {
           title: `International Sourcing & Origins | ${SITE_CONFIG.brandName}`,
           description:
             'Explore performance and hybrid vehicles sourced from Europe, Japan, North America, and South Korea via our Netherlands hub.',
-          path: '/origins',
+          path: '/',
           locale,
         });
         break;
@@ -367,7 +367,7 @@ function MainAppContent() {
           title: `Expert Reviews & Import Guides | ${SITE_CONFIG.brandName}`,
           description:
             'European road tests, COC registration guides, and cross-border buying advice from RS4 Cars.',
-          path: '/reviews',
+          path: '/',
           locale,
         });
         break;
@@ -375,7 +375,7 @@ function MainAppContent() {
         updateDocumentMeta({
           title: `Amsterdam Hub & EU Export Desk | ${SITE_CONFIG.brandName}`,
           description: `Visit ${SITE_CONFIG.brandName} at ${SITE_CONFIG.address.formatted}. Pan-European delivery, COC export paperwork, and direct support.`,
-          path: '/about',
+          path: '/',
           locale,
         });
         break;
@@ -383,7 +383,7 @@ function MainAppContent() {
         updateDocumentMeta({
           title: `VAT & Export Terms | ${SITE_CONFIG.brandName}`,
           description: 'Transparent EUR pricing, VAT deductible and margin scheme terms, COC paperwork, and EU export conditions.',
-          path: '/vat-export-terms',
+          path: '/',
           locale,
         });
         break;
@@ -391,7 +391,7 @@ function MainAppContent() {
         updateDocumentMeta({
           title: `Privacy Policy | ${SITE_CONFIG.brandName}`,
           description: 'GDPR privacy policy for RS4 Cars Europe B.V. in the Netherlands.',
-          path: '/privacy-policy',
+          path: '/',
           locale,
         });
         break;
@@ -399,7 +399,8 @@ function MainAppContent() {
         updateDocumentMeta({
           title: `Compare Vehicles Side by Side | ${SITE_CONFIG.brandName}`,
           description: 'Compare EUR prices, mileage, power, and specifications for up to three vehicles.',
-          path: getComparePath(comparisonCarIds),
+          path: '/compare/',
+          robots: 'noindex, follow',
           locale,
         });
         break;
@@ -407,15 +408,17 @@ function MainAppContent() {
         updateDocumentMeta({
           title: `My Account | ${SITE_CONFIG.brandName}`,
           description: 'Manage your saved vehicles, inquiries, and orders with RS4 Cars.',
-          path: `/account/${route.tab}`,
+          path: `/account/${route.tab}/`,
+          robots: 'noindex, follow',
           locale,
         });
         break;
       case 'seo':
         updateDocumentMeta({
           title: `SEO Schema & Metadata | ${SITE_CONFIG.brandName}`,
-          description: 'Inspect AutoDealer and Vehicle Schema.org JSON-LD, OpenGraph, and hreflang tags for rs4cars.com.',
-          path: '/seo',
+          description: 'Inspect AutoDealer and Vehicle Schema.org JSON-LD, OpenGraph, and canonical tags for rs4cars.com.',
+          path: '/seo/',
+          robots: 'noindex, follow',
           locale,
         });
         break;
@@ -621,7 +624,7 @@ function MainAppContent() {
     setOnlyVatDeductible(false);
     setSortBy('featured');
     if (route.page === 'inventory') {
-      pushRoute('/inventory', { replace: true });
+      pushRoute('/inventory/', { replace: true });
     }
   };
 
@@ -631,7 +634,7 @@ function MainAppContent() {
     const params = new URLSearchParams();
     params.set('region', region);
     if (segment) params.set('segment', segment);
-    pushRoute(`/inventory?${params.toString()}`);
+    pushRoute(`/inventory/?${params.toString()}`);
     const el = document.getElementById('inventory');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -979,7 +982,7 @@ function MainAppContent() {
       {/* URL-Synced Modals */}
       <CarDetailModal
         car={selectedCarForDetail}
-        onClose={() => closeOverlayRoute('/inventory')}
+        onClose={() => closeOverlayRoute('/inventory/')}
         onOpenInquiry={(c) => handleSelectCarInquiry(c)}
         onOpenCheckout={(c) => handleSelectCarOrder(c)}
         selectedCurrency="EUR"
@@ -994,7 +997,7 @@ function MainAppContent() {
 
       <VehicleComparisonModal
         isOpen={comparisonModalOpen}
-        onClose={() => closeOverlayRoute('/inventory')}
+        onClose={() => closeOverlayRoute('/inventory/')}
         comparisonCars={comparisonCars}
         allCars={CARS_DATA}
         onAddCar={handleAddCarToComparison}
@@ -1009,7 +1012,7 @@ function MainAppContent() {
       <InquiryModal
         car={selectedCarForInquiry}
         onClose={() =>
-          closeOverlayRoute(selectedCarForInquiry ? getCarPath(selectedCarForInquiry.id) : '/inventory')
+          closeOverlayRoute(selectedCarForInquiry ? getCarPath(selectedCarForInquiry.id) : '/inventory/')
         }
         onSuccess={handleInquirySuccess}
       />
@@ -1017,7 +1020,7 @@ function MainAppContent() {
       <CheckoutModal
         car={selectedCarForOrder}
         onClose={() =>
-          closeOverlayRoute(selectedCarForOrder ? getCarPath(selectedCarForOrder.id) : '/inventory')
+          closeOverlayRoute(selectedCarForOrder ? getCarPath(selectedCarForOrder.id) : '/inventory/')
         }
         onSuccess={handleReservationSuccess}
         selectedCurrency="EUR"

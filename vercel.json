@@ -1,4 +1,20 @@
 {
+  "redirects": [
+    { "source": "/stock", "destination": "/inventory/", "permanent": true },
+    { "source": "/stock/", "destination": "/inventory/", "permanent": true },
+    { "source": "/cars", "destination": "/inventory/", "permanent": true },
+    { "source": "/cars/", "destination": "/inventory/", "permanent": true },
+    { "source": "/products", "destination": "/inventory/", "permanent": true },
+    { "source": "/products/", "destination": "/inventory/", "permanent": true },
+    { "source": "/export", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/export/", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/export-delivery", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/export-delivery/", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/delivery", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/delivery/", "destination": "/eu-export-delivery/", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
