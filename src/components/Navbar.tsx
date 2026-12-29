@@ -10,6 +10,7 @@ import {
   X,
   ArrowLeftRight,
   MessageCircle,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -27,6 +28,11 @@ import {
 import { trackLeadEvent } from '../utils/tracking';
 import type { SiteTranslations } from '../i18n/translations';
 
+import {
+  STOCK_CATEGORY_LINKS,
+  STOCK_BRAND_LINKS,
+} from '../data/stockCollections';
+
 interface NavbarProps {
   locale: SupportedLocale;
   onSelectLocale: (locale: SupportedLocale) => void;
@@ -35,6 +41,7 @@ interface NavbarProps {
   onOpenDashboard: (initialTab?: 'saved' | 'inquiries' | 'reservations') => void;
   onOpenExportQuote: () => void;
   onScrollToSection: (sectionId: string) => void;
+  onNavigatePath?: (path: string) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   comparisonCount?: number;
@@ -49,6 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDashboard,
   onOpenExportQuote,
   onScrollToSection,
+  onNavigatePath,
   searchQuery,
   onSearchChange,
   comparisonCount = 0,
@@ -56,8 +64,49 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileStockOpen, setMobileStockOpen] = useState(false);
+  const [desktopStockOpen, setDesktopStockOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const stockDropdownRef = React.useRef<HTMLDivElement>(null);
+  const stockHoverTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        stockDropdownRef.current &&
+        !stockDropdownRef.current.contains(e.target as Node)
+      ) {
+        setDesktopStockOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDesktopStockOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+      if (stockHoverTimerRef.current) clearTimeout(stockHoverTimerRef.current);
+    };
+  }, []);
+
+  const handleStockLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string
+  ) => {
+    if (isModifiedClick(e)) return;
+    e.preventDefault();
+    setDesktopStockOpen(false);
+    setMobileMenuOpen(false);
+    setMobileStockOpen(false);
+    if (onNavigatePath) {
+      onNavigatePath(path);
+    } else if (path === '/inventory/') {
+      onScrollToSection('inventory');
+    }
+  };
 
   const savedCount = user?.savedCarIds?.length || 0;
   const inquiriesCount = user?.inquiries?.length || 0;
@@ -156,16 +205,103 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-neutral-300 shrink-0">
           <a
-            href={withLocalePrefix(getSectionPath('inventory'), locale)}
+            href={withLocalePrefix('/', locale)}
+            aria-current={currentBasePath === '/' ? 'page' : undefined}
             onClick={(e) => {
               if (isModifiedClick(e)) return;
               e.preventDefault();
-              onScrollToSection('inventory');
+              onScrollToSection('hero');
             }}
-            className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
+            className={`hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0 ${
+              currentBasePath === '/' ? 'text-white' : ''
+            }`}
           >
-            {t.nav.inventory}
+            {t.nav.home}
           </a>
+          {/* Two-Column Desktop Stock Mega-Menu (Hover & Click) */}
+          <div
+            ref={stockDropdownRef}
+            className="relative"
+            onMouseEnter={() => {
+              if (stockHoverTimerRef.current) clearTimeout(stockHoverTimerRef.current);
+              setDesktopStockOpen(true);
+            }}
+            onMouseLeave={() => {
+              stockHoverTimerRef.current = setTimeout(() => {
+                setDesktopStockOpen(false);
+              }, 140);
+            }}
+          >
+            <div className="inline-flex items-center gap-1">
+              <a
+                href={withLocalePrefix(getSectionPath('inventory'), locale)}
+                onClick={(e) => handleStockLinkClick(e, '/inventory/')}
+                className="hover:text-white hover:underline underline-offset-4 decoration-amber-500/70 transition-colors whitespace-nowrap shrink-0"
+              >
+                {t.nav.inventory}
+              </a>
+              <button
+                type="button"
+                aria-expanded={desktopStockOpen}
+                aria-haspopup="true"
+                aria-label="Toggle Stock categories and brands menu"
+                onClick={() => setDesktopStockOpen((prev) => !prev)}
+                className="p-0.5 text-neutral-400 hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    desktopStockOpen ? 'rotate-180 text-amber-400' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {desktopStockOpen && (
+              <div className="absolute left-0 top-full pt-3 z-50 w-[440px]">
+                <div className="rounded-2xl bg-neutral-950/98 backdrop-blur-xl border border-neutral-800 shadow-2xl shadow-black/60 p-5 grid grid-cols-2 gap-6">
+                  {/* Column A: By Category / Body Style */}
+                  <div>
+                    <p className="text-[11px] font-semibold text-amber-400 tracking-wide mb-2.5 pb-1.5 border-b border-neutral-800/90">
+                      By Category
+                    </p>
+                    <ul className="space-y-1">
+                      {STOCK_CATEGORY_LINKS.map((link) => (
+                        <li key={link.path}>
+                          <a
+                            href={withLocalePrefix(link.path, locale)}
+                            onClick={(e) => handleStockLinkClick(e, link.path)}
+                            className="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-200 hover:text-amber-400 hover:bg-neutral-900 transition-colors whitespace-nowrap"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Column B: By Brand */}
+                  <div>
+                    <p className="text-[11px] font-semibold text-amber-400 tracking-wide mb-2.5 pb-1.5 border-b border-neutral-800/90">
+                      By Brand
+                    </p>
+                    <ul className="space-y-1">
+                      {STOCK_BRAND_LINKS.map((link) => (
+                        <li key={link.path}>
+                          <a
+                            href={withLocalePrefix(link.path, locale)}
+                            onClick={(e) => handleStockLinkClick(e, link.path)}
+                            className="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-200 hover:text-amber-400 hover:bg-neutral-900 transition-colors whitespace-nowrap"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
           <a
             href={withLocalePrefix(getSectionPath('export-delivery'), locale)}
             onClick={(e) => {
@@ -445,16 +581,78 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex flex-col gap-1">
-            <button
-              type="button"
-              onClick={() => {
-                onScrollToSection('inventory');
+            <a
+              href={withLocalePrefix('/', locale)}
+              aria-current={currentBasePath === '/' ? 'page' : undefined}
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onScrollToSection('hero');
                 setMobileMenuOpen(false);
               }}
-              className="px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 rounded-xl"
+              className={`px-3 py-2.5 min-h-[44px] flex items-center text-left text-sm font-medium hover:bg-neutral-900 rounded-xl ${
+                currentBasePath === '/' ? 'text-amber-400' : 'text-neutral-200'
+              }`}
             >
-              {t.nav.inventory}
-            </button>
+              {t.nav.home}
+            </a>
+            {/* Expandable Stock Accordion (Mobile) */}
+            <div className="rounded-xl bg-neutral-900/50 border border-neutral-800/80 overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={mobileStockOpen}
+                onClick={() => setMobileStockOpen((prev) => !prev)}
+                className="w-full px-3 py-2.5 min-h-[44px] text-left text-sm font-medium text-neutral-200 hover:bg-neutral-900 flex items-center justify-between"
+              >
+                <span>{t.nav.inventory}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
+                    mobileStockOpen ? 'rotate-180 text-amber-400' : ''
+                  }`}
+                />
+              </button>
+
+              {mobileStockOpen && (
+                <div className="px-3 pb-3 pt-1 border-t border-neutral-800/80 grid grid-cols-2 gap-4 bg-neutral-950/60">
+                  <div>
+                    <p className="text-[11px] font-semibold text-amber-400 mb-1.5">
+                      By Category
+                    </p>
+                    <ul className="space-y-0.5">
+                      {STOCK_CATEGORY_LINKS.map((link) => (
+                        <li key={link.path}>
+                          <a
+                            href={withLocalePrefix(link.path, locale)}
+                            onClick={(e) => handleStockLinkClick(e, link.path)}
+                            className="block py-2 text-xs font-medium text-neutral-200 hover:text-amber-400"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold text-amber-400 mb-1.5">
+                      By Brand
+                    </p>
+                    <ul className="space-y-0.5">
+                      {STOCK_BRAND_LINKS.map((link) => (
+                        <li key={link.path}>
+                          <a
+                            href={withLocalePrefix(link.path, locale)}
+                            onClick={(e) => handleStockLinkClick(e, link.path)}
+                            className="block py-2 text-xs font-medium text-neutral-200 hover:text-amber-400"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => {

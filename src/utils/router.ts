@@ -6,6 +6,7 @@ export type DashboardTab = 'saved' | 'inquiries' | 'reservations';
 export type AppRoute =
   | { page: 'home' }
   | { page: 'inventory'; query: URLSearchParams }
+  | { page: 'stock-collection'; slug: string }
   | { page: 'origins' }
   | { page: 'export' }
   | { page: 'reviews' }
@@ -79,6 +80,11 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
     normalized === '/products'
   ) {
     return { page: 'inventory', query: params };
+  }
+
+  const stockCollectionMatch = normalized.match(/^\/stock\/([^/]+)$/);
+  if (stockCollectionMatch) {
+    return { page: 'stock-collection', slug: decodeURIComponent(stockCollectionMatch[1]).toLowerCase() };
   }
 
   if (normalized === '/origins' || normalized === '/japan-americas' || normalized === '/regions') {

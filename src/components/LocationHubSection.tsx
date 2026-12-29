@@ -8,7 +8,10 @@ import {
   Truck,
   Award,
   FileCheck2,
+  MessageCircle,
 } from 'lucide-react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 
 export const LocationHubSection: React.FC = () => {
   return (
@@ -115,7 +118,30 @@ export const LocationHubSection: React.FC = () => {
                   <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                   <div>
                     <strong className="text-white">Pan-European Desk: </strong>
-                    <a href="tel:+31208943100" className="font-mono text-neutral-300 hover:text-amber-400 transition-colors">+31 20 894 3100</a>
+                    <a href={SITE_CONFIG.phoneHref} className="font-mono text-neutral-300 hover:text-amber-400 transition-colors tabular-nums">{SITE_CONFIG.phoneDisplay}</a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div>
+                    <strong className="text-white">WhatsApp: </strong>
+                    <a
+                      href={getWhatsAppLink()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-ga-event="whatsapp_click"
+                      data-ga-location="location_hub"
+                      onClick={() =>
+                        trackLeadEvent('whatsapp_click', {
+                          location: 'location_hub',
+                          label: `WhatsApp ${SITE_CONFIG.whatsappDisplay}`,
+                        })
+                      }
+                      className="font-mono text-emerald-400 hover:text-emerald-300 transition-colors tabular-nums"
+                    >
+                      {SITE_CONFIG.whatsappDisplay}
+                    </a>
                   </div>
                 </div>
 

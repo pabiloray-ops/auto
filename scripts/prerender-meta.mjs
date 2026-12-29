@@ -247,7 +247,221 @@ function main() {
     },
   ];
 
+  const performanceStockModels = [
+    ['Audi RS6 Avant (C7 / C8)', 'Audi', 'stock-audi-rs6-avant-c7-c8', 'Fast Wagons & Sedans'],
+    ['BMW M3 Touring (G81) & M340i Touring', 'BMW', 'stock-bmw-m3-touring-m340i', 'Fast Wagons & Sedans'],
+    ['Mercedes-AMG C63 S (W205 V8) & E63 S Estate', 'Mercedes-AMG', 'stock-mercedes-amg-c63s-e63s-estate', 'Fast Wagons & Sedans'],
+    ['Porsche Panamera Sport Turismo / Taycan Cross Turismo', 'Porsche', 'stock-porsche-panamera-taycan-turismo', 'Fast Wagons & Sedans'],
+    ['Audi RS Q8 / SQ8 / RS Q3', 'Audi', 'stock-audi-rsq8-sq8-rsq3', 'Performance SUVs'],
+    ['BMW X3 M / X5 M Competition', 'BMW', 'stock-bmw-x3m-x5m-competition', 'Performance SUVs'],
+    ['Mercedes-AMG G63 & GLC 63 S', 'Mercedes-AMG', 'stock-mercedes-amg-g63-glc63s', 'Performance SUVs'],
+    ['Porsche Macan GTS / Cayenne GTS', 'Porsche', 'stock-porsche-macan-cayenne-gts', 'Performance SUVs'],
+    ['Volkswagen Golf R / GTI Clubsport', 'Volkswagen', 'stock-vw-golf-r-gti-clubsport', 'Hot Hatches'],
+    ['Audi RS3 Sportback / Sedan (8V & 8Y)', 'Audi', 'stock-audi-rs3-sportback-sedan', 'Hot Hatches'],
+    ['Mercedes-AMG A45 S', 'Mercedes-AMG', 'stock-mercedes-amg-a45-s', 'Hot Hatches'],
+    ['Toyota GR Yaris', 'Toyota', 'stock-toyota-gr-yaris', 'Hot Hatches'],
+    ['Porsche 911 (991 / 992 Carrera, GTS, GT3)', 'Porsche', 'stock-porsche-911-991-992', 'Sports Cars & Coupes'],
+    ['BMW M2 (F87 / G87) & M4 Competition', 'BMW', 'stock-bmw-m2-m4-competition', 'Sports Cars & Coupes'],
+    ['Audi R8 V10', 'Audi', 'stock-audi-r8-v10', 'Sports Cars & Coupes'],
+  ];
+
+  const stockCollectionPages = [
+    {
+      path: '/stock/wagons/',
+      label: 'Wagons & Estates',
+      h1: 'Performance Wagons & Estates In Stock',
+      title: 'Performance Wagons & Estates for Sale Europe | RS4 Cars',
+      description:
+        'Browse inspected performance wagons and estates in stock across Europe—Audi RS6 Avant, BMW M3 Touring, Mercedes-AMG C63 S & E63 S Estate, and Porsche Sport Turismo.',
+      intro:
+        'Browse inspected performance wagons and estates available in stock across Europe with transparent EUR pricing and insured EU-wide delivery.',
+      filterPerf: ([, , , cat]) => cat === 'Fast Wagons & Sedans',
+      filterCar: (c) => c.segment === 'Estate',
+    },
+    {
+      path: '/stock/sedans/',
+      label: 'Sedans',
+      h1: 'Executive & Performance Sedans In Stock',
+      title: 'Used Performance Sedans for Sale Europe | RS4 Cars',
+      description:
+        'Explore inspected executive and performance sedans in stock in the Netherlands with EU export, COC documentation, and door-to-door delivery across Europe.',
+      intro:
+        'Explore inspected executive and performance sedans available in stock across Europe, ready for immediate reservation and EU-wide delivery.',
+      filterPerf: ([name]) => /sedan|panamera/i.test(name),
+      filterCar: (c) => c.segment === 'Sedan',
+    },
+    {
+      path: '/stock/suvs/',
+      label: 'SUVs',
+      h1: 'Performance & Luxury SUVs In Stock',
+      title: 'Performance SUVs for Sale Europe | RS4 Cars',
+      description:
+        'Browse inspected performance SUVs available in stock across Europe—Audi RS Q8, BMW X3 M & X5 M Competition, Mercedes-AMG G63, and Porsche Macan GTS & Cayenne GTS.',
+      intro:
+        'Browse inspected performance SUVs available in stock across Europe with EU-wide delivery and full export paperwork handled.',
+      filterPerf: ([, , , cat]) => cat === 'Performance SUVs',
+      filterCar: (c) => c.segment === 'SUV' || c.segment === 'Crossover',
+    },
+    {
+      path: '/stock/hot-hatches/',
+      label: 'Hot Hatches',
+      h1: 'Hot Hatches & Compact Performance In Stock',
+      title: 'Hot Hatches for Sale Europe | RS4 Cars',
+      description:
+        'Discover inspected hot hatches in stock across Europe—Volkswagen Golf R, GTI Clubsport, Audi RS3 Sportback, Mercedes-AMG A45 S, Toyota GR Yaris, and Honda Civic Type R.',
+      intro:
+        'Discover Europe’s most sought-after hot hatches in stock from our Netherlands hub, inspected and ready for cross-border delivery.',
+      filterPerf: ([, , , cat]) => cat === 'Hot Hatches',
+      filterCar: (c) => /civic type r|ioniq 5 n|golf|rs3|a45|gr yaris/i.test(c.name),
+    },
+    {
+      path: '/stock/coupes/',
+      label: 'Sports Cars & Coupes',
+      h1: 'Sports Cars & Coupes In Stock',
+      title: 'Sports Cars & Coupes for Sale Europe | RS4 Cars',
+      description:
+        'Explore pure sports cars and coupes in stock across Europe—Porsche 911 (991/992), BMW M2 & M4 Competition, Audi R8 V10, and Ford Mustang Dark Horse.',
+      intro:
+        'Explore inspected sports cars and enthusiast coupes available in stock across Europe with enclosed door-to-door delivery.',
+      filterPerf: ([, , , cat]) => cat === 'Sports Cars & Coupes',
+      filterCar: (c) => c.segment === 'Coupe',
+    },
+    {
+      path: '/stock/audi/',
+      label: 'Audi',
+      h1: 'Audi RS & Performance Cars In Stock',
+      title: 'Audi RS Cars for Sale Europe | RS4 Cars',
+      description:
+        'Browse inspected Audi performance cars in stock across Europe—RS6 Avant, RS3 Sportback & Sedan, RS Q8 / SQ8 / RS Q3, and Audi R8 V10 with EU export delivery.',
+      intro:
+        'Browse inspected Audi RS and performance models in stock across Europe, backed by transparent EUR pricing and full EU export documentation.',
+      filterPerf: ([, brand]) => brand === 'Audi',
+      filterCar: (c) => c.make === 'Audi',
+    },
+    {
+      path: '/stock/bmw/',
+      label: 'BMW',
+      h1: 'BMW M & Performance Cars In Stock',
+      title: 'BMW M Cars for Sale Europe | RS4 Cars',
+      description:
+        'Explore inspected BMW M and performance vehicles in stock across Europe—M3 Touring (G81), M340i Touring, X3 M / X5 M Competition, and M2 / M4 Competition.',
+      intro:
+        'Explore inspected BMW M and Touring models available in stock from our Amsterdam hub with insured EU-wide delivery.',
+      filterPerf: ([, brand]) => brand === 'BMW',
+      filterCar: (c) => c.make === 'BMW',
+    },
+    {
+      path: '/stock/mercedes-amg/',
+      label: 'Mercedes-AMG',
+      h1: 'Mercedes-AMG Performance Cars In Stock',
+      title: 'Mercedes-AMG Cars for Sale Europe | RS4 Cars',
+      description:
+        'Browse inspected Mercedes-AMG vehicles in stock across Europe—C63 S & E63 S Estate, G63, GLC 63 S, and A45 S 4MATIC+ with transparent EUR pricing and EU delivery.',
+      intro:
+        'Browse inspected Mercedes-AMG estates, SUVs, and hot hatches available in stock with full export paperwork and insured transport across Europe.',
+      filterPerf: ([, brand]) => brand === 'Mercedes-AMG',
+      filterCar: (c) => c.make.toLowerCase().includes('mercedes'),
+    },
+    {
+      path: '/stock/porsche/',
+      label: 'Porsche',
+      h1: 'Porsche Sports Cars & SUVs In Stock',
+      title: 'Porsche Cars for Sale Europe | RS4 Cars',
+      description:
+        'Explore inspected Porsche vehicles in stock across Europe—911 (991/992), Macan GTS, Cayenne GTS, Panamera Sport Turismo, and Taycan Cross Turismo.',
+      intro:
+        'Explore inspected Porsche sports cars, grand tourers, and GTS SUVs available in stock across Europe with insured enclosed delivery.',
+      filterPerf: ([, brand]) => brand === 'Porsche',
+      filterCar: (c) => c.make === 'Porsche',
+    },
+    {
+      path: '/stock/volkswagen/',
+      label: 'Volkswagen',
+      h1: 'Volkswagen R & GTI Performance Cars In Stock',
+      title: 'Volkswagen Golf R & GTI for Sale Europe | RS4 Cars',
+      description:
+        'Browse inspected Volkswagen Golf R and GTI Clubsport models in stock across Europe with transparent EUR pricing, inspection history, and EU-wide delivery.',
+      intro:
+        'Browse inspected Volkswagen performance hatchbacks available in stock across Europe with straightforward export paperwork and EU delivery.',
+      filterPerf: ([, brand]) => brand === 'Volkswagen',
+      filterCar: (c) => c.make === 'Volkswagen',
+    },
+    {
+      path: '/stock/toyota/',
+      label: 'Toyota',
+      h1: 'Toyota GR & Hybrid Vehicles In Stock',
+      title: 'Toyota GR Yaris & Hybrid Cars Europe | RS4 Cars',
+      description:
+        'Explore inspected Toyota performance and hybrid vehicles in stock across Europe, including the Toyota GR Yaris and RAV4 Prime PHEV with EU delivery.',
+      intro:
+        'Explore inspected Toyota enthusiast and hybrid models available in stock from our Netherlands hub with EU-wide delivery.',
+      filterPerf: ([, brand]) => brand === 'Toyota',
+      filterCar: (c) => c.make === 'Toyota',
+    },
+  ].map((col) => {
+    const matchedPerf = performanceStockModels.filter(col.filterPerf);
+    const matchedCars = cars.filter(col.filterCar);
+    const canonicalUrl = `${SITE_URL}${col.path}`;
+    return {
+      path: col.path,
+      title: col.title,
+      description: col.description,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: col.h1,
+          description: col.description,
+          url: canonicalUrl,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: matchedPerf.length + matchedCars.length,
+            itemListElement: [
+              ...matchedPerf.map(([name, brand, id], idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'Vehicle',
+                  name,
+                  brand: { '@type': 'Brand', name: brand },
+                  url: `${canonicalUrl}#${id}`,
+                  offers: {
+                    '@type': 'Offer',
+                    availability: 'https://schema.org/InStock',
+                    priceCurrency: 'EUR',
+                  },
+                },
+              })),
+              ...matchedCars.map((car, idx) => ({
+                '@type': 'ListItem',
+                position: matchedPerf.length + idx + 1,
+                item: {
+                  '@type': 'Vehicle',
+                  name: `${car.year} ${car.name}`,
+                  brand: { '@type': 'Brand', name: car.make },
+                  url: `${SITE_URL}/cars/${encodeURIComponent(car.id)}/`,
+                  offers: {
+                    '@type': 'Offer',
+                    price: car.priceEur,
+                    priceCurrency: 'EUR',
+                    availability: 'https://schema.org/InStock',
+                  },
+                },
+              })),
+            ],
+          },
+        },
+      ],
+      noscriptHtml: `<main><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/inventory/">Stock</a> &gt; ${escapeHtml(col.label)}</nav><h1>${escapeHtml(col.h1)}</h1><p>${escapeHtml(col.intro)} <a href="/eu-export-delivery/">Need EU export &amp; enclosed delivery? View our export process</a>.</p><ul>${matchedPerf
+        .map(([name, , id]) => `<li><a href="${col.path}#${id}">${escapeHtml(name)} — In Stock</a></li>`)
+        .join('')}${matchedCars
+        .map((car) => `<li><a href="/cars/${encodeURIComponent(car.id)}/">${escapeHtml(`${car.year} ${car.name} — €${car.priceEur.toLocaleString('en-US')}`)}</a></li>`)
+        .join('')}</ul></main>`,
+    };
+  });
+
   const routes = [
+    ...stockCollectionPages,
     {
       path: '/inventory/',
       title: 'Used Sports Cars for Sale Europe | RS4 Cars',
@@ -263,17 +477,40 @@ function main() {
             'Browse inspected used sports cars for sale across Europe with transparent EUR pricing, mileage, and VAT deductible or margin status.',
           mainEntity: {
             '@type': 'ItemList',
-            numberOfItems: cars.length,
-            itemListElement: cars.map((car, index) => ({
-              '@type': 'ListItem',
-              position: index + 1,
-              url: `${SITE_URL}/cars/${encodeURIComponent(car.id)}/`,
-              name: `${car.year} ${car.make} ${car.model}`,
-            })),
+            numberOfItems: performanceStockModels.length + cars.length,
+            itemListElement: [
+              ...performanceStockModels.map(([name, brand, id, category], index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                item: {
+                  '@type': 'Vehicle',
+                  name,
+                  brand: { '@type': 'Brand', name: brand },
+                  bodyType: category,
+                  url: `${SITE_URL}/inventory/#${id}`,
+                  offers: {
+                    '@type': 'Offer',
+                    availability: 'https://schema.org/InStock',
+                    priceCurrency: 'EUR',
+                  },
+                },
+              })),
+              ...cars.map((car, index) => ({
+                '@type': 'ListItem',
+                position: performanceStockModels.length + index + 1,
+                url: `${SITE_URL}/cars/${encodeURIComponent(car.id)}/`,
+                name: `${car.year} ${car.make} ${car.model}`,
+              })),
+            ],
           },
         },
       ],
-      noscriptHtml: `<main><h1>Used Sports Cars for Sale Across Europe</h1><p>Browse ${cars.length} inspected performance and used cars with transparent EUR pricing and EU export from Amsterdam.</p><ul>${cars
+      noscriptHtml: `<main><h1>Used Sports Cars for Sale Across Europe</h1><p>Browse ${performanceStockModels.length + cars.length} live in-stock performance and used cars with EU export from Amsterdam. <a href="/eu-export-delivery/">Need EU export &amp; enclosed delivery? View our export process</a>.</p><ul>${performanceStockModels
+        .map(
+          ([name, , id, category]) =>
+            `<li><a href="/inventory/#${id}">${escapeHtml(`${name} (${category}) — In Stock`)}</a></li>`
+        )
+        .join('')}${cars
         .map(
           (car) =>
             `<li><a href="/cars/${encodeURIComponent(car.id)}/">${escapeHtml(
@@ -300,7 +537,7 @@ function main() {
             '@type': 'AutoDealer',
             name: 'RS4 Cars',
             url: SITE_URL,
-            telephone: '+31-20-894-3100',
+            telephone: '+31-970-102-22666',
             email: 'sales@rs4cars.com',
             address: {
               '@type': 'PostalAddress',

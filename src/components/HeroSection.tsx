@@ -12,7 +12,7 @@ import heroBmwImage from '../assets/images/pexels-mikebird-892522.jpg';
 import { getWhatsAppLink } from '../config/site';
 import { trackLeadEvent } from '../utils/tracking';
 import type { SiteTranslations } from '../i18n/translations';
-import { getSectionPath, isModifiedClick } from '../utils/router';
+import { isModifiedClick } from '../utils/router';
 
 interface HeroSectionProps {
   t: SiteTranslations;

@@ -15,6 +15,16 @@ import { HeroSection } from './components/HeroSection';
 import { FeaturedInventorySection } from './components/FeaturedInventorySection';
 import { FilterBar } from './components/FilterBar';
 import { CarCard } from './components/CarCard';
+import { PerformanceStockCard } from './components/PerformanceStockCard';
+import {
+  PERFORMANCE_CATEGORY_TABS,
+  PERFORMANCE_STOCK_ITEMS,
+  matchesPerformanceCategory,
+  buildStockItemListJsonLd,
+  type PerformanceCategoryTab,
+} from './data/performanceStock';
+import { StockCollectionPage } from './components/StockCollectionPage';
+import { getStockCollectionBySlug } from './data/stockCollections';
 import { EuExportSection } from './components/EuExportSection';
 import {
   EuExportLandingPage,
@@ -38,6 +48,7 @@ import { Footer } from './components/Footer';
 import { VehicleComparisonModal } from './components/VehicleComparisonModal';
 import { ComparisonDock } from './components/ComparisonDock';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import {
   AppRoute,
   DashboardTab,
@@ -147,8 +158,17 @@ function MainAppContent() {
     'featured' | 'price-asc' | 'price-desc' | 'power-desc' | 'accel-asc' | 'mileage-asc'
   >('featured');
 
+  // Category Filter Tabs inside "Products in Stock"
+  const [activeCategoryTab, setActiveCategoryTab] = useState<PerformanceCategoryTab>('All');
+
   // Standalone Export Quote modal state
   const [exportQuoteOpen, setExportQuoteOpen] = useState(false);
+  const [quoteVehicleInterest, setQuoteVehicleInterest] = useState('');
+
+  const openExportQuoteModal = useCallback((vehicleName = '') => {
+    setQuoteVehicleInterest(vehicleName);
+    setExportQuoteOpen(true);
+  }, []);
 
   // Flash toast state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -249,6 +269,13 @@ function MainAppContent() {
     return null;
   }, [route]);
 
+  const activeStockCollection = useMemo(() => {
+    if (route.page === 'stock-collection') {
+      return getStockCollectionBySlug(route.slug) || null;
+    }
+    return null;
+  }, [route]);
+
   const comparisonModalOpen = route.page === 'compare';
   const seoInspectorOpen = route.page === 'seo';
   const legalModalMode: 'vat-terms' | 'privacy' | null =
@@ -271,10 +298,15 @@ function MainAppContent() {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
-    } else if (route.page === 'home' || route.page === 'export' || route.page === 'inventory') {
+    } else if (
+      route.page === 'home' ||
+      route.page === 'export' ||
+      route.page === 'inventory' ||
+      route.page === 'stock-collection'
+    ) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [route.page]);
+  }, [route.page, route.page === 'stock-collection' ? route.slug : '']);
 
   // Dynamic SEO title, description, canonical, hreflang & Vehicle JSON-LD per route
   useEffect(() => {
@@ -329,6 +361,16 @@ function MainAppContent() {
         description: selectedBlogPost.excerpt,
         path: getReviewPath(selectedBlogPost.slug),
         image: selectedBlogPost.coverImage,
+        locale,
+      });
+      return;
+    }
+
+    if (activeStockCollection) {
+      updateDocumentMeta({
+        title: activeStockCollection.title,
+        description: activeStockCollection.description,
+        path: activeStockCollection.path,
         locale,
       });
       return;
@@ -437,6 +479,7 @@ function MainAppContent() {
     selectedCarForOrder,
     selectedCarForInquiry,
     selectedBlogPost,
+    activeStockCollection,
     comparisonCarIds,
   ]);
 
@@ -552,10 +595,11 @@ function MainAppContent() {
     [pushRoute]
   );
 
-  // Available Makes
+  // Available Makes (existing showroom cars + new enthusiast performance stock)
   const availableMakes = useMemo(() => {
     const set = new Set<string>();
     CARS_DATA.forEach((c) => set.add(c.make));
+    PERFORMANCE_STOCK_ITEMS.forEach((item) => set.add(item.make));
     return Array.from(set).sort();
   }, []);
 
@@ -613,8 +657,42 @@ function MainAppContent() {
     sortBy,
   ]);
 
+  // Filtered 15 new in-stock enthusiast vehicles matching active category tab + search/make filters
+  const filteredPerformanceStock = useMemo(() => {
+    return PERFORMANCE_STOCK_ITEMS.filter((item) => {
+      if (activeCategoryTab !== 'All' && item.category !== activeCategoryTab) return false;
+      if (selectedMake !== 'ALL' && item.make !== selectedMake) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matches =
+          item.fullName.toLowerCase().includes(q) ||
+          item.make.toLowerCase().includes(q) ||
+          item.model.toLowerCase().includes(q) ||
+          item.variant.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q);
+        if (!matches) return false;
+      }
+      return true;
+    });
+  }, [activeCategoryTab, selectedMake, searchQuery]);
+
+  // Existing detailed cars also filtered by the active Category Tab
+  const categoryFilteredCars = useMemo(() => {
+    return filteredCars.filter((car) => matchesPerformanceCategory(car, activeCategoryTab));
+  }, [filteredCars, activeCategoryTab]);
+
+  const totalVisibleStockCount = filteredPerformanceStock.length + categoryFilteredCars.length;
+
+  const stockItemListJsonLd = useMemo(
+    () => buildStockItemListJsonLd(filteredPerformanceStock, categoryFilteredCars),
+    [filteredPerformanceStock, categoryFilteredCars]
+  );
+
+  // Available Makes (combined from existing cars + 15 new performance models)
   const resetFilters = () => {
     setSearchQuery('');
+    setActiveCategoryTab('All');
     setSelectedSegment('ALL');
     setSelectedRegion('ALL');
     setSelectedMake('ALL');
@@ -664,8 +742,9 @@ function MainAppContent() {
         t={t}
         onOpenAuth={() => pushRoute('/account')}
         onOpenDashboard={(tab) => handleOpenDashboard(tab || 'saved')}
-        onOpenExportQuote={() => setExportQuoteOpen(true)}
+        onOpenExportQuote={() => openExportQuoteModal('')}
         onScrollToSection={scrollToSection}
+        onNavigatePath={(path) => pushRoute(path)}
         searchQuery={searchQuery}
         onSearchChange={(q) => {
           setSearchQuery(q);
@@ -684,6 +763,19 @@ function MainAppContent() {
             onBrowseInventory={() => pushRoute('/inventory/')}
             onBackHome={() => scrollToSection('hero')}
             onSuccess={(msg) => showToast(msg)}
+          />
+        ) : route.page === 'stock-collection' && activeStockCollection ? (
+          <StockCollectionPage
+            collection={activeStockCollection}
+            allCars={CARS_DATA}
+            locale={locale}
+            comparisonCarIds={comparisonCarIds}
+            onToggleCompare={handleToggleCarComparison}
+            onSelectCar={handleSelectCarDetail}
+            onQuickInquire={handleSelectCarInquiry}
+            onQuickReserve={handleSelectCarOrder}
+            onRequestQuoteForPerformanceItem={(item) => openExportQuoteModal(item.fullName)}
+            onNavigate={(path) => pushRoute(path)}
           />
         ) : route.page === 'inventory' ? (
           <section id="inventory" className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
@@ -708,22 +800,22 @@ function MainAppContent() {
                   Used Sports Cars for Sale Across Europe
                 </h1>
                 <p className="text-sm sm:text-base text-neutral-300 mt-3 leading-relaxed">
-                  Browse inspected used sports cars for sale across Europe—including Audi RS6, Porsche Macan GTS, Ford Mustang, Honda Civic Type R, and custom EU sourcing for inspected Audi RS4 models. Every listing shows transparent EUR pricing, mileage, and VAT deductible or margin status, backed by our{' '}
+                  Browse inspected used sports cars and high-demand European performance models live in stock—including Audi RS6 Avant, BMW M3 Touring, Mercedes-AMG C63 S &amp; G63, Audi RS3, Porsche 911, and Audi R8 V10.{' '}
                   <a
                     href={withLocalePrefix('/eu-export-delivery/', locale)}
                     onClick={(e) => {
                       e.preventDefault();
                       pushRoute('/eu-export-delivery/');
                     }}
-                    className="text-amber-400 hover:text-amber-300 underline underline-offset-4 font-medium"
+                    className="text-amber-400 hover:text-amber-300 underline underline-offset-4 font-semibold"
                   >
-                    EU car export and delivery
+                    Need EU export &amp; enclosed delivery? View our export process
                   </a>{' '}
-                  service ({filteredCars.length} vehicles available).
+                  ({totalVisibleStockCount} vehicles in stock).
                 </p>
               </div>
 
-              {(selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
+              {(activeCategoryTab !== 'All' || selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
                 <button
                   type="button"
                   onClick={resetFilters}
@@ -733,6 +825,44 @@ function MainAppContent() {
                 </button>
               )}
             </div>
+
+            {/* Category Filter Tabs (Inside "Products in Stock") */}
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div
+                role="tablist"
+                aria-label="Filter in-stock vehicles by category"
+                className="flex items-center gap-1.5 p-1 bg-neutral-900 border border-neutral-800 rounded-xl overflow-x-auto max-w-full"
+              >
+                {PERFORMANCE_CATEGORY_TABS.map((tab) => {
+                  const isActive = activeCategoryTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCategoryTab(tab)}
+                      className={`px-3.5 py-2.5 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-amber-500 text-neutral-950'
+                          : 'text-neutral-300 hover:text-white hover:bg-neutral-800/80'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="text-xs text-neutral-400 tabular-nums whitespace-nowrap shrink-0">
+                {totalVisibleStockCount} In Stock
+              </span>
+            </div>
+
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(stockItemListJsonLd) }}
+            />
 
             <FilterBar
               selectedMake={selectedMake}
@@ -749,10 +879,10 @@ function MainAppContent() {
               sortBy={sortBy}
               onSortChange={setSortBy}
               onResetFilters={resetFilters}
-              resultsCount={filteredCars.length}
+              resultsCount={totalVisibleStockCount}
             />
 
-            {filteredCars.length === 0 ? (
+            {totalVisibleStockCount === 0 ? (
               <div className="p-12 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl">
                 <SlidersHorizontal className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
                 <h2 className="text-base font-bold text-white">No vehicles match your current filters</h2>
@@ -769,7 +899,14 @@ function MainAppContent() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredCars.map((car) => (
+                {filteredPerformanceStock.map((item) => (
+                  <PerformanceStockCard
+                    key={item.id}
+                    item={item}
+                    onViewDetailsOrBuy={(selected) => openExportQuoteModal(selected.fullName)}
+                  />
+                ))}
+                {categoryFilteredCars.map((car) => (
                   <CarCard
                     key={car.id}
                     car={car}
@@ -790,7 +927,7 @@ function MainAppContent() {
             <HeroSection
               t={t}
               onBrowseStock={() => pushRoute('/inventory/')}
-              onRequestExportQuote={() => setExportQuoteOpen(true)}
+              onRequestExportQuote={() => openExportQuoteModal('')}
             />
 
             {/* 6 Featured Vehicles in Plain Crawlable HTML with Vehicle JSON-LD */}
@@ -806,7 +943,7 @@ function MainAppContent() {
             <EuExportSection
               locale={locale}
               t={t}
-              onRequestExportQuote={() => setExportQuoteOpen(true)}
+              onRequestExportQuote={() => openExportQuoteModal('')}
               onOpenExportPage={() => pushRoute('/eu-export-delivery/')}
             />
 
@@ -854,25 +991,25 @@ function MainAppContent() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white font-display tracking-tight">
-                Complete European Stock ({filteredCars.length})
+                Products in Stock ({totalVisibleStockCount})
               </h2>
               <p className="text-sm text-neutral-400 mt-1">
-                Filter by make, engine type, EUR price, or VAT deductible status—with{' '}
+                Filter high-demand European performance cars by category, make, engine type, or EUR price.{' '}
                 <a
                   href={withLocalePrefix('/eu-export-delivery/', locale)}
                   onClick={(e) => {
                     e.preventDefault();
                     pushRoute('/eu-export-delivery/');
                   }}
-                  className="text-amber-400 hover:underline"
+                  className="text-amber-400 hover:underline font-medium"
                 >
-                  EU car export and delivery
-                </a>{' '}
-                available on every car.
+                  Need EU export &amp; enclosed delivery? View our export process
+                </a>
+                .
               </p>
             </div>
 
-            {(selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
+            {(activeCategoryTab !== 'All' || selectedSegment !== 'ALL' || selectedRegion !== 'ALL' || selectedMake !== 'ALL' || onlyVatDeductible) && (
               <button
                 type="button"
                 onClick={resetFilters}
@@ -882,6 +1019,44 @@ function MainAppContent() {
               </button>
             )}
           </div>
+
+          {/* Interactive Category Filter Tabs */}
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div
+              role="tablist"
+              aria-label="Filter in-stock vehicles by category"
+              className="flex items-center gap-1.5 p-1 bg-neutral-900 border border-neutral-800 rounded-xl overflow-x-auto max-w-full"
+            >
+              {PERFORMANCE_CATEGORY_TABS.map((tab) => {
+                const isActive = activeCategoryTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategoryTab(tab)}
+                    className={`px-3.5 py-2.5 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-amber-500 text-neutral-950'
+                        : 'text-neutral-300 hover:text-white hover:bg-neutral-800/80'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="text-xs text-neutral-400 tabular-nums whitespace-nowrap shrink-0">
+              {totalVisibleStockCount} In Stock
+            </span>
+          </div>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(stockItemListJsonLd) }}
+          />
 
           <FilterBar
             selectedMake={selectedMake}
@@ -898,10 +1073,10 @@ function MainAppContent() {
             sortBy={sortBy}
             onSortChange={setSortBy}
             onResetFilters={resetFilters}
-            resultsCount={filteredCars.length}
+            resultsCount={totalVisibleStockCount}
           />
 
-          {filteredCars.length === 0 ? (
+          {totalVisibleStockCount === 0 ? (
             <div className="p-12 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl">
               <SlidersHorizontal className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
               <h3 className="text-base font-bold text-white">No vehicles match your current filters</h3>
@@ -918,7 +1093,14 @@ function MainAppContent() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCars.map((car) => (
+              {filteredPerformanceStock.map((item) => (
+                <PerformanceStockCard
+                  key={item.id}
+                  item={item}
+                  onViewDetailsOrBuy={(selected) => openExportQuoteModal(selected.fullName)}
+                />
+              ))}
+              {categoryFilteredCars.map((car) => (
                 <CarCard
                   key={car.id}
                   car={car}
@@ -979,6 +1161,9 @@ function MainAppContent() {
       {/* Sticky Mobile Call & WhatsApp Bar */}
       <MobileBottomNav t={t} />
 
+      {/* Floating Desktop/Tablet WhatsApp Button */}
+      <FloatingWhatsAppButton />
+
       {/* URL-Synced Modals */}
       <CarDetailModal
         car={selectedCarForDetail}
@@ -1030,6 +1215,7 @@ function MainAppContent() {
         isOpen={exportQuoteOpen}
         onClose={() => setExportQuoteOpen(false)}
         onSuccess={(msg) => showToast(msg)}
+        initialVehicleInterest={quoteVehicleInterest}
       />
 
       <LegalModal

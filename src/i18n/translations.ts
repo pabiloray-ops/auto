@@ -2,6 +2,7 @@ import type { SupportedLocale } from '../config/site';
 
 export interface SiteTranslations {
   nav: {
+    home: string;
     inventory: string;
     exportDelivery: string;
     reviews: string;
@@ -55,6 +56,7 @@ export interface SiteTranslations {
 export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
   en: {
     nav: {
+      home: 'Home',
       inventory: 'Stock',
       exportDelivery: 'EU Export',
       reviews: 'Reviews',
@@ -114,6 +116,7 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
   },
   nl: {
     nav: {
+      home: 'Home',
       inventory: 'Voorraad',
       exportDelivery: 'EU Export',
       reviews: 'Reviews',
@@ -173,6 +176,7 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
   },
   de: {
     nav: {
+      home: 'Startseite',
       inventory: 'Bestand',
       exportDelivery: 'EU-Export',
       reviews: 'Bewertungen',
@@ -232,6 +236,7 @@ export const TRANSLATIONS: Record<SupportedLocale, SiteTranslations> = {
   },
   fr: {
     nav: {
+      home: 'Accueil',
       inventory: 'Stock',
       exportDelivery: 'Export UE',
       reviews: 'Avis',

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Send,
@@ -13,6 +13,7 @@ interface ExportQuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess?: (message: string) => void;
+  initialVehicleInterest?: string;
 }
 
 const EU_COUNTRIES = [
@@ -36,18 +37,25 @@ export const ExportQuoteModal: React.FC<ExportQuoteModalProps> = ({
   isOpen,
   onClose,
   onSuccess,
+  initialVehicleInterest = '',
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [destinationCountry, setDestinationCountry] = useState('Germany');
-  const [vehicleInterest, setVehicleInterest] = useState('');
+  const [vehicleInterest, setVehicleInterest] = useState(initialVehicleInterest);
   const [buyerType, setBuyerType] = useState<'Private (EUR Incl. / Margin)' | 'Business (0% Intra-EU VAT)'>(
     'Private (EUR Incl. / Margin)'
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setVehicleInterest(initialVehicleInterest);
+    }
+  }, [isOpen, initialVehicleInterest]);
 
   if (!isOpen) return null;
 

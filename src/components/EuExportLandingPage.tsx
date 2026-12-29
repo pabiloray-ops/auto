@@ -67,7 +67,7 @@ export const EU_EXPORT_SERVICE_SCHEMA: Record<string, unknown> = {
     '@type': 'AutoDealer',
     name: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
-    telephone: '+31-20-894-3100',
+    telephone: '+31-970-102-22666',
     email: SITE_CONFIG.email,
     address: {
       '@type': 'PostalAddress',

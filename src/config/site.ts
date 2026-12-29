@@ -22,9 +22,10 @@ export const SITE_CONFIG = {
   defaultTitle: 'Used and Performance Cars Europe | RS4 Cars',
   defaultDescription:
     'Buy performance cars in Europe at RS4 Cars. Inspected used and performance vehicles with transparent EUR pricing, export support, and EU-wide delivery.',
-  phoneDisplay: '+31 20 894 3100',
-  phoneHref: 'tel:+31208943100',
-  whatsappNumber: '31208943100',
+  phoneDisplay: '+31 970 102 22666',
+  phoneHref: 'tel:+3197010222666',
+  whatsappNumber: '3197010222666',
+  whatsappDisplay: '+31 970 102 22666',
   responseTimeNote: 'Replies within 1 hour',
   email: 'sales@rs4cars.com',
   address: {
@@ -93,7 +94,7 @@ export function buildAutoDealerJsonLd() {
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.siteUrl,
     description: SITE_CONFIG.defaultDescription,
-    telephone: '+31-20-894-3100',
+    telephone: '+31-970-102-22666',
     email: SITE_CONFIG.email,
     priceRange: '€€€€',
     currenciesAccepted: 'EUR',

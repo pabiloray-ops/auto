@@ -316,7 +316,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+31 20 894 3100"
+                placeholder="+31 970 102 22666"
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-white text-xs focus:border-amber-500 focus:outline-none font-mono"
                 required
               />

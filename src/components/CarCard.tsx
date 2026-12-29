@@ -14,6 +14,7 @@ import { Car } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { getCarPath, getCarInquirePath, getCarOrderPath, isModifiedClick } from '../utils/router';
 import { buildVehicleJsonLd, getDescriptiveCarAlt, SITE_CONFIG } from '../config/site';
+import { trackLeadEvent } from '../utils/tracking';
 
 interface CarCardProps {
   car: Car;
@@ -83,6 +84,10 @@ export const CarCard: React.FC<CarCardProps> = ({
         {/* Top Badges & Action Icons */}
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none">
           <div className="flex flex-wrap items-center gap-1 pointer-events-auto min-w-0">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold tracking-wide whitespace-nowrap">
+              In Stock
+            </span>
+
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-950/85 backdrop-blur-md border border-neutral-700/80 text-[11px] font-semibold text-white whitespace-nowrap">
               <span>{REGION_FLAGS[car.region] || '🌍'}</span>
               <span>{car.region}</span>
@@ -301,9 +306,16 @@ export const CarCard: React.FC<CarCardProps> = ({
             )}
             <a
               href={getCarPath(car.id)}
+              data-ga-event="stock_view_details_click"
+              data-ga-location="inventory_car_card"
+              data-ga-vehicle={`${car.year} ${car.name}`}
               onClick={(e) => {
                 if (isModifiedClick(e)) return;
                 e.preventDefault();
+                trackLeadEvent('stock_view_details_click', {
+                  location: 'inventory_car_card',
+                  vehicleName: `${car.year} ${car.name}`,
+                });
                 onSelectCar(car);
               }}
               className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap border border-neutral-700/70 flex items-center justify-center"
@@ -313,9 +325,16 @@ export const CarCard: React.FC<CarCardProps> = ({
             </a>
             <a
               href={getCarInquirePath(car.id)}
+              data-ga-event="export_quote_open"
+              data-ga-location="inventory_car_card"
+              data-ga-vehicle={`${car.year} ${car.name}`}
               onClick={(e) => {
                 if (isModifiedClick(e)) return;
                 e.preventDefault();
+                trackLeadEvent('export_quote_open', {
+                  location: 'inventory_car_card',
+                  vehicleName: `${car.year} ${car.name}`,
+                });
                 onQuickInquire(car);
               }}
               className="px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition-colors whitespace-nowrap flex items-center justify-center"
@@ -325,9 +344,16 @@ export const CarCard: React.FC<CarCardProps> = ({
             </a>
             <a
               href={getCarOrderPath(car.id)}
+              data-ga-event="stock_view_details_click"
+              data-ga-location="inventory_car_card_buy"
+              data-ga-vehicle={`${car.year} ${car.name}`}
               onClick={(e) => {
                 if (isModifiedClick(e)) return;
                 e.preventDefault();
+                trackLeadEvent('stock_view_details_click', {
+                  location: 'inventory_car_card_buy',
+                  vehicleName: `${car.year} ${car.name}`,
+                });
                 onQuickReserve(car);
               }}
               className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold flex items-center justify-center gap-1 shadow-md shadow-amber-500/15 transition-all whitespace-nowrap"

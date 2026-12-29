@@ -131,13 +131,13 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() =>
                     trackLeadEvent('whatsapp_click', {
                       location: 'footer',
-                      label: 'WhatsApp Sales Desk',
+                      label: `WhatsApp ${SITE_CONFIG.whatsappDisplay}`,
                     })
                   }
-                  className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+                  className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors tabular-nums"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp Sales Desk</span>
+                  <span>WhatsApp: {SITE_CONFIG.whatsappDisplay}</span>
                 </a>
               </li>
             </ul>
