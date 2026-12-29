@@ -248,14 +248,11 @@ function main() {
   ];
 
   const performanceStockModels = [
-    ['Audi RS6 Avant (C7 / C8)', 'Audi', 'stock-audi-rs6-avant-c7-c8', 'Fast Wagons & Sedans'],
     ['BMW M3 Touring (G81) & M340i Touring', 'BMW', 'stock-bmw-m3-touring-m340i', 'Fast Wagons & Sedans'],
     ['Mercedes-AMG C63 S (W205 V8) & E63 S Estate', 'Mercedes-AMG', 'stock-mercedes-amg-c63s-e63s-estate', 'Fast Wagons & Sedans'],
     ['Porsche Panamera Sport Turismo / Taycan Cross Turismo', 'Porsche', 'stock-porsche-panamera-taycan-turismo', 'Fast Wagons & Sedans'],
     ['Audi RS Q8 / SQ8 / RS Q3', 'Audi', 'stock-audi-rsq8-sq8-rsq3', 'Performance SUVs'],
-    ['BMW X3 M / X5 M Competition', 'BMW', 'stock-bmw-x3m-x5m-competition', 'Performance SUVs'],
     ['Mercedes-AMG G63 & GLC 63 S', 'Mercedes-AMG', 'stock-mercedes-amg-g63-glc63s', 'Performance SUVs'],
-    ['Porsche Macan GTS / Cayenne GTS', 'Porsche', 'stock-porsche-macan-cayenne-gts', 'Performance SUVs'],
     ['Volkswagen Golf R / GTI Clubsport', 'Volkswagen', 'stock-vw-golf-r-gti-clubsport', 'Hot Hatches'],
     ['Audi RS3 Sportback / Sedan (8V & 8Y)', 'Audi', 'stock-audi-rs3-sportback-sedan', 'Hot Hatches'],
     ['Mercedes-AMG A45 S', 'Mercedes-AMG', 'stock-mercedes-amg-a45-s', 'Hot Hatches'],

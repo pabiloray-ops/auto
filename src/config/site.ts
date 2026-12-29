@@ -1,4 +1,5 @@
 import type { Car } from '../types';
+import { BUYER_REVIEWS } from '../data/buyerReviews';
 
 export type SupportedLocale = 'en' | 'nl' | 'de' | 'fr';
 
@@ -135,6 +136,24 @@ export function buildAutoDealerJsonLd() {
       reviewCount: SITE_CONFIG.googleRating.reviewCount,
       bestRating: 5,
     },
+    review: BUYER_REVIEWS.map((r) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: r.name,
+      },
+      datePublished: r.dateIso,
+      reviewBody: r.quote,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: r.rating,
+        bestRating: 5,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: r.source,
+      },
+    })),
   };
 }
 

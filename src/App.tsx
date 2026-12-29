@@ -23,6 +23,10 @@ import {
   buildStockItemListJsonLd,
   type PerformanceCategoryTab,
 } from './data/performanceStock';
+import {
+  PERFORMANCE_STOCK_CARS,
+  performanceItemToCar,
+} from './data/performanceStockAsCars';
 import { StockCollectionPage } from './components/StockCollectionPage';
 import { getStockCollectionBySlug } from './data/stockCollections';
 import { EuExportSection } from './components/EuExportSection';
@@ -120,6 +124,8 @@ function getInitialFilters(route: AppRoute) {
   };
 }
 
+const ALL_CARS_DATA: Car[] = [...CARS_DATA, ...PERFORMANCE_STOCK_CARS];
+
 function MainAppContent() {
   const { isAuthenticated } = useAuth();
   const [route, setRoute] = useState<AppRoute>(getInitialRoute);
@@ -140,7 +146,7 @@ function MainAppContent() {
   const [comparisonCarIds, setComparisonCarIds] = useState<string[]>(() => {
     const initial = getInitialRoute();
     if (initial.page === 'compare' && initial.carIds.length > 0) {
-      return initial.carIds.filter((id) => CARS_DATA.some((c) => c.id === id));
+      return initial.carIds.filter((id) => ALL_CARS_DATA.some((c) => c.id === id));
     }
     return [];
   });
@@ -223,7 +229,7 @@ function MainAppContent() {
       setLocale(extractLocaleFromPath(window.location.pathname));
 
       if (next.page === 'compare' && next.carIds.length > 0) {
-        setComparisonCarIds(next.carIds.filter((id) => CARS_DATA.some((c) => c.id === id)));
+        setComparisonCarIds(next.carIds.filter((id) => ALL_CARS_DATA.some((c) => c.id === id)));
       }
 
       if (next.page === 'inventory') {
@@ -243,21 +249,21 @@ function MainAppContent() {
   // Derived active entities from the current URL route
   const selectedCarForDetail = useMemo(() => {
     if (route.page === 'car-detail') {
-      return CARS_DATA.find((c) => c.id === route.carId) || null;
+      return ALL_CARS_DATA.find((c) => c.id === route.carId) || null;
     }
     return null;
   }, [route]);
 
   const selectedCarForOrder = useMemo(() => {
     if (route.page === 'car-order') {
-      return CARS_DATA.find((c) => c.id === route.carId) || null;
+      return ALL_CARS_DATA.find((c) => c.id === route.carId) || null;
     }
     return null;
   }, [route]);
 
   const selectedCarForInquiry = useMemo(() => {
     if (route.page === 'car-inquire') {
-      return CARS_DATA.find((c) => c.id === route.carId) || null;
+      return ALL_CARS_DATA.find((c) => c.id === route.carId) || null;
     }
     return null;
   }, [route]);
@@ -485,7 +491,7 @@ function MainAppContent() {
 
   // Comparison helpers
   const comparisonCars = useMemo(() => {
-    return CARS_DATA.filter((car) => comparisonCarIds.includes(car.id));
+    return ALL_CARS_DATA.filter((car) => comparisonCarIds.includes(car.id));
   }, [comparisonCarIds]);
 
   const handleToggleCarComparison = (car: Car) => {
@@ -774,7 +780,7 @@ function MainAppContent() {
             onSelectCar={handleSelectCarDetail}
             onQuickInquire={handleSelectCarInquiry}
             onQuickReserve={handleSelectCarOrder}
-            onRequestQuoteForPerformanceItem={(item) => openExportQuoteModal(item.fullName)}
+            onRequestQuoteForPerformanceItem={(item) => handleSelectCarDetail(performanceItemToCar(item))}
             onNavigate={(path) => pushRoute(path)}
           />
         ) : route.page === 'inventory' ? (
@@ -903,7 +909,7 @@ function MainAppContent() {
                   <PerformanceStockCard
                     key={item.id}
                     item={item}
-                    onViewDetailsOrBuy={(selected) => openExportQuoteModal(selected.fullName)}
+                    onViewDetailsOrBuy={(selected) => handleSelectCarDetail(performanceItemToCar(selected))}
                   />
                 ))}
                 {categoryFilteredCars.map((car) => (
@@ -1097,7 +1103,7 @@ function MainAppContent() {
                 <PerformanceStockCard
                   key={item.id}
                   item={item}
-                  onViewDetailsOrBuy={(selected) => openExportQuoteModal(selected.fullName)}
+                  onViewDetailsOrBuy={(selected) => handleSelectCarDetail(performanceItemToCar(selected))}
                 />
               ))}
               {categoryFilteredCars.map((car) => (
@@ -1184,7 +1190,7 @@ function MainAppContent() {
         isOpen={comparisonModalOpen}
         onClose={() => closeOverlayRoute('/inventory/')}
         comparisonCars={comparisonCars}
-        allCars={CARS_DATA}
+        allCars={ALL_CARS_DATA}
         onAddCar={handleAddCarToComparison}
         onRemoveCar={handleRemoveCarFromComparison}
         onClearAll={handleClearComparison}

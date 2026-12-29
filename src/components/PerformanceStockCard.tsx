@@ -34,10 +34,30 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
     `Hello RS4 Cars, I am interested in the in-stock ${item.fullName}. Please send pricing, mileage, photos, and EU export details.`
   );
 
+  const handleOpenDetails = () => {
+    trackLeadEvent('stock_view_details_click', {
+      location: 'inventory_stock_card',
+      label: item.fullName,
+      vehicleName: item.fullName,
+      category: item.category,
+    });
+    onViewDetailsOrBuy(item);
+  };
+
   return (
     <article
       id={item.id}
-      className="group bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col"
+      role="button"
+      tabIndex={0}
+      aria-label={`View full details for ${item.fullName}`}
+      onClick={handleOpenDetails}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenDetails();
+        }
+      }}
+      className="group cursor-pointer bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col"
     >
       <script
         type="application/ld+json"
@@ -121,9 +141,9 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
             {item.make}
           </p>
 
-          <h3 className="text-base sm:text-lg font-bold text-white mt-1 leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors mt-1 leading-snug">
             {item.model}{' '}
-            <span className="text-neutral-300 font-semibold">{item.variant}</span>
+            <span className="text-neutral-300 group-hover:text-amber-300/90 font-semibold">{item.variant}</span>
           </h3>
 
           {/* Editable Placeholder Spec Fields: Year, Mileage, Price (EUR), VAT/Margin */}
@@ -167,18 +187,13 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
             data-ga-location="inventory_stock_card"
             data-ga-vehicle={item.fullName}
             data-ga-category={item.category}
-            onClick={() => {
-              trackLeadEvent('stock_view_details_click', {
-                location: 'inventory_stock_card',
-                label: item.fullName,
-                vehicleName: item.fullName,
-                category: item.category,
-              });
-              onViewDetailsOrBuy(item);
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpenDetails();
             }}
             className="flex-1 inline-flex items-center justify-center gap-1 px-3.5 py-2.5 min-h-[42px] rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer"
           >
-            <span>View Details / Buy</span>
+            <span>View Details</span>
             <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           </button>
 
@@ -190,14 +205,15 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
             data-ga-location="inventory_stock_card"
             data-ga-vehicle={item.fullName}
             data-ga-category={item.category}
-            onClick={() =>
+            onClick={(e) => {
+              e.stopPropagation();
               trackLeadEvent('stock_whatsapp_click', {
                 location: 'inventory_stock_card',
                 label: item.fullName,
                 vehicleName: item.fullName,
                 category: item.category,
-              })
-            }
+              });
+            }}
             className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg bg-neutral-800 hover:bg-emerald-600 border border-neutral-700 hover:border-emerald-500 text-white text-xs font-semibold whitespace-nowrap transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5 shrink-0" />

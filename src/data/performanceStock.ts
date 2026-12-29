@@ -1,12 +1,15 @@
-import rs6AvantImg from '../assets/images/rs6_front_blue_1793889674947.jpg';
 import bmwM3TouringImg from '../assets/images/stock_bmw_m3_touring_1798404037515.jpg';
 import amgC63EstateImg from '../assets/images/stock_amg_c63_estate_1798404037465.jpg';
-import bmwX5Img from '../assets/images/bmw_x5_50e_1789008795438.jpg';
 import amgG63Img from '../assets/images/stock_amg_g63_1798404037446.jpg';
-import porscheMacanGtsImg from '../assets/images/porsche_macan_gts_1789008776245.jpg';
 import audiRs3Img from '../assets/images/stock_audi_rs3_sportback_1798404038344.jpg';
 import porsche911Img from '../assets/images/stock_porsche_911_992_1798404038476.jpg';
 import audiR8Img from '../assets/images/stock_audi_r8_v10_1798404038546.jpg';
+import porschePanameraImg from '../assets/images/stock_porsche_panamera_turismo_1798514600390.jpg';
+import audiRsq8Img from '../assets/images/stock_audi_rsq8_suv_1798514601019.jpg';
+import vwGolfRImg from '../assets/images/stock_vw_golf_r_1798514601612.jpg';
+import amgA45sImg from '../assets/images/stock_amg_a45s_hatch_1798514600580.jpg';
+import toyotaGrYarisImg from '../assets/images/stock_toyota_gr_yaris_1798514602492.jpg';
+import bmwM4CompImg from '../assets/images/stock_bmw_m4_competition_1798514602342.jpg';
 import { SITE_CONFIG } from '../config/site';
 import type { Car } from '../types';
 
@@ -38,6 +41,15 @@ export interface PerformanceStockItem {
   imageAlt: string;
   silhouette: StockSilhouette;
   chassisLabel: string;
+  // Detailed modal specs (reference model specifications)
+  engine: string;
+  powerOutput: string;
+  acceleration: string;
+  drivetrain: string;
+  transmission: string;
+  hubLocation: string;
+  highlights: string[];
+  exportDetails: string[];
 }
 
 export const PERFORMANCE_CATEGORY_TABS: PerformanceCategoryTab[] = [
@@ -50,24 +62,6 @@ export const PERFORMANCE_CATEGORY_TABS: PerformanceCategoryTab[] = [
 
 export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
   // Category: Fast Wagons & Sedans
-  {
-    id: 'stock-audi-rs6-avant-c7-c8',
-    category: 'Fast Wagons & Sedans',
-    make: 'Audi',
-    model: 'RS6 Avant',
-    variant: '(C7 / C8)',
-    fullName: 'Audi RS6 Avant (C7 / C8)',
-    description:
-      "One of Europe's most searched performance wagons with commanding power and everyday practicality.",
-    year: 'TBD', // EDIT: e.g. '2024'
-    mileageKm: 'TBD km', // EDIT: e.g. '14,500 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€129,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    image: rs6AvantImg,
-    imageAlt: 'Audi RS6 Avant C8 performance wagon',
-    silhouette: 'wagon',
-    chassisLabel: 'C7 / C8',
-  },
   {
     id: 'stock-bmw-m3-touring-m340i',
     category: 'Fast Wagons & Sedans',
@@ -85,6 +79,24 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'BMW M3 Touring G81 performance wagon front three-quarter view',
     silhouette: 'wagon',
     chassisLabel: 'G81 / G21',
+    engine: '3.0L TwinPower Turbo Inline-6 (S58 / B58)',
+    powerOutput: '374 – 510 hp',
+    acceleration: '3.6 – 4.5 s (0–100 km/h)',
+    drivetrain: 'M xDrive AWD (2WD Mode on M3)',
+    transmission: '8-speed M Steptronic Automatic',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'BMW Curved Display with M Head-Up Display & Live Telemetry',
+      'M Carbon Bucket Seats / Heated Merino Leather Interior',
+      'Adaptive M Suspension & Active M Differential',
+      'Verified Paint-Depth & BMW Digital Service History',
+    ],
+    exportDetails: [
+      'Complete EU registration & COC paperwork prepared prior to handover',
+      'Fast B2B net export invoice or private margin purchase',
+      'Live WhatsApp video walkaround & cold-start clip on request',
+      'Insured EU-wide enclosed or open carrier delivery',
+    ],
   },
   {
     id: 'stock-mercedes-amg-c63s-e63s-estate',
@@ -103,6 +115,24 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'Mercedes-AMG C63 S W205 V8 estate performance wagon',
     silhouette: 'wagon',
     chassisLabel: 'W205 / S213',
+    engine: '4.0L Handcrafted Biturbo V8 (M177)',
+    powerOutput: '510 – 612 hp',
+    acceleration: '3.5 – 4.1 s (0–100 km/h)',
+    drivetrain: 'RWD (C63 S) / 4MATIC+ (E63 S)',
+    transmission: 'AMG SPEEDSHIFT MCT 9G',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'AMG Performance Switchable Exhaust System',
+      'Burmester Surround Sound & Panoramic Glass Roof',
+      'AMG Ride Control+ Suspension & Performance Seats',
+      'Complete Mercedes-Benz Digital Service Record',
+    ],
+    exportDetails: [
+      'Full RDW deregistration & EU COC documentation handled',
+      'Export plates ready for same-day European drive-away',
+      'Transparent EUR contract with zero hidden fees',
+      'Enclosed transport available to DE, FR, AT, CH, IT & SE',
+    ],
   },
   {
     id: 'stock-porsche-panamera-taycan-turismo',
@@ -117,9 +147,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '19,000 km'
     priceEur: '€ TBD', // EDIT: e.g. '€94,500'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'Porsche Panamera Sport Turismo and Taycan Cross Turismo performance wagon',
+    image: porschePanameraImg,
+    imageAlt: 'Porsche Panamera Sport Turismo chalk grey luxury performance wagon front three-quarter view',
     silhouette: 'wagon',
     chassisLabel: '971 / J1',
+    engine: 'Twin-Turbo V6/V8 Hybrid or Dual-Motor EV',
+    powerOutput: '462 – 761 hp',
+    acceleration: '2.9 – 4.4 s (0–100 km/h)',
+    drivetrain: 'All-Wheel Drive (PTM)',
+    transmission: '8-speed PDK / 2-speed EV Drive',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'Sport Chrono Package & Adaptive Air Suspension (PASM)',
+      'Rear-Axle Steering & Porsche Ceramic Composite Option',
+      'BOSE / Burmester Audio & Soft-Close Doors',
+      'Porsche Service History & Battery State-of-Health Check',
+    ],
+    exportDetails: [
+      'Official EU COC & WLTP emissions sheet for national tax calculation',
+      'High-voltage battery health certificate for hybrid / EV specs',
+      'Zero-hassle cross-border VAT / Margin invoicing',
+      'Enclosed insured carrier straight to your address in Europe',
+    ],
   },
 
   // Category: Performance SUVs
@@ -136,27 +185,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '11,000 km'
     priceEur: '€ TBD', // EDIT: e.g. '€134,900'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'Audi RS Q8 SQ8 and RS Q3 flagship performance SUV',
+    image: audiRsq8Img,
+    imageAlt: 'Audi RS Q8 Daytona grey flagship performance SUV front three-quarter view',
     silhouette: 'suv',
     chassisLabel: 'RS Q8 / RS Q3',
-  },
-  {
-    id: 'stock-bmw-x3m-x5m-competition',
-    category: 'Performance SUVs',
-    make: 'BMW',
-    model: 'X3 M / X5 M',
-    variant: 'Competition',
-    fullName: 'BMW X3 M / X5 M Competition',
-    description:
-      'Consistently popular across Western and Northern Europe.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '22,400 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€104,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    image: bmwX5Img,
-    imageAlt: 'BMW X5 M Competition black luxury performance SUV',
-    silhouette: 'suv',
-    chassisLabel: 'F97 / F95',
+    engine: '4.0L Twin-Turbo V8 / 2.5L TFSI 5-Cyl',
+    powerOutput: '400 – 600 hp',
+    acceleration: '3.8 – 4.5 s (0–100 km/h)',
+    drivetrain: 'quattro All-Wheel Drive',
+    transmission: '8-speed Tiptronic / 7-speed S tronic',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      '23-inch Forged Wheels & RS Sport Exhaust (RS Q8 / SQ8)',
+      'Adaptive Air Suspension & All-Wheel Steering',
+      'Panoramic Sunroof, Head-Up Display & 360° Cameras',
+      'Verified Non-Accident History & Multi-Point Inspection',
+    ],
+    exportDetails: [
+      'EU COC & RDW export clearance prepared within 24 hours',
+      'Temporary transit plates with valid EU liability insurance',
+      'Clear B2B net export option on VAT-qualifying chassis',
+      'Door-to-door enclosed or multi-car EU delivery',
+    ],
   },
   {
     id: 'stock-mercedes-amg-g63-glc63s',
@@ -175,26 +225,25 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'Mercedes-AMG G63 black luxury performance SUV showroom view',
     silhouette: 'suv',
     chassisLabel: 'W463A / X253',
+    engine: '4.0L Handcrafted Biturbo V8 (M177)',
+    powerOutput: '510 – 585 hp',
+    acceleration: '3.8 – 4.5 s (0–100 km/h)',
+    drivetrain: 'AMG Performance 4MATIC AWD',
+    transmission: 'AMG SPEEDSHIFT TCT 9G / MCT 9G',
+    hubLocation: 'Rotterdam Port Logistics Hub (Waalhaven)',
+    highlights: [
+      'G Manufaktur Nappa Leather & Burmester 3D Audio',
+      '22-inch Forged AMG Cross-Spoke Wheels & Red Calipers',
+      'Night Package, 360° Camera & Adaptive Dampers',
+      'Clean Provenance & Comprehensive Pre-Delivery Check',
+    ],
+    exportDetails: [
+      'Fully enclosed high-value insured transport across Europe',
+      'Customs, T1/EUR.1 & EU COC support for EU and non-EU buyers',
+      'Private fly-in pickup from Schiphol Airport (15 min away)',
+      'Clear VAT / Margin breakdown provided before reservation',
+    ],
   },
-  {
-    id: 'stock-porsche-macan-cayenne-gts',
-    category: 'Performance SUVs',
-    make: 'Porsche',
-    model: 'Macan GTS / Cayenne GTS',
-    variant: 'GTS Sport',
-    fullName: 'Porsche Macan GTS / Cayenne GTS',
-    description:
-      'Sharp-handling daily drivers favored by enthusiasts.',
-    year: 'TBD', // EDIT: e.g. '2024'
-    mileageKm: 'TBD km', // EDIT: e.g. '9,800 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€92,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    image: porscheMacanGtsImg,
-    imageAlt: 'Porsche Macan GTS performance SUV front view',
-    silhouette: 'suv',
-    chassisLabel: '95B / E3',
-  },
-
   // Category: Hot Hatches
   {
     id: 'stock-vw-golf-r-gti-clubsport',
@@ -209,9 +258,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '12,000 km'
     priceEur: '€ TBD', // EDIT: e.g. '€49,900'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'Volkswagen Golf R and GTI Clubsport performance hot hatch',
+    image: vwGolfRImg,
+    imageAlt: 'Volkswagen Golf R Lapiz blue performance hot hatch front three-quarter view',
     silhouette: 'hatch',
     chassisLabel: 'Mk7.5 / Mk8',
+    engine: '2.0L TSI Turbo Inline-4 (EA888)',
+    powerOutput: '300 – 333 hp',
+    acceleration: '4.6 – 5.6 s (0–100 km/h)',
+    drivetrain: '4MOTION AWD (Golf R) / FWD LSD (GTI CS)',
+    transmission: '7-speed DSG Dual-Clutch Automatic',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'R-Performance Torque Vectoring / Akrapovič Exhaust Option',
+      'IQ.LIGHT Matrix LED Headlights & DCC Adaptive Chassis',
+      'Digital Cockpit Pro & Heated Sport Bucket Seats',
+      'Inspected Mileage, Chassis & Service History Report',
+    ],
+    exportDetails: [
+      'Easy EU registration with official VW Certificate of Conformity',
+      'Cost-effective open or enclosed transport across Europe',
+      'Same-day export plate arrangement for personal pickup',
+      'Transparent EUR price quote including optional delivery',
+    ],
   },
   {
     id: 'stock-audi-rs3-sportback-sedan',
@@ -230,6 +298,24 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'Audi RS3 Sportback 8Y dark grey performance hot hatch',
     silhouette: 'hatch',
     chassisLabel: '8V / 8Y',
+    engine: '2.5L TFSI Turbo Inline-5 (EA855 evo)',
+    powerOutput: '400 hp / 500 Nm',
+    acceleration: '3.8 s (0–100 km/h)',
+    drivetrain: 'quattro AWD with RS Torque Splitter',
+    transmission: '7-speed S tronic Dual-Clutch',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'Iconic 5-Cylinder Sound & Optional RS Sport Exhaust',
+      'RS Adaptive Suspension, Ceramic Brake Option & Matrix LED',
+      'Virtual Cockpit Plus & Fine Nappa Honeycomb RS Seats',
+      'Verified Paint Thickness & Full Audi Maintenance Record',
+    ],
+    exportDetails: [
+      'EU COC & RDW export clearance handled by our in-house desk',
+      'Temporary transit plates ready for European road trips home',
+      'VAT / Margin invoice status clearly verified per unit',
+      'Fast WhatsApp video walkthrough & cold-start audio clip',
+    ],
   },
   {
     id: 'stock-mercedes-amg-a45-s',
@@ -244,9 +330,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '18,200 km'
     priceEur: '€ TBD', // EDIT: e.g. '€59,900'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'Mercedes-AMG A45 S 4MATIC+ compact performance hot hatch',
+    image: amgA45sImg,
+    imageAlt: 'Mercedes-AMG A45 S 4MATIC+ matte grey performance hot hatch front three-quarter view',
     silhouette: 'hatch',
     chassisLabel: 'W177',
+    engine: '2.0L Handcrafted Turbo Inline-4 (M139)',
+    powerOutput: '421 hp / 500 Nm',
+    acceleration: '3.9 s (0–100 km/h)',
+    drivetrain: 'AMG Performance 4MATIC+ (Drift Mode)',
+    transmission: 'AMG SPEEDSHIFT DCT 8G',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'AMG Aerodynamics Package & 19-inch Forged Cross-Spoke Wheels',
+      'AMG Performance Seats, MBUX Track Pace & Burmester Audio',
+      'MULTIBEAM LED Headlights & Panoramic Sliding Sunroof',
+      'Full Mercedes-Benz Service & Multi-Point Inspection Check',
+    ],
+    exportDetails: [
+      'COC & export registration documents included for EU buyers',
+      'Direct insured delivery to DE, FR, BE, AT, ES, IT & Nordics',
+      'No hidden dealer preparation or export handling surprises',
+      'Private showroom viewing or live WhatsApp walkaround',
+    ],
   },
   {
     id: 'stock-toyota-gr-yaris',
@@ -261,9 +366,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '9,500 km'
     priceEur: '€ TBD', // EDIT: e.g. '€44,900'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'Toyota GR Yaris rally-bred performance hot hatch',
+    image: toyotaGrYarisImg,
+    imageAlt: 'Toyota GR Yaris pearl white rally-bred performance hot hatch front three-quarter view',
     silhouette: 'hatch',
     chassisLabel: 'GXPA16',
+    engine: '1.6L Turbo Inline-3 (G16E-GTS)',
+    powerOutput: '261 – 280 hp',
+    acceleration: '5.2 – 5.5 s (0–100 km/h)',
+    drivetrain: 'GR-FOUR Variable AWD (Torsen LSDs)',
+    transmission: '6-speed Manual / 8-speed GR-DAT',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'High Performance / Circuit Pack with Front & Rear Torsen LSDs',
+      'Forged BBS 18-inch Alloy Wheels & Forged Carbon-Fiber Roof',
+      'Red 4-Piston Brakes, Alcantara Sport Seats & Dual-Zone AC',
+      'Original Unmodified Specification & Full Toyota History',
+    ],
+    exportDetails: [
+      'EU Certificate of Conformity ready for fast registration',
+      'Ideal enthusiast import with competitive EU delivery pricing',
+      'Clear paint-depth & underbody inspection photos available',
+      'Reserve online or verify live via WhatsApp video call',
+    ],
   },
 
   // Category: Sports Cars & Coupes
@@ -284,6 +408,24 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'Porsche 911 992 Carrera GTS agate grey sports coupe',
     silhouette: 'coupe',
     chassisLabel: '991 / 992',
+    engine: '3.0L Twin-Turbo / 4.0L Naturally Aspirated Flat-6',
+    powerOutput: '385 – 510 hp',
+    acceleration: '3.2 – 4.0 s (0–100 km/h)',
+    drivetrain: 'Rear-Wheel Drive / Carrera 4 AWD',
+    transmission: '8-speed PDK / 7-speed Manual',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'Sport Chrono Package, Sport Exhaust & PASM Sport Suspension',
+      'Matrix LED Headlights, Front-Axle Lift & BOSE Audio',
+      '18-Way Adaptive Sport Seats Plus / Carbon Bucket Option',
+      'Full Porsche Centre History & Over-Rev / DME Check',
+    ],
+    exportDetails: [
+      'Climate-protected enclosed transporter across all of Europe',
+      'Complete EU COC, provenance dossier & export invoice',
+      'Private airport transfer from Schiphol for in-person viewing',
+      'Insured cross-border handover with transparent EUR terms',
+    ],
   },
   {
     id: 'stock-bmw-m2-m4-competition',
@@ -298,9 +440,28 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     mileageKm: 'TBD km', // EDIT: e.g. '14,000 km'
     priceEur: '€ TBD', // EDIT: e.g. '€86,900'
     vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
-    imageAlt: 'BMW M2 F87 G87 and M4 Competition performance coupe',
+    image: bmwM4CompImg,
+    imageAlt: 'BMW M4 Competition Isle of Man green performance coupe front three-quarter view',
     silhouette: 'coupe',
     chassisLabel: 'F87 / G87 / G82',
+    engine: '3.0L TwinPower Turbo Inline-6 (S55 / S58)',
+    powerOutput: '410 – 510 hp',
+    acceleration: '3.5 – 4.2 s (0–100 km/h)',
+    drivetrain: 'RWD / M xDrive AWD',
+    transmission: '8-speed M Steptronic / 6-speed Manual',
+    hubLocation: 'Amsterdam Central Hub (Arena Boulevard)',
+    highlights: [
+      'M Carbon Roof, M Carbon Exterior & M Driver’s Package',
+      'Forged Double-Spoke Wheels & Carbon-Ceramic Brake Option',
+      'Adaptive M Chassis, Active M Differential & Head-Up Display',
+      'Verified Non-Accident Bodywork & Complete BMW History',
+    ],
+    exportDetails: [
+      'Full EU COC & Dutch RDW export paperwork prepared in-house',
+      'Transit plates with European coverage issued same day',
+      'Door-to-door enclosed delivery across Europe in 3–5 days',
+      'Cold-start clip & live walkaround via WhatsApp anytime',
+    ],
   },
   {
     id: 'stock-audi-r8-v10',
@@ -319,6 +480,24 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     imageAlt: 'Audi R8 V10 Performance coupe dark grey showroom view',
     silhouette: 'coupe',
     chassisLabel: 'Type 4S',
+    engine: '5.2L Naturally Aspirated V10 (FSI)',
+    powerOutput: '570 – 620 hp',
+    acceleration: '3.1 – 3.4 s (0–100 km/h)',
+    drivetrain: 'quattro Permanent All-Wheel Drive',
+    transmission: '7-speed S tronic Dual-Clutch',
+    hubLocation: 'Rotterdam Port Logistics Hub (Waalhaven)',
+    highlights: [
+      'Carbon-Ceramic Brakes & Carbon Fiber Sideblades / Aero',
+      'Bang & Olufsen Sound, Laser Headlights & Sport Exhaust',
+      'Quilted Fine Nappa Leather R8 Bucket Seats & Virtual Cockpit',
+      'Collector-Grade Provenance & Complete Audi Service File',
+    ],
+    exportDetails: [
+      'Dedicated single-car enclosed insured EU transport',
+      'Full EU COC, customs & export documentation managed end-to-end',
+      'Discreet private viewing by appointment near Schiphol Airport',
+      'Direct WhatsApp specialist line for high-value inquiries',
+    ],
   },
 ];
 

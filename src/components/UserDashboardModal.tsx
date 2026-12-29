@@ -19,6 +19,7 @@ import { Car, DealerInquiry, ReservationTransaction } from '../types';
 import { getDescriptiveCarAlt } from '../config/site';
 import { useAuth } from '../context/AuthContext';
 import { CARS_DATA } from '../data/cars';
+import { PERFORMANCE_STOCK_CARS } from '../data/performanceStockAsCars';
 
 interface UserDashboardModalProps {
   isOpen: boolean;
@@ -44,7 +45,7 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
 
   if (!isOpen || !user) return null;
 
-  const savedCars = CARS_DATA.filter((c) => user.savedCarIds.includes(c.id));
+  const savedCars = [...CARS_DATA, ...PERFORMANCE_STOCK_CARS].filter((c) => user.savedCarIds.includes(c.id));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in">
