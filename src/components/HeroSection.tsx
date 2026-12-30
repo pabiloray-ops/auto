@@ -36,36 +36,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <>
       <section
         id="hero"
-        className="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden border-b border-neutral-800/80"
+        className="relative w-full bg-neutral-950 md:min-h-[580px] lg:min-h-[620px] flex flex-col md:flex-row md:items-center overflow-hidden border-b border-neutral-800/80"
       >
-        {/* Full-bleed Hero Photography & Measured Contrast Scrim */}
-        <div className="absolute inset-0 z-0">
+        {/* Hero Photography: clean unobstructed showcase on mobile, full-bleed backdrop on md+ */}
+        <div className="relative w-full aspect-[3/2] max-h-[380px] md:max-h-none md:aspect-auto md:absolute md:inset-0 z-0 overflow-hidden bg-neutral-950">
           <img
             src={heroBmwImage}
             alt="Black BMW performance coupe front three-quarter view at RS4 Cars Europe"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
+            loading="eager"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[center_72%] md:object-[center_60%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/92 via-neutral-950/70 to-neutral-950/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-neutral-950/45" />
+          {/* Mobile: subtle bottom fade blending the road cleanly into the dark copy area */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-neutral-950 via-neutral-950/35 to-transparent md:hidden" />
+          {/* Desktop: measured contrast scrims for legible left-aligned typography */}
+          <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-r from-neutral-950/92 via-neutral-950/70 to-neutral-950/30" />
+          <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-neutral-950/40" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-10 md:py-20 w-full">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium text-amber-400 tracking-wide mb-4">
+            <p className="text-xs sm:text-sm font-medium text-amber-400 tracking-wide mb-2.5 md:mb-4">
               {t.hero.eyebrow}
             </p>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white font-display leading-[1.1] [text-wrap:balance]">
+            <h1 className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white font-display leading-[1.12] md:leading-[1.1] [text-wrap:balance]">
               {t.hero.h1}
             </h1>
 
-            <p className="mt-5 text-sm sm:text-base text-neutral-200 max-w-xl leading-relaxed">
+            <p className="mt-3 md:mt-5 text-sm sm:text-base text-neutral-300 md:text-neutral-200 max-w-xl leading-relaxed">
               {t.hero.subtitle}
             </p>
 
             {/* Three Clear Primary CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
               <a
                 href="/inventory/"
                 onClick={(e) => {
