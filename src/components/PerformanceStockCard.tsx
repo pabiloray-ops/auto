@@ -65,7 +65,7 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
       />
 
       {/* Vehicle Photo / Dark-Metallic Visual Frame */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950">
+      <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-neutral-950">
         {item.image && !imgError ? (
           <img
             src={item.image}
@@ -73,7 +73,7 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
           <div
@@ -120,15 +120,15 @@ export const PerformanceStockCard: React.FC<PerformanceStockCardProps> = ({
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-black/35 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-neutral-950/55 via-transparent to-black/20 sm:from-neutral-950/90 sm:to-black/35 pointer-events-none"
         />
 
-        {/* Clear Green "In Stock" Badge + Category Label */}
-        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[11px] font-bold tracking-wide whitespace-nowrap shadow-sm">
+        {/* Clear Green "In Stock" Badge + Category Label (desktop) */}
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-600/95 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-bold tracking-wide whitespace-nowrap shadow-sm">
             In Stock
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-neutral-950/85 backdrop-blur-md border border-neutral-700/80 text-[10px] font-medium text-neutral-200 whitespace-nowrap truncate">
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-neutral-950/85 backdrop-blur-md border border-neutral-700/80 text-[10px] font-medium text-neutral-200 whitespace-nowrap truncate">
             {item.category}
           </span>
         </div>

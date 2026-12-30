@@ -94,23 +94,23 @@ export const ContinentShowcase: React.FC<ContinentShowcaseProps> = ({ onSelectCo
               className="bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 rounded-2xl overflow-hidden group cursor-pointer transition-all hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-[16/8] overflow-hidden bg-neutral-950">
+                <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-neutral-950">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-black/40" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/75 via-transparent to-black/30" />
 
                   <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-2">
-                    <span className="text-xl sm:text-2xl">{item.flag}</span>
-                    <span className="text-xs font-bold font-mono text-white bg-black/70 px-2.5 py-1 rounded backdrop-blur-md border border-white/10">
+                    <span className="text-lg sm:text-2xl">{item.flag}</span>
+                    <span className="text-xs font-bold font-mono text-white bg-black/65 px-2.5 py-1 rounded-md backdrop-blur-md border border-white/10">
                       {item.name}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3 left-3 right-3">
+                  <div className="hidden sm:block absolute bottom-3 left-3 right-3">
                     <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded border font-mono ${item.badgeColor}`}>
                       {item.badge}
                     </span>

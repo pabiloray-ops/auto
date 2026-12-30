@@ -87,28 +87,28 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
               className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-neutral-700 transition-all hover:shadow-2xl hover:shadow-amber-500/5 flex flex-col group cursor-pointer"
               onClick={() => onSelectPost(post)}
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-neutral-950">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-neutral-950">
                 <img
                   src={post.coverImage}
                   alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/75 via-transparent to-black/25" />
 
                 <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded bg-neutral-950/80 backdrop-blur-md border border-neutral-700 text-xs font-semibold text-amber-400">
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-950/80 backdrop-blur-md border border-neutral-700/80 text-[11px] sm:text-xs font-semibold text-amber-400">
                     {post.category}
                   </span>
                 </div>
 
-                <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md border border-amber-500/40 text-xs font-bold text-white font-mono">
+                <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-amber-500/40 text-[11px] sm:text-xs font-bold text-white font-mono">
                   <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                   <span>{post.ratingScore} / 10</span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 flex items-center gap-3 text-xs text-neutral-300">
+                <div className="hidden sm:flex absolute bottom-3 left-3 items-center gap-3 text-xs text-neutral-300">
                   <div className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-neutral-400" />
                     <span>{post.readTime}</span>
@@ -241,12 +241,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 </div>
               </div>
 
-              {/* Cover Image */}
-              <div className="aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden border border-neutral-800">
+              {/* Cover Image — full-bleed on mobile */}
+              <div className="-mx-4 sm:mx-0 aspect-[4/3] sm:aspect-[21/9] rounded-none sm:rounded-xl overflow-hidden border-y border-neutral-800 sm:border">
                 <img
                   src={selectedPost.coverImage}
                   alt={selectedPost.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                   referrerPolicy="no-referrer"
                 />
               </div>

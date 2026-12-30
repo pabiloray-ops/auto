@@ -88,14 +88,14 @@ export const FeaturedInventorySection: React.FC<FeaturedInventorySectionProps> =
                     e.preventDefault();
                     onSelectCar(car);
                   }}
-                  className="block aspect-[16/10] bg-neutral-950 overflow-hidden"
+                  className="block aspect-[4/3] sm:aspect-[16/10] bg-neutral-950 overflow-hidden"
                 >
                   <img
                     src={car.images.exteriorFront}
                     alt={getDescriptiveCarAlt(car)}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </a>
 

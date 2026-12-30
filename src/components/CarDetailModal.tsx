@@ -87,8 +87,8 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
   const vatAmount = car.priceEur - netPrice;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
+      <div className="relative w-full max-w-5xl bg-neutral-900 border-0 sm:border sm:border-neutral-800 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden sm:my-auto h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col">
         {/* Sticky Header */}
         <div className="sticky top-0 z-30 bg-neutral-950/92 backdrop-blur-md border-b border-neutral-800 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -160,31 +160,35 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
         </div>
 
         {/* Modal Scrollable Content */}
-        <div className="overflow-y-auto p-4 sm:p-7 space-y-6 sm:space-y-8">
+        <div className="overflow-y-auto p-4 sm:p-7 pt-0 sm:pt-7 space-y-6 sm:space-y-8">
           {/* Main Gallery & Top Specs */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Gallery Column (7 cols) */}
-            <div className="lg:col-span-7 space-y-3">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            {/* Gallery Column (7 cols) — edge-to-edge full-bleed on mobile */}
+            <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
+              <div className="relative -mx-4 sm:mx-0 aspect-[4/3] sm:aspect-[16/10] rounded-none sm:rounded-xl overflow-hidden bg-neutral-950 border-y border-neutral-800 sm:border">
                 <img
                   src={imageList[safeImageIndex].url}
                   alt={getDescriptiveCarAlt(car, imageList[safeImageIndex].label)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                   referrerPolicy="no-referrer"
                 />
 
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md text-xs font-medium text-white border border-white/10">
-                  {imageList[safeImageIndex].label} ({safeImageIndex + 1}/{imageList.length})
+                {/* Minimal counter on mobile, full label on sm+ */}
+                <div className="absolute bottom-3 right-3 sm:bottom-auto sm:right-auto sm:top-3 sm:left-3 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md text-[11px] sm:text-xs font-medium text-white border border-white/10 tabular-nums">
+                  <span className="hidden sm:inline">{imageList[safeImageIndex].label} · </span>
+                  <span>
+                    {safeImageIndex + 1} / {imageList.length}
+                  </span>
                 </div>
 
-                {/* Arrows */}
+                {/* Clean subtle navigation arrows */}
                 {imageList.length > 1 && (
                   <>
                     <button
                       type="button"
                       onClick={() => setActiveImageIndex((prev) => (prev === 0 ? imageList.length - 1 : prev - 1))}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
+                      className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 p-2.5 sm:p-2 rounded-full bg-black/50 hover:bg-black/85 text-white backdrop-blur-md border border-white/15 transition-all"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -192,7 +196,7 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                       type="button"
                       onClick={() => setActiveImageIndex((prev) => (prev === imageList.length - 1 ? 0 : prev + 1))}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
+                      className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 p-2.5 sm:p-2 rounded-full bg-black/50 hover:bg-black/85 text-white backdrop-blur-md border border-white/15 transition-all"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -200,24 +204,25 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
                 )}
               </div>
 
-              {/* Thumbnails */}
+              {/* Clean balanced thumbnails strip */}
               {imageList.length > 1 && (
-                <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                   {imageList.map((img, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => setActiveImageIndex(idx)}
-                      className={`relative aspect-[16/10] min-w-[74px] sm:min-w-0 rounded-lg overflow-hidden border transition-all shrink-0 ${
+                      aria-label={`View ${img.label}`}
+                      className={`relative aspect-[4/3] sm:aspect-[16/10] rounded-md sm:rounded-lg overflow-hidden transition-all ${
                         safeImageIndex === idx
-                          ? 'border-amber-500 ring-2 ring-amber-500/20'
-                          : 'border-neutral-800 opacity-60 hover:opacity-100'
+                          ? 'ring-2 ring-amber-500 opacity-100'
+                          : 'opacity-55 hover:opacity-100'
                       }`}
                     >
                       <img
                         src={img.url}
                         alt={getDescriptiveCarAlt(car, img.label)}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center"
                         referrerPolicy="no-referrer"
                       />
                     </button>

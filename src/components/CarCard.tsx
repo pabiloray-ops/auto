@@ -58,10 +58,10 @@ export const CarCard: React.FC<CarCardProps> = ({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(vehicleSchema) }}
       />
-      {/* Image Showcase with quick view switcher */}
+      {/* Image Showcase — clean edge-to-edge 4:3 framing on mobile, quick view switcher on desktop */}
       <div
         onClick={() => onSelectCar(car)}
-        className="relative aspect-[16/10] overflow-hidden bg-neutral-950 cursor-pointer"
+        className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-neutral-950 cursor-pointer"
       >
         <img
           src={car.images[activeImageKey] || car.images.exteriorFront}
@@ -73,32 +73,32 @@ export const CarCard: React.FC<CarCardProps> = ({
                 ? 'interior cockpit'
                 : 'exterior front view'
           )}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           referrerPolicy="no-referrer"
         />
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-black/45 pointer-events-none" />
+        {/* Subtle Gradient Overlay — ultra-clean on mobile */}
+        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/60 via-transparent to-black/25 sm:from-neutral-950/90 sm:to-black/40 pointer-events-none" />
 
         {/* Top Badges & Action Icons */}
-        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none">
-          <div className="flex flex-wrap items-center gap-1 pointer-events-auto min-w-0">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold tracking-wide whitespace-nowrap">
+        <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+          <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto min-w-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-600/95 backdrop-blur-sm text-white text-[10px] font-bold tracking-wide whitespace-nowrap">
               In Stock
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-950/85 backdrop-blur-md border border-neutral-700/80 text-[11px] font-semibold text-white whitespace-nowrap">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-950/85 backdrop-blur-md border border-neutral-700/80 text-[11px] font-semibold text-white whitespace-nowrap">
               <span>{REGION_FLAGS[car.region] || '🌍'}</span>
               <span>{car.region}</span>
             </span>
 
-            <span className="px-2 py-0.5 rounded-md bg-neutral-900/85 backdrop-blur-md border border-neutral-700 text-[10px] font-medium text-neutral-300 whitespace-nowrap">
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-neutral-900/85 backdrop-blur-md border border-neutral-700 text-[10px] font-medium text-neutral-300 whitespace-nowrap">
               {car.segment}
             </span>
 
             {car.isRecentListing && (
-              <span className="px-1.5 py-0.5 rounded-md bg-amber-500/95 text-neutral-950 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-amber-500/95 text-neutral-950 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
                 New
               </span>
             )}
@@ -112,7 +112,7 @@ export const CarCard: React.FC<CarCardProps> = ({
                   e.stopPropagation();
                   onToggleCompare(car);
                 }}
-                className={`p-2 rounded-full backdrop-blur-md border transition-all min-w-[36px] min-h-[36px] flex items-center justify-center ${
+                className={`hidden sm:flex p-2 rounded-full backdrop-blur-md border transition-all min-w-[36px] min-h-[36px] items-center justify-center ${
                   isComparing
                     ? 'bg-amber-500 border-amber-400 text-neutral-950 shadow-md shadow-amber-500/30 scale-105'
                     : 'bg-neutral-950/85 border-neutral-700 text-neutral-300 hover:text-amber-400 hover:border-amber-500/50 hover:scale-105'
@@ -130,7 +130,7 @@ export const CarCard: React.FC<CarCardProps> = ({
                 e.stopPropagation();
                 toggleFavoriteCar(car.id);
               }}
-              className="p-2 rounded-full bg-neutral-950/85 backdrop-blur-md border border-neutral-700 text-neutral-300 hover:text-rose-500 hover:scale-110 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
+              className="p-2 rounded-full bg-black/50 sm:bg-neutral-950/85 backdrop-blur-md border border-white/15 sm:border-neutral-700 text-white sm:text-neutral-300 hover:text-rose-500 hover:scale-105 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
               title={saved ? 'Remove from Saved' : 'Save to Preferences'}
               aria-label={saved ? 'Remove from Saved' : 'Save to Preferences'}
             >
@@ -139,9 +139,9 @@ export const CarCard: React.FC<CarCardProps> = ({
           </div>
         </div>
 
-        {/* Bottom Image Meta Strip */}
-        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
-          <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-neutral-300 font-medium bg-neutral-950/85 px-2 py-1 rounded border border-neutral-800 whitespace-nowrap">
+        {/* Bottom Image Meta Strip — desktop/tablet only so mobile photos stay completely clean */}
+        <div className="hidden sm:flex absolute bottom-2.5 left-2.5 right-2.5 items-center justify-between gap-2 z-10">
+          <div className="flex items-center gap-1 text-[11px] text-neutral-300 font-medium bg-neutral-950/85 px-2 py-1 rounded border border-neutral-800 whitespace-nowrap">
             <MapPin className="w-3 h-3 text-amber-500 shrink-0" />
             <span>Amsterdam Hub, NL</span>
           </div>
