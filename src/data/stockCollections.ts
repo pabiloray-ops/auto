@@ -60,7 +60,7 @@ export const STOCK_COLLECTIONS: StockCollectionDef[] = [
     h1: 'Performance & Luxury SUVs In Stock',
     title: 'Performance SUVs for Sale Europe | RS4 Cars',
     description:
-      'Browse inspected performance SUVs available in stock across Europe—Audi RS Q8, BMW X3 M & X5 M Competition, Mercedes-AMG G63, and Porsche Macan GTS & Cayenne GTS.',
+      'Browse inspected performance SUVs available in stock across Europe—Audi RS Q8, Mercedes-AMG G63 & GLC 63 S, BMW X5 xDrive50e, and Porsche Macan GTS.',
     intro:
       'Browse inspected performance SUVs available in stock across Europe with EU-wide delivery and full export paperwork handled.',
     matchesPerformance: (item) => item.category === 'Performance SUVs',
@@ -118,7 +118,7 @@ export const STOCK_COLLECTIONS: StockCollectionDef[] = [
     h1: 'BMW M & Performance Cars In Stock',
     title: 'BMW M Cars for Sale Europe | RS4 Cars',
     description:
-      'Explore inspected BMW M and performance vehicles in stock across Europe—M3 Touring (G81), M340i Touring, X3 M / X5 M Competition, and M2 / M4 Competition.',
+      'Explore inspected BMW M and performance vehicles in stock across Europe—M3 Touring (G81), M340i Touring, X5 xDrive50e, and M2 / M4 Competition.',
     intro:
       'Explore inspected BMW M and Touring models available in stock from our Amsterdam hub with insured EU-wide delivery.',
     matchesPerformance: (item) => item.make.toLowerCase() === 'bmw',
@@ -146,7 +146,7 @@ export const STOCK_COLLECTIONS: StockCollectionDef[] = [
     h1: 'Porsche Sports Cars & SUVs In Stock',
     title: 'Porsche Cars for Sale Europe | RS4 Cars',
     description:
-      'Explore inspected Porsche vehicles in stock across Europe—911 (991/992), Macan GTS, Cayenne GTS, Panamera Sport Turismo, and Taycan Cross Turismo.',
+      'Explore inspected Porsche vehicles in stock across Europe—911 (991/992), Macan GTS, Panamera Sport Turismo, and Taycan Cross Turismo.',
     intro:
       'Explore inspected Porsche sports cars, grand tourers, and GTS SUVs available in stock across Europe with insured enclosed delivery.',
     matchesPerformance: (item) => item.make.toLowerCase() === 'porsche',

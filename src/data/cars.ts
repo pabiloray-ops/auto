@@ -67,6 +67,9 @@ import x5_detail_img from "../assets/images/bmw_x5_detail_black_1793899317592.jp
 import ioniq5n_side_img from "../assets/images/ioniq5n_side_blue_1793899998265.jpg";
 import ioniq5n_rear_img from "../assets/images/ioniq5n_rear_blue_1793900017536.jpg";
 import ioniq5n_detail_img from "../assets/images/ioniq5n_detail_blue_1793900038390.jpg";
+import jeep_4xe_side_img from "../assets/images/jeep_4xe_side_1798643973552.jpg";
+import jeep_4xe_rear_img from "../assets/images/jeep_4xe_rear_1798643975487.jpg";
+import jeep_4xe_detail_img from "../assets/images/jeep_4xe_detail_1798643974333.jpg";
 
 export const CARS_DATA: Car[] = [
   // JAPANESE POPULAR SUVS & SEDANS
@@ -518,10 +521,10 @@ export const CARS_DATA: Car[] = [
     availabilityStatus: 'In Showroom (Amsterdam)',
     images: {
       exteriorFront: jeep_grand_cherokee_4xe_img,
-      sideProfile: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80',
-      rearView: 'https://images.unsplash.com/photo-1611089920155-21dff1d3bc2e?auto=format&fit=crop&w=1200&q=80',
+      sideProfile: jeep_4xe_side_img,
+      rearView: jeep_4xe_rear_img,
       interior: jeep_grand_cherokee_4xe_int_img,
-      detail: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80',
+      detail: jeep_4xe_detail_img,
     },
     features: [
       'Quadra-Trac II 4x4 with 2-Speed Transfer Case & Selec-Terrain',

@@ -3,6 +3,54 @@ import {
   PERFORMANCE_STOCK_ITEMS,
   type PerformanceStockItem,
 } from './performanceStock';
+import m3TouringSideImg from '../assets/images/m3_touring_side_1798643525021.jpg';
+import m3TouringRearImg from '../assets/images/m3_touring_rear_1798643526555.jpg';
+import m3TouringInteriorImg from '../assets/images/m3_touring_interior_1798643526285.jpg';
+import m3TouringDetailImg from '../assets/images/m3_touring_detail_1798643526784.jpg';
+import amgC63SideImg from '../assets/images/amg_c63_side_1798643527077.jpg';
+import amgC63RearImg from '../assets/images/amg_c63_rear_1798643527191.jpg';
+import amgC63InteriorImg from '../assets/images/amg_c63_interior_1798643975189.jpg';
+import amgC63DetailImg from '../assets/images/amg_c63_detail_1798643975347.jpg';
+import panameraSideImg from '../assets/images/panamera_side_1798644145577.jpg';
+import panameraRearImg from '../assets/images/panamera_rear_1798644146732.jpg';
+import panameraInteriorImg from '../assets/images/panamera_interior_1798644149457.jpg';
+import panameraDetailImg from '../assets/images/panamera_detail_1798644147732.jpg';
+import rsq8SideImg from '../assets/images/rsq8_side_1798644148294.jpg';
+import rsq8RearImg from '../assets/images/rsq8_rear_1798644148477.jpg';
+import rsq8InteriorImg from '../assets/images/rsq8_interior_1798644295968.jpg';
+import rsq8DetailImg from '../assets/images/rsq8_detail_1798644297831.jpg';
+import amgG63SideImg from '../assets/images/amg_g63_side_1798644297399.jpg';
+import amgG63RearImg from '../assets/images/amg_g63_rear_1798644297592.jpg';
+import amgG63InteriorImg from '../assets/images/amg_g63_interior_1798644297800.jpg';
+import amgG63DetailImg from '../assets/images/amg_g63_detail_1798644297073.jpg';
+import golfRSideImg from '../assets/images/golf_r_side_1798644402890.jpg';
+import golfRRearImg from '../assets/images/golf_r_rear_1798644403719.jpg';
+import golfRInteriorImg from '../assets/images/golf_r_interior_1798644403184.jpg';
+import golfRDetailImg from '../assets/images/golf_r_detail_1798644402099.jpg';
+import rs3SideImg from '../assets/images/rs3_side_1798644404629.jpg';
+import rs3RearImg from '../assets/images/rs3_rear_1798644405270.jpg';
+import rs3InteriorImg from '../assets/images/rs3_interior_1798644532703.jpg';
+import rs3DetailImg from '../assets/images/rs3_detail_1798644532856.jpg';
+import amgA45sSideImg from '../assets/images/amg_a45s_side_1798644534223.jpg';
+import amgA45sRearImg from '../assets/images/amg_a45s_rear_1798644533810.jpg';
+import amgA45sInteriorImg from '../assets/images/amg_a45s_interior_1798644534323.jpg';
+import amgA45sDetailImg from '../assets/images/amg_a45s_detail_1798644534938.jpg';
+import grYarisSideImg from '../assets/images/gr_yaris_side_1798644625055.jpg';
+import grYarisRearImg from '../assets/images/gr_yaris_rear_1798644624453.jpg';
+import grYarisInteriorImg from '../assets/images/gr_yaris_interior_1798644624677.jpg';
+import grYarisDetailImg from '../assets/images/gr_yaris_detail_1798644625884.jpg';
+import porsche911SideImg from '../assets/images/porsche_911_side_1798644627203.jpg';
+import porsche911RearImg from '../assets/images/porsche_911_rear_1798644626702.jpg';
+import porsche911InteriorImg from '../assets/images/porsche_911_coupe_interior_1798645005162.jpg';
+import porsche911DetailImg from '../assets/images/porsche_911_detail_1798644890659.jpg';
+import m4CompSideImg from '../assets/images/m4_comp_side_1798644891358.jpg';
+import m4CompRearImg from '../assets/images/m4_comp_rear_1798644893243.jpg';
+import m4CompInteriorImg from '../assets/images/m4_comp_interior_1798644892848.jpg';
+import m4CompDetailImg from '../assets/images/m4_comp_detail_1798644892320.jpg';
+import audiR8SideImg from '../assets/images/audi_r8_side_1798645002337.jpg';
+import audiR8RearImg from '../assets/images/audi_r8_rear_1798645002841.jpg';
+import audiR8InteriorImg from '../assets/images/audi_r8_interior_1798645002796.jpg';
+import audiR8DetailImg from '../assets/images/audi_r8_detail_1798645005013.jpg';
 
 interface ReferenceCarSpecs {
   year: number;
@@ -304,6 +352,114 @@ function parsePositiveNumber(raw: string, fallback: number): number {
 
 function getGalleryForPerformanceItem(item: PerformanceStockItem): Car['images'] {
   const main = item.image || '';
+  if (item.id === 'stock-bmw-m3-touring-m340i') {
+    return {
+      exteriorFront: main,
+      sideProfile: m3TouringSideImg,
+      rearView: m3TouringRearImg,
+      interior: m3TouringInteriorImg,
+      detail: m3TouringDetailImg,
+    };
+  }
+  if (item.id === 'stock-mercedes-amg-c63s-e63s-estate') {
+    return {
+      exteriorFront: main,
+      sideProfile: amgC63SideImg,
+      rearView: amgC63RearImg,
+      interior: amgC63InteriorImg,
+      detail: amgC63DetailImg,
+    };
+  }
+  if (item.id === 'stock-porsche-panamera-taycan-turismo') {
+    return {
+      exteriorFront: main,
+      sideProfile: panameraSideImg,
+      rearView: panameraRearImg,
+      interior: panameraInteriorImg,
+      detail: panameraDetailImg,
+    };
+  }
+  if (item.id === 'stock-audi-rsq8-sq8-rsq3') {
+    return {
+      exteriorFront: main,
+      sideProfile: rsq8SideImg,
+      rearView: rsq8RearImg,
+      interior: rsq8InteriorImg,
+      detail: rsq8DetailImg,
+    };
+  }
+  if (item.id === 'stock-mercedes-amg-g63-glc63s') {
+    return {
+      exteriorFront: main,
+      sideProfile: amgG63SideImg,
+      rearView: amgG63RearImg,
+      interior: amgG63InteriorImg,
+      detail: amgG63DetailImg,
+    };
+  }
+  if (item.id === 'stock-vw-golf-r-gti-clubsport') {
+    return {
+      exteriorFront: main,
+      sideProfile: golfRSideImg,
+      rearView: golfRRearImg,
+      interior: golfRInteriorImg,
+      detail: golfRDetailImg,
+    };
+  }
+  if (item.id === 'stock-audi-rs3-sportback-sedan') {
+    return {
+      exteriorFront: main,
+      sideProfile: rs3SideImg,
+      rearView: rs3RearImg,
+      interior: rs3InteriorImg,
+      detail: rs3DetailImg,
+    };
+  }
+  if (item.id === 'stock-mercedes-amg-a45-s') {
+    return {
+      exteriorFront: main,
+      sideProfile: amgA45sSideImg,
+      rearView: amgA45sRearImg,
+      interior: amgA45sInteriorImg,
+      detail: amgA45sDetailImg,
+    };
+  }
+  if (item.id === 'stock-toyota-gr-yaris') {
+    return {
+      exteriorFront: main,
+      sideProfile: grYarisSideImg,
+      rearView: grYarisRearImg,
+      interior: grYarisInteriorImg,
+      detail: grYarisDetailImg,
+    };
+  }
+  if (item.id === 'stock-porsche-911-991-992') {
+    return {
+      exteriorFront: main,
+      sideProfile: porsche911SideImg,
+      rearView: porsche911RearImg,
+      interior: porsche911InteriorImg,
+      detail: porsche911DetailImg,
+    };
+  }
+  if (item.id === 'stock-bmw-m2-m4-competition') {
+    return {
+      exteriorFront: main,
+      sideProfile: m4CompSideImg,
+      rearView: m4CompRearImg,
+      interior: m4CompInteriorImg,
+      detail: m4CompDetailImg,
+    };
+  }
+  if (item.id === 'stock-audi-r8-v10') {
+    return {
+      exteriorFront: main,
+      sideProfile: audiR8SideImg,
+      rearView: audiR8RearImg,
+      interior: audiR8InteriorImg,
+      detail: audiR8DetailImg,
+    };
+  }
   return {
     exteriorFront: main,
     sideProfile: main,

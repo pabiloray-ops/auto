@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   X, 
   Heart, 
@@ -53,16 +53,27 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
   const [downPaymentEur, setDownPaymentEur] = useState(10000);
   const [leaseDurationMonths, setLeaseDurationMonths] = useState(48);
 
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [car?.id]);
+
   if (!car) return null;
 
   const saved = isCarSaved(car.id);
-  const imageList = [
+  const rawImageList = [
     { label: 'Exterior Front', url: car.images.exteriorFront },
     { label: 'Side Profile', url: car.images.sideProfile },
     { label: 'Rear Perspective', url: car.images.rearView },
     { label: 'Interior Cockpit', url: car.images.interior },
     { label: 'Wheel & Trim Details', url: car.images.detail },
   ];
+  const seenUrls = new Set<string>();
+  const imageList = rawImageList.filter((img) => {
+    if (!img.url || seenUrls.has(img.url)) return false;
+    seenUrls.add(img.url);
+    return true;
+  });
+  const safeImageIndex = Math.min(activeImageIndex, Math.max(0, imageList.length - 1));
 
   const calculatedMonthlyPayment = Math.round(
     ((car.priceEur - downPaymentEur) * 1.045) / leaseDurationMonths
@@ -156,53 +167,63 @@ export const CarDetailModal: React.FC<CarDetailModalProps> = ({
             <div className="lg:col-span-7 space-y-3">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
                 <img
-                  src={imageList[activeImageIndex].url}
-                  alt={getDescriptiveCarAlt(car, imageList[activeImageIndex].label)}
+                  src={imageList[safeImageIndex].url}
+                  alt={getDescriptiveCarAlt(car, imageList[safeImageIndex].label)}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
 
                 <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md text-xs font-medium text-white border border-white/10">
-                  {imageList[activeImageIndex].label} ({activeImageIndex + 1}/{imageList.length})
+                  {imageList[safeImageIndex].label} ({safeImageIndex + 1}/{imageList.length})
                 </div>
 
                 {/* Arrows */}
-                <button
-                  onClick={() => setActiveImageIndex((prev) => (prev === 0 ? imageList.length - 1 : prev - 1))}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setActiveImageIndex((prev) => (prev === imageList.length - 1 ? 0 : prev + 1))}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                {imageList.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setActiveImageIndex((prev) => (prev === 0 ? imageList.length - 1 : prev - 1))}
+                      aria-label="Previous photo"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveImageIndex((prev) => (prev === imageList.length - 1 ? 0 : prev + 1))}
+                      aria-label="Next photo"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/10 transition-all"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
               </div>
 
               {/* Thumbnails */}
-              <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-                {imageList.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`relative aspect-[16/10] min-w-[74px] sm:min-w-0 rounded-lg overflow-hidden border transition-all shrink-0 ${
-                      activeImageIndex === idx
-                        ? 'border-amber-500 ring-2 ring-amber-500/20'
-                        : 'border-neutral-800 opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={img.url}
-                      alt={getDescriptiveCarAlt(car, img.label)}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </button>
-                ))}
-              </div>
+              {imageList.length > 1 && (
+                <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                  {imageList.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveImageIndex(idx)}
+                      className={`relative aspect-[16/10] min-w-[74px] sm:min-w-0 rounded-lg overflow-hidden border transition-all shrink-0 ${
+                        safeImageIndex === idx
+                          ? 'border-amber-500 ring-2 ring-amber-500/20'
+                          : 'border-neutral-800 opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={img.url}
+                        alt={getDescriptiveCarAlt(car, img.label)}
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Quick Pricing & Immediate Actions (5 cols) */}

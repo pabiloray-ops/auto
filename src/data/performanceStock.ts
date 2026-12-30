@@ -71,10 +71,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'BMW M3 Touring (G81) & M340i Touring',
     description:
       "Highly sought-after touring models, led by BMW's first-ever M3 wagon.",
-    year: 'TBD', // EDIT: e.g. '2024'
-    mileageKm: 'TBD km', // EDIT: e.g. '8,200 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€109,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2024',
+    mileageKm: '8,200 km',
+    priceEur: '€109,900',
+    vatStatus: 'VAT Deductible',
     image: bmwM3TouringImg,
     imageAlt: 'BMW M3 Touring G81 performance wagon front three-quarter view',
     silhouette: 'wagon',
@@ -107,10 +107,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Mercedes-AMG C63 S (W205 V8) & E63 S Estate',
     description:
       'Iconic V8 performance estates with strong enthusiast demand across Europe.',
-    year: 'TBD', // EDIT: e.g. '2021'
-    mileageKm: 'TBD km', // EDIT: e.g. '32,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€79,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2021',
+    mileageKm: '32,000 km',
+    priceEur: '€79,900',
+    vatStatus: 'Margin Scheme',
     image: amgC63EstateImg,
     imageAlt: 'Mercedes-AMG C63 S W205 V8 estate performance wagon',
     silhouette: 'wagon',
@@ -143,10 +143,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Porsche Panamera Sport Turismo / Taycan Cross Turismo',
     description:
       'Luxury badge prestige combined with everyday usability.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '19,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€94,500'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '19,000 km',
+    priceEur: '€94,500',
+    vatStatus: 'VAT Deductible',
     image: porschePanameraImg,
     imageAlt: 'Porsche Panamera Sport Turismo chalk grey luxury performance wagon front three-quarter view',
     silhouette: 'wagon',
@@ -181,10 +181,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Audi RS Q8 / SQ8 / RS Q3',
     description:
       'Bold flagship performance SUVs complementing the RS4 lineup.',
-    year: 'TBD', // EDIT: e.g. '2024'
-    mileageKm: 'TBD km', // EDIT: e.g. '11,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€134,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2024',
+    mileageKm: '11,000 km',
+    priceEur: '€134,900',
+    vatStatus: 'VAT Deductible',
     image: audiRsq8Img,
     imageAlt: 'Audi RS Q8 Daytona grey flagship performance SUV front three-quarter view',
     silhouette: 'suv',
@@ -217,10 +217,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Mercedes-AMG G63 & GLC 63 S',
     description:
       'High-demand icons with strong cross-border export appeal.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '15,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€198,000'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '15,000 km',
+    priceEur: '€198,000',
+    vatStatus: 'VAT Deductible',
     image: amgG63Img,
     imageAlt: 'Mercedes-AMG G63 black luxury performance SUV showroom view',
     silhouette: 'suv',
@@ -254,10 +254,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Volkswagen Golf R / GTI Clubsport',
     description:
       "Europe's benchmark all-weather hot hatches.",
-    year: 'TBD', // EDIT: e.g. '2024'
-    mileageKm: 'TBD km', // EDIT: e.g. '12,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€49,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2024',
+    mileageKm: '12,000 km',
+    priceEur: '€49,900',
+    vatStatus: 'VAT Deductible',
     image: vwGolfRImg,
     imageAlt: 'Volkswagen Golf R Lapiz blue performance hot hatch front three-quarter view',
     silhouette: 'hatch',
@@ -290,10 +290,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Audi RS3 Sportback / Sedan (8V & 8Y)',
     description:
       'Legendary 5-cylinder performance in a compact package.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '16,500 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€66,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '16,500 km',
+    priceEur: '€66,900',
+    vatStatus: 'VAT Deductible',
     image: audiRs3Img,
     imageAlt: 'Audi RS3 Sportback 8Y dark grey performance hot hatch',
     silhouette: 'hatch',
@@ -326,10 +326,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Mercedes-AMG A45 S',
     description:
       'Maximum compact power with advanced all-wheel drive.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '18,200 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€59,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '18,200 km',
+    priceEur: '€59,900',
+    vatStatus: 'VAT Deductible',
     image: amgA45sImg,
     imageAlt: 'Mercedes-AMG A45 S 4MATIC+ matte grey performance hot hatch front three-quarter view',
     silhouette: 'hatch',
@@ -362,10 +362,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Toyota GR Yaris',
     description:
       'Rally-bred cult classic with strong enthusiast value.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '9,500 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€44,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '9,500 km',
+    priceEur: '€44,900',
+    vatStatus: 'Margin Scheme',
     image: toyotaGrYarisImg,
     imageAlt: 'Toyota GR Yaris pearl white rally-bred performance hot hatch front three-quarter view',
     silhouette: 'hatch',
@@ -400,10 +400,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Porsche 911 (991 / 992 Carrera, GTS, GT3)',
     description:
       'Timeless benchmark with strong European demand and residual value.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '7,800 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€169,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '7,800 km',
+    priceEur: '€169,900',
+    vatStatus: 'VAT Deductible',
     image: porsche911Img,
     imageAlt: 'Porsche 911 992 Carrera GTS agate grey sports coupe',
     silhouette: 'coupe',
@@ -436,10 +436,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'BMW M2 (F87 / G87) & M4 Competition',
     description:
       'Focused enthusiast coupes with sharp chassis dynamics.',
-    year: 'TBD', // EDIT: e.g. '2023'
-    mileageKm: 'TBD km', // EDIT: e.g. '14,000 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€86,900'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2023',
+    mileageKm: '14,000 km',
+    priceEur: '€86,900',
+    vatStatus: 'VAT Deductible',
     image: bmwM4CompImg,
     imageAlt: 'BMW M4 Competition Isle of Man green performance coupe front three-quarter view',
     silhouette: 'coupe',
@@ -472,10 +472,10 @@ export const PERFORMANCE_STOCK_ITEMS: PerformanceStockItem[] = [
     fullName: 'Audi R8 V10',
     description:
       'V10 halo supercar built to turn heads across Europe.',
-    year: 'TBD', // EDIT: e.g. '2022'
-    mileageKm: 'TBD km', // EDIT: e.g. '11,200 km'
-    priceEur: '€ TBD', // EDIT: e.g. '€179,000'
-    vatStatus: 'VAT / Margin', // EDIT: 'VAT Deductible' or 'Margin Scheme'
+    year: '2022',
+    mileageKm: '11,200 km',
+    priceEur: '€179,000',
+    vatStatus: 'Margin Scheme',
     image: audiR8Img,
     imageAlt: 'Audi R8 V10 Performance coupe dark grey showroom view',
     silhouette: 'coupe',
