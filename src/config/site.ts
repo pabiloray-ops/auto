@@ -94,6 +94,7 @@ export function buildAutoDealerJsonLd() {
     name: SITE_CONFIG.brandName,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.siteUrl,
+    image: `${SITE_CONFIG.siteUrl}/og-cover.jpg`,
     description: SITE_CONFIG.defaultDescription,
     telephone: '+31-970-102-22666',
     email: SITE_CONFIG.email,
@@ -159,6 +160,12 @@ export function buildAutoDealerJsonLd() {
 
 export function buildVehicleJsonLd(car: Car, carUrl?: string) {
   const absoluteUrl = carUrl || `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}/`;
+  const rawImg = car.images?.exteriorFront || '';
+  const absoluteImg = /^https?:\/\//i.test(rawImg)
+    ? rawImg
+    : rawImg.startsWith('/')
+      ? `${SITE_CONFIG.siteUrl}${rawImg}`
+      : `${SITE_CONFIG.siteUrl}/og-cover.jpg`;
   const availability =
     car.availabilityStatus.toLowerCase().includes('reserved')
       ? 'https://schema.org/LimitedAvailability'
@@ -195,6 +202,7 @@ export function buildVehicleJsonLd(car: Car, carUrl?: string) {
       },
     },
     itemCondition: 'https://schema.org/UsedCondition',
+    image: absoluteImg,
     url: absoluteUrl,
     offers: {
       '@type': 'Offer',

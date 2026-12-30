@@ -66,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'Every week, deep-sea container vessels dock at Waalhaven and Maasvlakte in the Port of Rotterdam carrying sought-after machinery from Los Angeles, Baltimore, and Jacksonville. Icons like the Ford Mustang Dark Horse, Cadillac Lyriq, and Jeep Grand Cherokee 4xe arrive for enthusiasts across the entire continent.',
       'Putting an American VIN on European roads legally requires meeting strict EU Whole Vehicle Type Approval (WVTA) or Dutch RDW Individual Keuring (IKS) standards. US red rear turn signals must be converted to E-mark amber LEDs, asymmetric headlamp patterns must meet European beam specifications, and emissions must pass Euro 6 benchmarks.',
-      'At GlobalAutoDrive Amsterdam, our in-house homologation engineers handle this turn-key. Every US-sourced vehicle is delivered with full RDW / EU inspection paperwork and a European Certificate of Conformity (CoC) dossier, allowing seamless registration in the Netherlands, Germany, Belgium, France, Spain, or anywhere in Europe.'
+      'At RS4 Cars Amsterdam, our in-house homologation engineers handle this turn-key. Every US-sourced vehicle is delivered with full RDW / EU inspection paperwork and a European Certificate of Conformity (CoC) dossier, allowing seamless registration in the Netherlands, Germany, Belgium, France, Spain, or anywhere in Europe.'
     ],
     relatedCarIds: ['ford-mustang-dark-horse-2024', 'cadillac-lyriq-luxury-awd-2024', 'jeep-grand-cherokee-4xe-2024'],
     schemaKeywords: ['US car import Netherlands', 'Port of Rotterdam car customs', 'RDW IKS European approval', 'Mustang Dark Horse import Europe']

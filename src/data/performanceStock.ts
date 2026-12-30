@@ -536,11 +536,11 @@ export function buildPerformanceVehicleJsonLd(item: PerformanceStockItem) {
     bodyType: item.category,
     description: item.description,
     itemCondition: 'https://schema.org/UsedCondition',
-    url: `${SITE_CONFIG.siteUrl}/inventory/#${item.id}`,
+    url: `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(item.id)}/`,
     ...(numericYear ? { vehicleModelDate: numericYear } : {}),
     offers: {
       '@type': 'Offer',
-      url: `${SITE_CONFIG.siteUrl}/inventory/#${item.id}`,
+      url: `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(item.id)}/`,
       priceCurrency: 'EUR',
       ...(Number.isFinite(parsedPrice) && parsedPrice > 0 ? { price: parsedPrice } : {}),
       availability: 'https://schema.org/InStock',
@@ -561,7 +561,7 @@ export function buildStockItemListJsonLd(
   const combined = [
     ...visiblePerformanceItems.map((item) => ({
       name: item.fullName,
-      url: `${SITE_CONFIG.siteUrl}/inventory/#${item.id}`,
+      url: `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(item.id)}/`,
       brand: item.make,
     })),
     ...visibleExistingCars.map((car) => ({

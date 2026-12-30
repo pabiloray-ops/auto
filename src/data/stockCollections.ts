@@ -220,15 +220,20 @@ export function buildCollectionPageJsonLd(
 ) {
   const canonicalUrl = `${SITE_CONFIG.siteUrl}${collection.path}`;
   const combined = [
-    ...performanceItems.map((item) => ({
-      name: item.fullName,
-      brand: item.make,
-      url: `${canonicalUrl}#${item.id}`,
-    })),
+    ...performanceItems.map((item) => {
+      const parsedPrice = Number(item.priceEur.replace(/[^0-9.]/g, ''));
+      return {
+        name: item.fullName,
+        brand: item.make,
+        url: `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(item.id)}/`,
+        price: Number.isFinite(parsedPrice) && parsedPrice > 0 ? parsedPrice : undefined,
+      };
+    }),
     ...cars.map((car) => ({
       name: `${car.year} ${car.name}`,
       brand: car.make,
       url: `${SITE_CONFIG.siteUrl}/cars/${encodeURIComponent(car.id)}/`,
+      price: car.priceEur,
     })),
   ];
 
@@ -251,6 +256,7 @@ export function buildCollectionPageJsonLd(
           url: entry.url,
           offers: {
             '@type': 'Offer',
+            ...(entry.price ? { price: entry.price } : {}),
             availability: 'https://schema.org/InStock',
             priceCurrency: 'EUR',
           },
